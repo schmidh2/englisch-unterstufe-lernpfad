@@ -147,6 +147,14 @@ const K = (frage, satz, erkl) => ({ t: 'anklicken', frage, erkl,
   items: satz.split(' ').map(w => w[0] === '*' ? { x: w.slice(1, -1), ok: true } : { x: w, ok: false }) });
 /* Teile in der richtigen Reihenfolge; inline = Teile nebeneinander (Wörter), sonst untereinander */
 const S = (frage, items, erkl, inline) => ({ t: 'sortieren', frage, items, erkl, inline: inline !== false });
+/* B = Bild-Quiz: ein großes Emoji als „Bild“ (Emojis sind Teil des Geräts, keine Bilddatei). Optionen wie bei A. */
+const B = (emoji, frage, opt, ok, erkl) => Object.assign(A(frage, opt, ok, erkl), { emoji });
+/* W = Wahr oder falsch: ein englischer Satz (zeige) wird eingeblendet, Antwort True / False (feste Reihenfolge). */
+const W = (satz, wahr, erkl, frage) => Object.assign(A(frage || 'True or false? Stimmt das?', ['True', 'False'], wahr ? 0 : 1, erkl), { zeige: satz, fix: true });
+/* P = Paare verbinden: Tippe ein englisches Wort und dann die passende Bedeutung. items = [[englisch, deutsch], …] (4 bis 6 Paare, alle verschieden) */
+const P = (frage, items, erkl) => ({ t: 'paare', frage: frage || 'Match the pairs. Verbinde die passenden Paare.', items, erkl: erkl || 'Alle Paare gehören zusammen.' });
+/* ergaenze(id, aufgaben): hängt Aufgaben an den Vorrat eines Kapitels (für die Spiel-Pakete) */
+const ergaenze = (id, aufgaben) => { const t = BY[id]; if (!t || !t.pool) throw new Error('ergaenze: Kapitel ' + id + ' nicht gefunden'); t.pool.push(...aufgaben); };
 /* H: Englisch wird vorgelesen (audio), du wählst die richtige Antwort. */
 const H = (audio, frage, opt, ok, erkl) => Object.assign(A(frage, opt, ok, erkl), { audio });
 /* D: Diktat. Du hörst das Englische (audio) und tippst es. ok = Schreibweise(n), die gelten. */

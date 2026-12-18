@@ -22,7 +22,7 @@ function spielFreischalten(id) {
   saveProg();
 }
 const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const artikelWeg = s => s.replace(/^(el|la|los|las|un|una|unos|unas)\s+/i, '');
+const artikelWeg = s => s.replace(/^(the|a|an|to)\s+/i, '');
 
 /* Kleiner Hinweis auf der Kapitelseite und der Ergebnisseite */
 function spielHinweis(id) {
@@ -64,7 +64,7 @@ function spielPage(id) {
 function spielLaeuft(t, wrap, bis) {
   const id = t.id;
   const paare = t.karten.map(k => ({ en: k[0], de: k[1] }));
-  const punkte = { memory: 0, blitz: 0, salat: 0 };
+  const punkte = { memory: 0, blitz: 0, salat: 0, ballon: 0, wahr: 0, hoer: 0 };
   let ende = false, gen = 0;
   const zeit = h('strong', { class: 'spiel-zeit' }, mmss(bis - Date.now()));
   const kopf = h('div', { class: 'spiel-kopf' }, h('span', null, '⏱ Noch ', zeit), h('span', { class: 'sr', role: 'status', 'aria-live': 'polite', id: 'spiel-ansage' }));
@@ -93,7 +93,8 @@ function spielLaeuft(t, wrap, bis) {
     buehne.replaceChildren(h('div', { class: 'card' },
       begleiter('Time’s up! Die Spielzeit ist um. Gut gespielt!', 'jubel'),
       h('h2', null, 'Deine Punkte'),
-      h('ul', null, zeile('Memory (gefundene Paare)', punkte.memory, 'memory'), zeile('Blitz (richtige Antworten)', punkte.blitz, 'blitz'), zeile('Buchstabensalat (Punkte)', punkte.salat, 'salat')),
+      h('ul', null, zeile('Memory (gefundene Paare)', punkte.memory, 'memory'), zeile('Blitz (richtige Antworten)', punkte.blitz, 'blitz'), zeile('Buchstabensalat (Punkte)', punkte.salat, 'salat'),
+        zeile('Ballon-Rätsel (Punkte)', punkte.ballon, 'ballon'), zeile('True or false (richtige Antworten)', punkte.wahr, 'wahr'), zeile('Hör-Blitz (richtige Antworten)', punkte.hoer, 'hoer')),
       h('p', null, 'Um wieder zu spielen, mach noch einmal eine Übungsrunde mit 100 %.'),
       h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/ueben/' + id }, 'Nochmal üben'), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Zum Kapitel'), h('a', { class: 'btn sec', href: '#/' }, 'Lernpfad'))));
   }
@@ -103,6 +104,9 @@ function spielLaeuft(t, wrap, bis) {
 
   /* Menü ------------------------------------------------------------ */
   const salatKand = paare.map(p => ({ w: artikelWeg(p.en).replace(/[?!.]/g, ''), de: p.de })).filter(k => /^[a-z]+$/i.test(k.w) && k.w.length >= 4 && k.w.length <= 12);
+  /* Für das Ballon-Rätsel dürfen es auch kurze Wendungen sein (Leerzeichen und Apostroph werden gezeigt) */
+  const ballonKand = paare.map(p => ({ w: artikelWeg(p.en).replace(/[?!.,]/g, '').replace(/[’‘]/g, "'").trim(), de: p.de }))
+    .filter(k => /^[a-z' -]+$/i.test(k.w) && k.w.replace(/[^a-z]/gi, '').length >= 4 && k.w.replace(/[^a-z]/gi, '').length <= 16 && k.w.split(' ').length <= 3);
   function menue() {
     gen++;
     buehne.replaceChildren(
@@ -110,6 +114,9 @@ function spielLaeuft(t, wrap, bis) {
       h('div', { class: 'spiel-menue' },
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: memory }, h('strong', null, '🃏 Memory'), h('span', { class: 'small' }, 'Finde die Paare: englisches Wort und deutsche Bedeutung.')),
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: blitz }, h('strong', null, '⚡ Blitz'), h('span', { class: 'small' }, 'Wähle schnell die richtige Übersetzung, hin und zurück.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', disabled: ballonKand.length < 4, onclick: ballon }, h('strong', null, '🎈 Ballon-Rätsel'), h('span', { class: 'small' }, ballonKand.length < 4 ? 'Für dieses Thema gibt es zu wenige einzelne Wörter.' : 'Rate Wort oder Wendung Buchstabe für Buchstabe. Sechs Fehler und die Ballons sind weg.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', onclick: wahrfalsch }, h('strong', null, '✅ True or false?'), h('span', { class: 'small' }, 'Stimmt die Übersetzung? Entscheide schnell.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', disabled: !TTS.bereit, onclick: hoerBlitz }, h('strong', null, '🎧 Hör-Blitz'), h('span', { class: 'small' }, TTS.bereit ? 'Hör das englische Wort oder den Satz und wähle die Bedeutung.' : 'Dafür braucht dein Gerät eine englische Stimme (siehe „Vorlesen einstellen“).')),
         h('button', { type: 'button', class: 'opt spiel-wahl', disabled: salatKand.length < 4, onclick: salat }, h('strong', null, '🔤 Buchstabensalat'), h('span', { class: 'small' }, salatKand.length < 4 ? 'Für dieses Thema gibt es zu wenige einzelne Wörter.' : 'Bring die Buchstaben in die richtige Reihenfolge und schreibe das Wort.'))));
   }
   const zurueck = () => h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn sec', onclick: menue }, '← Anderes Spiel'));
@@ -215,6 +222,96 @@ function spielLaeuft(t, wrap, bis) {
     zeigePunkte('salat');
     buehne.replaceChildren(h('h2', null, '🔤 Buchstabensalat'), punkteAnzeige, box, zurueck());
     neu();
+  }
+
+  /* Ballon-Rätsel (wie Galgenmännchen, aber freundlich): Buchstaben raten, sechs Fehler ----------------------- */
+  function ballon() {
+    gen++;
+    let vorrat = shuffle(ballonKand);
+    const box = h('div');
+    function neu() {
+      if (!vorrat.length) vorrat = shuffle(ballonKand);
+      const k = vorrat.pop(), wort = k.w.toLowerCase();
+      const istBuchstabe = c => /[a-z]/.test(c);
+      const geraten = new Set(); let fehler = 0, aus = false;
+      const anzeige = h('p', { class: 'ballon-wort', lang: 'en-GB', 'aria-live': 'polite' });
+      const ballons = h('p', { class: 'ballon-leben', 'aria-live': 'polite' });
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const weiter = h('button', { type: 'button', class: 'btn', style: 'display:none', onclick: neu }, 'Nächstes Wort');
+      const tasten = h('div', { class: 'tasten', role: 'group', 'aria-label': 'Buchstaben' });
+      const zeigen = () => {
+        anzeige.textContent = wort.split('').map(c => !istBuchstabe(c) ? (c === ' ' ? '\u00a0\u00a0' : c) : geraten.has(c) ? c.toUpperCase() : '_').join(' ');
+        ballons.textContent = '🎈'.repeat(6 - fehler) + '💨'.repeat(fehler);
+        ballons.setAttribute('aria-label', (6 - fehler) + ' Ballons übrig');
+      };
+      const knoepfe = 'abcdefghijklmnopqrstuvwxyz'.split('').map(c => h('button', { type: 'button', class: 'taste', 'aria-label': 'Buchstabe ' + c, onclick: ev => {
+        if (ende || aus || geraten.has(c)) return;
+        geraten.add(c); ev.currentTarget.disabled = true;
+        if (wort.includes(c)) ev.currentTarget.classList.add('ok'); else { fehler++; ev.currentTarget.classList.add('bad'); }
+        zeigen();
+        if (wort.split('').every(x => !istBuchstabe(x) || geraten.has(x))) { aus = true; const p = 6 - fehler; punkte.ballon += p; zeigePunkte('ballon'); fb.textContent = `✓ Richtig: ${wort} (+${p})`; weiter.style.display = ''; weiter.focus(); }
+        else if (fehler >= 6) { aus = true; fb.textContent = 'Die Ballons sind weg. Das Wort war: ' + wort; wort.split('').forEach(x => { if (istBuchstabe(x)) geraten.add(x); }); zeigen(); weiter.style.display = ''; weiter.focus(); }
+      } }, c.toUpperCase()));
+      tasten.append(...knoepfe);
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Welches englische Wort (oder welche Wendung) ist das? Bedeutung: ', h('strong', { lang: 'de' }, k.de)), ballons, anzeige, tasten, fb, h('div', { class: 'btnrow' }, weiter));
+      zeigen();
+    }
+    zeigePunkte('ballon');
+    buehne.replaceChildren(h('h2', null, '🎈 Ballon-Rätsel'), punkteAnzeige, box, zurueck());
+    neu();
+  }
+
+  /* True or false: Stimmt die Übersetzung? -------------------------------------------------------------------- */
+  function wahrfalsch() {
+    gen++;
+    let serie = 0;
+    const box = h('div');
+    function frage() {
+      const k = paare[Math.floor(Math.random() * paare.length)];
+      const stimmt = Math.random() < 0.5;
+      let de = k.de;
+      if (!stimmt) { const ander = shuffle(paare.filter(p => p.de !== k.de)); de = ander[0].de; }
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const antwort = a => {
+        if (ende) return;
+        btns.forEach(b => { b.disabled = true; });
+        const gut = a === stimmt;
+        if (gut) { punkte.wahr++; serie++; fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); }
+        else { serie = 0; fb.textContent = stimmt ? '✗ Doch, das stimmt: ' + k.en + ' = ' + k.de : '✗ Nein, das stimmt nicht. Richtig: ' + k.en + ' = ' + k.de; }
+        zeigePunkte('wahr'); nach(gut ? 800 : 2200, frage);
+      };
+      const btns = [h('button', { type: 'button', class: 'opt', onclick: () => antwort(true) }, '✓ True (stimmt)'), h('button', { type: 'button', class: 'opt', onclick: () => antwort(false) }, '✗ False (stimmt nicht)')];
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Stimmt diese Übersetzung?'), h('p', { class: 'blitz-wort' }, h('span', { lang: 'en-GB' }, k.en), ' = ', h('span', { lang: 'de' }, de)), h('div', { class: 'opts' }, btns), fb);
+    }
+    zeigePunkte('wahr');
+    buehne.replaceChildren(h('h2', null, '✅ True or false?'), punkteAnzeige, box, zurueck());
+    frage();
+  }
+
+  /* Hör-Blitz: ein englisches Wort wird vorgelesen, du wählst die Bedeutung -------------------------------- */
+  function hoerBlitz() {
+    gen++;
+    let serie = 0;
+    const box = h('div');
+    function frage() {
+      const k = paare[Math.floor(Math.random() * paare.length)];
+      const falsch = []; for (const p of shuffle(paare)) { if (p.de !== k.de && !falsch.includes(p.de)) falsch.push(p.de); if (falsch.length === 3) break; }
+      const opt = shuffle([k.de, ...falsch]);
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const btns = opt.map(o => h('button', { type: 'button', class: 'opt', lang: 'de', onclick: () => {
+        if (ende) return;
+        btns.forEach(b => b.disabled = true);
+        const gut = o === k.de;
+        btns.forEach(b => { if (b.textContent === k.de) b.classList.add('ok'); else if (b.textContent === o) b.classList.add('bad'); });
+        if (gut) { punkte.hoer++; serie++; fb.textContent = '✓ Richtig! ' + k.en + ' = ' + k.de + (serie >= 3 ? ` (${serie} in Folge!)` : ''); } else { serie = 0; fb.textContent = '✗ Nicht ganz: ' + k.en + ' = ' + k.de; }
+        zeigePunkte('hoer'); nach(gut ? 1000 : 2200, frage);
+      } }, o));
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Hör gut zu. Was bedeutet das?'), h('p', null, sprechKnoepfe(k.en)), h('div', { class: 'opts' }, btns), fb);
+      sprich(k.en);
+    }
+    zeigePunkte('hoer');
+    buehne.replaceChildren(h('h2', null, '🎧 Hör-Blitz'), punkteAnzeige, box, zurueck());
+    frage();
   }
 
   menue();

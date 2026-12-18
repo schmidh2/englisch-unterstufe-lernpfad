@@ -340,3 +340,19 @@
   details.lehrplan{margin:18px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
   details.lehrplan summary{cursor:pointer;font-weight:600}
   details.lehrplan ul{margin:8px 0 0;padding-left:20px}
+
+  /* Spielerische Aufgaben: Emoji-Bild, True/False-Satz, Paare verbinden, Ballon-Rätsel */
+  .emoji-gross{font-size:4rem;line-height:1.1;margin:6px 0 10px;text-align:center}
+  .zeige{font-size:1.25rem;font-weight:600;text-align:center;margin:10px 0 14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+  .paare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .paare-spalte{display:flex;flex-direction:column;gap:8px}
+  .opt.paar{min-height:46px}
+  .opt.paar.ok{opacity:.75}
+  .ballon-wort{font-size:2rem;letter-spacing:.12em;font-weight:700;text-align:center;margin:12px 0;font-family:ui-monospace,Menlo,monospace}
+  .ballon-leben{font-size:1.6rem;text-align:center;margin:6px 0}
+  .tasten{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+  .taste{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+  .taste.ok{background:#E3F4E6;border-color:#2F7D3B;color:#1D5A27}
+  .taste.bad{background:#FBE6E6;border-color:#B33A3A;color:#8A2222}
+  .taste[disabled]{cursor:default}
+  @media (max-width:520px){.paare{gap:8px}.emoji-gross{font-size:3.2rem}}

@@ -149,6 +149,25 @@ function enFeld(opt) {
   return { inp, leiste: sonderleiste(inp) };
 }
 
+/* Doppelte Abfragekarten je Kapitel entfernen (gleicher englischer Text) */
+THEMEN.forEach(t => { if (t.karten) { const g = new Set(); t.karten = t.karten.filter(k => { const x = grundform(k[0]); if (g.has(x)) return false; g.add(x); return true; }); } });
+
+/* Automatische Aufgaben aus den Abfragekarten eines Kapitels: „Paare verbinden“ und ein Hör-Wort.
+   Sie werden bei jeder Runde neu gemischt, so ist jede Runde etwas anders. */
+function karteKurz(k) { return k[0].length <= 24 && k[1].length <= 30 && !/[·/]/.test(k[0] + k[1]); }
+function autoAufgaben(t, mitTon) {
+  const karten = (t.karten || []).filter(karteKurz);
+  const unique = [], en = new Set(), de = new Set();
+  for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b)) continue; en.add(a); de.add(b); unique.push(k); }
+  const out = [];
+  if (unique.length >= 5) out.push(P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.'));
+  if (mitTon && unique.length >= 4) {
+    const k = unique[unique.length - 1], falsch = shuffle(unique.filter(x => x !== k)).slice(0, 3).map(x => x[1]);
+    out.push(H(k[0], 'Du hörst etwas auf Englisch. Was bedeutet es?', [k[1], ...falsch], 0, k[0] + ' = ' + k[1]));
+  }
+  return out;
+}
+
 function view(fn) {
   if (cleanup) { cleanup(); cleanup = null; }
   if (hatSynth) { try { speechSynthesis.cancel(); } catch (e) {} }

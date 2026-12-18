@@ -5,7 +5,7 @@
    ========================================================================== */
 function exAuswahl(ex, box) {
   let sel = -1, locked = false;
-  const order = shuffle(ex.opt.map((_, i) => i));
+  const order = ex.fix ? ex.opt.map((_, i) => i) : shuffle(ex.opt.map((_, i) => i));
   const btns = order.map(i => {
     const b = h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', lang: ex.optLang === 'de' ? 'de' : 'en-GB', onclick: () => {
       if (locked) return;
@@ -60,6 +60,43 @@ function exZuordnen(ex, box) {
       r.row.classList.add(ok ? 'ok' : 'bad');
       if (!ok) r.row.append(h('span', { class: 'zl' }, '→ ' + ex.kat[r.k]));
     })
+  };
+}
+
+/* Paare verbinden: erst ein englisches Wort antippen, dann die passende deutsche Bedeutung */
+function exPaare(ex, box) {
+  const n = ex.items.length;
+  let waehl = null, fehler = 0, fertig = 0, locked = false;
+  const mk = (txt, lang, i, seite) => {
+    const b = h('button', { type: 'button', class: 'opt paar', lang, 'aria-pressed': 'false' }, txt);
+    b.onclick = () => klick(b, i, seite);
+    return b;
+  };
+  const links = ex.items.map(([e], i) => mk(e, 'en-GB', i, 'l'));
+  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, 'de', o.i, 'r'));
+  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
+  function klick(b, i, seite) {
+    if (locked || b.disabled) return;
+    if (!waehl || waehl.seite === seite) {
+      if (waehl) { waehl.b.classList.remove('sel'); waehl.b.setAttribute('aria-pressed', 'false'); }
+      waehl = { b, i, seite }; b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); return;
+    }
+    const a = waehl; waehl = null; a.b.classList.remove('sel'); a.b.setAttribute('aria-pressed', 'false');
+    if (a.i === i) {
+      [a.b, b].forEach(x => { x.classList.add('ok'); x.disabled = true; }); fertig++;
+      info.textContent = fertig === n ? '✓ Alle Paare gefunden! Tippe auf „Prüfen“.' : `✓ Passt! Noch ${n - fertig} Paar(e).`;
+    } else {
+      fehler++; [a.b, b].forEach(x => x.classList.add('bad'));
+      info.textContent = '✗ Das passt nicht zusammen.';
+      setTimeout(() => [a.b, b].forEach(x => x.classList.remove('bad')), 700);
+    }
+  }
+  box.append(info, h('div', { class: 'paare' }, h('div', { class: 'paare-spalte' }, links), h('div', { class: 'paare-spalte' }, rechts)));
+  return {
+    answered: () => fertig === n,
+    score: () => Math.max(0, 1 - fehler / (n + 1)),
+    lock: () => { locked = true; },
+    reveal: () => (fehler ? `Du hattest ${fehler} falsche${fehler === 1 ? 'n' : ''} Versuch${fehler === 1 ? '' : 'e'}. ` : '')
   };
 }
 
@@ -124,8 +161,10 @@ function exSortieren(ex, box) {
 function buildEx(ex) {
   const box = h('div', { class: 'ex' });
   box.append(h('p', { class: 'ex-frage' }, ex.frage));
+  if (ex.emoji) box.append(h('p', { class: 'emoji-gross' }, ex.emoji));
+  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: 'en-GB' }, ex.zeige));
   if (ex.audio) box.append(h('p', { class: 'audio-zeile' }, sprechKnoepfe(ex.audio)));
-  const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren })[ex.t](ex, box);
+  const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren, paare: exPaare })[ex.t](ex, box);
   const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
   box.append(fb);
   return {

@@ -359,6 +359,22 @@
   details.lehrplan summary{cursor:pointer;font-weight:600}
   details.lehrplan ul{margin:8px 0 0;padding-left:20px}
 
+  /* Spielerische Aufgaben: Emoji-Bild, True/False-Satz, Paare verbinden, Ballon-Rätsel */
+  .emoji-gross{font-size:4rem;line-height:1.1;margin:6px 0 10px;text-align:center}
+  .zeige{font-size:1.25rem;font-weight:600;text-align:center;margin:10px 0 14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+  .paare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .paare-spalte{display:flex;flex-direction:column;gap:8px}
+  .opt.paar{min-height:46px}
+  .opt.paar.ok{opacity:.75}
+  .ballon-wort{font-size:2rem;letter-spacing:.12em;font-weight:700;text-align:center;margin:12px 0;font-family:ui-monospace,Menlo,monospace}
+  .ballon-leben{font-size:1.6rem;text-align:center;margin:6px 0}
+  .tasten{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+  .taste{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+  .taste.ok{background:#E3F4E6;border-color:#2F7D3B;color:#1D5A27}
+  .taste.bad{background:#FBE6E6;border-color:#B33A3A;color:#8A2222}
+  .taste[disabled]{cursor:default}
+  @media (max-width:520px){.paare{gap:8px}.emoji-gross{font-size:3.2rem}}
+
 </style>
 </head>
 <body>
@@ -535,6 +551,14 @@ const K = (frage, satz, erkl) => ({ t: 'anklicken', frage, erkl,
   items: satz.split(' ').map(w => w[0] === '*' ? { x: w.slice(1, -1), ok: true } : { x: w, ok: false }) });
 /* Teile in der richtigen Reihenfolge; inline = Teile nebeneinander (Wörter), sonst untereinander */
 const S = (frage, items, erkl, inline) => ({ t: 'sortieren', frage, items, erkl, inline: inline !== false });
+/* B = Bild-Quiz: ein großes Emoji als „Bild“ (Emojis sind Teil des Geräts, keine Bilddatei). Optionen wie bei A. */
+const B = (emoji, frage, opt, ok, erkl) => Object.assign(A(frage, opt, ok, erkl), { emoji });
+/* W = Wahr oder falsch: ein englischer Satz (zeige) wird eingeblendet, Antwort True / False (feste Reihenfolge). */
+const W = (satz, wahr, erkl, frage) => Object.assign(A(frage || 'True or false? Stimmt das?', ['True', 'False'], wahr ? 0 : 1, erkl), { zeige: satz, fix: true });
+/* P = Paare verbinden: Tippe ein englisches Wort und dann die passende Bedeutung. items = [[englisch, deutsch], …] (4 bis 6 Paare, alle verschieden) */
+const P = (frage, items, erkl) => ({ t: 'paare', frage: frage || 'Match the pairs. Verbinde die passenden Paare.', items, erkl: erkl || 'Alle Paare gehören zusammen.' });
+/* ergaenze(id, aufgaben): hängt Aufgaben an den Vorrat eines Kapitels (für die Spiel-Pakete) */
+const ergaenze = (id, aufgaben) => { const t = BY[id]; if (!t || !t.pool) throw new Error('ergaenze: Kapitel ' + id + ' nicht gefunden'); t.pool.push(...aufgaben); };
 /* H: Englisch wird vorgelesen (audio), du wählst die richtige Antwort. */
 const H = (audio, frage, opt, ok, erkl) => Object.assign(A(frage, opt, ok, erkl), { audio });
 /* D: Diktat. Du hörst das Englische (audio) und tippst es. ok = Schreibweise(n), die gelten. */
@@ -4580,6 +4604,291 @@ Object.assign(THEMEN.find(t => t.id === 'j2u9'), {
 
 }
 
+{
+/* ===== module/spiele1.js ===== */
+/* Spielerische Zusatzaufgaben für das 1. Lernjahr (Bild-Quiz, True or false, Paare verbinden) */
+ergaenze('en0', [
+  B('☀️', 'Es ist früh am Morgen. Was sagst du?', ['Good morning.', 'Good night.', 'Goodbye.', 'Sorry.'], 0, 'Good morning = Guten Morgen.'),
+  B('🌙', 'Du gehst ins Bett. Was sagst du?', ['Good night.', 'Good morning.', 'Good afternoon.', 'Hello.'], 0, 'Good night = Gute Nacht.'),
+  W('The letter W is called “double-u”.', true, 'W = double-u (zwei u).'),
+  W('In British English the letter Z is called “zed”.', true, 'Im britischen Englisch heißt Z „zed“.'),
+  W('“Thank you” means “Bitte”.', false, 'Thank you = Danke. Bitte = please oder you’re welcome.'),
+  P(null, [['Hello', 'Hallo'], ['Goodbye', 'Auf Wiedersehen'], ['Please', 'Bitte (bei einer Bitte)'], ['Thank you', 'Danke'], ['Sorry', 'Entschuldigung']])
+]);
+ergaenze('en1', [
+  B('👋', 'Jemand fragt: “What’s your name?” Was antwortest du?', ['My name is Mia.', 'I’m ten years old.', 'I’m fine, thanks.', 'Yes, I am.'], 0, 'My name is … = Ich heiße …'),
+  B('😊', 'Jemand fragt: “How are you?” Dir geht es gut. Was sagst du?', ['I’m fine, thanks.', 'I’m from Vienna.', 'My name is Tom.', 'Nice to meet you.'], 0, 'I’m fine, thanks = Mir geht es gut, danke.'),
+  W('“I’m” is the short form of “I am”.', true, 'I’m = I am.'),
+  W('“Aren’t” is the short form of “am not”.', false, 'aren’t = are not. Für „I am not“ sagt man I’m not.'),
+  W('We say “He is from Spain.”', true, 'Zu he gehört is.'),
+  P(null, [['I am', 'ich bin'], ['you are', 'du bist'], ['he is', 'er ist'], ['we are', 'wir sind'], ['they are', 'sie sind']])
+]);
+ergaenze('en2', [
+  B('✋', 'Wie viele Finger hat eine Hand? Eine Hand hat …', ['five', 'six', 'four', 'ten'], 0, 'five = fünf.'),
+  B('🕷️', 'Wie viele Beine hat eine Spinne?', ['eight', 'six', 'ten', 'four'], 0, 'eight = acht.'),
+  W('Thirteen comes before fourteen.', true, '13 kommt vor 14.'),
+  W('“Forty” is spelled F-O-U-R-T-Y.', false, 'forty schreibt man ohne u: F-O-R-T-Y. (four und fourteen haben ein u.)'),
+  W('“Thirty” is the number 30.', true, 'thirty = 30, thirteen = 13.'),
+  P(null, [['six', 'sechs'], ['seven', 'sieben'], ['eight', 'acht'], ['nine', 'neun'], ['ten', 'zehn']])
+]);
+ergaenze('en3', [
+  B('✏️', 'What is this?', ['a pencil', 'a ruler', 'a rubber', 'a bag'], 0, 'a pencil = ein Bleistift.'),
+  B('📏', 'What is this?', ['a ruler', 'a pen', 'a book', 'a desk'], 0, 'a ruler = ein Lineal.'),
+  B('🎒', 'What is this?', ['a bag', 'a book', 'a chair', 'a board'], 0, 'a bag = eine Tasche.'),
+  W('The plural of “mouse” is “mice”.', true, 'one mouse, two mice.'),
+  W('The plural of “child” is “childs”.', false, 'children ist die Mehrzahl von child.'),
+  W('We say “an apple” because “apple” starts with a vowel sound.', true, 'Vor Vokal-Lauten steht an.'),
+  P(null, [['book', 'Buch'], ['door', 'Tür'], ['window', 'Fenster'], ['chair', 'Stuhl'], ['board', 'Tafel']])
+]);
+ergaenze('en4', [
+  B('🛏️', 'Was gibt es in einem Schlafzimmer? There is …', ['a bed', 'a car', 'a tree', 'a boat'], 0, 'a bed = ein Bett.'),
+  B('🐧', 'Welches Tier ist das?', ['a penguin', 'a parrot', 'a monkey', 'a snake'], 0, 'a penguin = ein Pinguin.'),
+  B('🐍', 'Welches Tier ist das?', ['a snake', 'a zebra', 'an elephant', 'a penguin'], 0, 'a snake = eine Schlange.'),
+  W('“There are two chairs in my room” is correct.', true, 'Bei der Mehrzahl: there are.'),
+  W('“Under” means “über”.', false, 'under = unter. über = over oder above.'),
+  W('“Behind” means “hinter”.', true, 'behind = hinter.'),
+  P(null, [['under', 'unter'], ['behind', 'hinter'], ['between', 'zwischen'], ['next to', 'neben'], ['in front of', 'vor (örtlich)']])
+]);
+ergaenze('en5', [
+  B('👵', 'Wer ist das? Das ist meine …', ['grandmother', 'aunt', 'sister', 'mother'], 0, 'grandmother = Großmutter.'),
+  B('👶', 'Wer ist das?', ['a baby', 'a teacher', 'a grandfather', 'a monkey'], 0, 'a baby = ein Baby.'),
+  W('My mother’s brother is my uncle.', true, 'uncle = Onkel.'),
+  W('“Whose bag is this?” asks who the bag belongs to.', true, 'Whose = wessen.'),
+  W('“He’s got a sister” means “He has got a sister”.', true, '’s kann has bedeuten.'),
+  P(null, [['mother', 'Mutter'], ['father', 'Vater'], ['aunt', 'Tante'], ['uncle', 'Onkel'], ['cousin', 'Cousin, Cousine']])
+]);
+ergaenze('en6', [
+  B('😢', 'How does he feel?', ['sad', 'happy', 'angry', 'tired'], 0, 'sad = traurig.'),
+  B('😴', 'How does she feel?', ['tired', 'excited', 'hungry', 'scared'], 0, 'tired = müde.'),
+  B('😠', 'How does he feel?', ['angry', 'happy', 'thirsty', 'bored'], 0, 'angry = wütend.'),
+  W('Saturday and Sunday are the weekend.', true, 'the weekend = das Wochenende.'),
+  W('“Thirsty” means “hungrig”.', false, 'thirsty = durstig. hungry = hungrig.'),
+  P(null, [['happy', 'glücklich'], ['sad', 'traurig'], ['angry', 'wütend'], ['scared', 'ängstlich'], ['bored', 'gelangweilt']])
+]);
+ergaenze('en7', [
+  B('🏊', 'What can she do?', ['She can swim.', 'She can run.', 'She can sing.', 'She can cook.'], 0, 'swim = schwimmen.'),
+  B('🎸', 'What can he play? He can play the …', ['guitar', 'piano', 'drums', 'flute'], 0, 'guitar = Gitarre.'),
+  B('🚴', 'What can she do?', ['She can ride a bike.', 'She can swim.', 'She can dance.', 'She can draw.'], 0, 'ride a bike = Rad fahren.'),
+  W('“I can swim” means “Ich kann schwimmen”.', true, 'can = können.'),
+  W('We add -s to “can” after he / she / it.', false, 'Kein -s: She can dance.'),
+  P(null, [['swim', 'schwimmen'], ['dance', 'tanzen'], ['sing', 'singen'], ['draw', 'zeichnen'], ['climb', 'klettern']])
+]);
+ergaenze('en8', [
+  B('🚌', 'How does she go to school?', ['by bus', 'by bike', 'on foot', 'by car'], 0, 'by bus = mit dem Bus.'),
+  B('🛌', 'Du bist müde und gehst jetzt …', ['I go to bed.', 'I get up.', 'I have lunch.', 'I brush my teeth.'], 0, 'go to bed = ins Bett gehen.'),
+  B('🪥', 'Was machst du mit einer Zahnbürste?', ['brush your teeth', 'have a shower', 'do homework', 'watch TV'], 0, 'brush your teeth = Zähne putzen.'),
+  W('“He watches TV”: watches has -es because watch ends in -ch.', true, 'Nach -ch, -sh, -s, -x, -o kommt -es.'),
+  W('In the Present Simple we add -s to “I” and “you”.', false, 'Das -s kommt nur zu he / she / it.'),
+  W('We say “He has breakfast”, not “He haves breakfast”.', true, 'have wird zu has.'),
+  P(null, [['get up', 'aufstehen'], ['have breakfast', 'frühstücken'], ['go to bed', 'ins Bett gehen'], ['have a shower', 'duschen'], ['do homework', 'Hausübung machen']])
+]);
+ergaenze('en9', [
+  B('🍕', 'What is this?', ['pizza', 'soup', 'bread', 'cheese'], 0, 'pizza = Pizza.'),
+  B('🧀', 'What is this?', ['cheese', 'bread', 'fish', 'fruit'], 0, 'cheese = Käse.'),
+  B('🥛', 'What is this?', ['milk', 'juice', 'tea', 'water'], 0, 'milk = Milch.'),
+  W('In Britain “crisps” are Kartoffelchips.', true, 'crisps = Chips (zum Knabbern).'),
+  W('In Britain “chips” are Pommes frites.', true, 'chips = Pommes frites.'),
+  W('“Sometimes” means “immer”.', false, 'sometimes = manchmal. always = immer.'),
+  P(null, [['bread', 'Brot'], ['cheese', 'Käse'], ['fish', 'Fisch'], ['meat', 'Fleisch'], ['soup', 'Suppe']])
+]);
+ergaenze('en10', [
+  B('👕', 'What is this?', ['a T-shirt', 'a jumper', 'a skirt', 'a cap'], 0, 'a T-shirt = ein T-Shirt.'),
+  B('👖', 'What are these?', ['jeans', 'socks', 'shoes', 'skirts'], 0, 'jeans = Jeans (Mehrzahl).'),
+  B('🧢', 'What is this?', ['a cap', 'a dress', 'a jacket', 'a shoe'], 0, 'a cap = eine Kappe.'),
+  W('“Trousers” and “jeans” are always plural: a pair of jeans.', true, 'a pair of jeans / trousers.'),
+  W('“Does he like jeans?” is a correct question.', true, 'Bei he / she / it steht does.'),
+  P(null, [['red', 'rot'], ['blue', 'blau'], ['green', 'grün'], ['yellow', 'gelb'], ['black', 'schwarz'], ['white', 'weiß']])
+]);
+ergaenze('en11', [
+  B('🐶', 'What is this?', ['a dog', 'a cat', 'a rabbit', 'a horse'], 0, 'a dog = ein Hund.'),
+  B('🐰', 'What is this?', ['a rabbit', 'a mouse', 'a horse', 'a goldfish'], 0, 'a rabbit = ein Kaninchen.'),
+  B('🐴', 'What is this?', ['a horse', 'a dog', 'a parrot', 'a cat'], 0, 'a horse = ein Pferd.'),
+  W('“Who feeds the dog?” asks about a person.', true, 'Who = wer.'),
+  W('“Him” is for girls.', false, 'him = ihn (männlich). her = sie (weiblich).'),
+  P(null, [['dog', 'Hund'], ['cat', 'Katze'], ['horse', 'Pferd'], ['rabbit', 'Kaninchen'], ['parrot', 'Papagei']])
+]);
+ergaenze('en12', [
+  B('💷', 'Das ist britisches Geld. Es heißt …', ['pound', 'euro', 'dollar', 'cent'], 0, 'pound = Pfund (£).'),
+  B('🛍️', 'Wo kaufst du ein?', ['in a shop', 'in a zoo', 'in a park', 'in a school'], 0, 'shop = Geschäft.'),
+  W('There are 100 pence in a pound.', true, '1 pound = 100 pence.'),
+  W('“Cheap” means “teuer”.', false, 'cheap = billig. expensive = teuer.'),
+  W('“Those” is the plural of “that”.', true, 'that → those, this → these.'),
+  P(null, [['cheap', 'billig'], ['expensive', 'teuer'], ['price', 'Preis'], ['shop', 'Geschäft'], ['pound', 'Pfund']])
+]);
+ergaenze('en13', [
+  B('🕐', 'What time is it?', ['It’s one o’clock.', 'It’s two o’clock.', 'It’s half past one.', 'It’s ten past one.'], 0, '🕐 zeigt 1:00 Uhr.'),
+  B('🕧', 'What time is it?', ['It’s half past twelve.', 'It’s twelve o’clock.', 'It’s quarter to one.', 'It’s ten past twelve.'], 0, '🕧 zeigt 12:30. half past twelve = halb eins.'),
+  B('📖', 'What is she doing?', ['She’s reading.', 'She’s running.', 'She’s swimming.', 'She’s cooking.'], 0, 'She’s reading = Sie liest gerade.'),
+  W('“Half past six” is 6:30.', true, 'half past six = 6:30, im Deutschen „halb sieben“.'),
+  W('“Quarter to nine” is 8:45.', true, 'quarter to nine = Viertel vor neun.'),
+  P(null, [['five past six', '6:05'], ['quarter past six', '6:15'], ['half past six', '6:30'], ['quarter to seven', '6:45'], ['ten to seven', '6:50']])
+]);
+ergaenze('en14', [
+  B('🎂', 'Was feierst du einmal im Jahr?', ['my birthday', 'Christmas', 'Easter', 'Halloween'], 0, 'birthday = Geburtstag.'),
+  B('🎄', 'Welches Fest ist das?', ['Christmas', 'Easter', 'Halloween', 'a birthday'], 0, 'Christmas = Weihnachten.'),
+  B('🎃', 'Welches Fest ist das?', ['Halloween', 'Christmas', 'Easter', 'New Year'], 0, 'Halloween = 31. Oktober.'),
+  W('“The first of May” is 1 May.', true, 'first = erster.'),
+  W('We say “on May”.', false, 'Richtig: in May. Aber: on Monday, on 5 May.'),
+  W('“I was at home” – “was” is the past of “am” and “is”.', true, 'was = war.'),
+  P(null, [['January', 'Jänner'], ['February', 'Februar'], ['March', 'März'], ['May', 'Mai'], ['October', 'Oktober']])
+]);
+ergaenze('en15', [
+  B('⚽', 'Yesterday I ___ football.', ['played', 'play', 'plays', 'playing'], 0, 'Gestern → Past Simple: played.'),
+  B('📞', 'Yesterday she ___ her friend.', ['called', 'call', 'calls', 'calling'], 0, 'Past Simple: call → called.'),
+  W('The Past Simple of “walk” is “walked”.', true, 'walk → walked.'),
+  W('The Past Simple of “stop” is “stoped”.', false, 'Richtig: stopped (der Endkonsonant verdoppelt sich).'),
+  W('“Yesterday” and “last week” often go with the Past Simple.', true, 'Das sind Signalwörter für die Vergangenheit.'),
+  P(null, [['first', 'zuerst'], ['then', 'dann'], ['after that', 'danach'], ['in the end', 'am Ende'], ['yesterday', 'gestern']])
+]);
+ergaenze('en16', [
+  B('🍽️', 'Yesterday I ___ lunch at school.', ['ate', 'eat', 'eaten', 'eating'], 0, 'eat → ate.'),
+  B('🏊', 'Last summer she ___ in the sea.', ['swam', 'swim', 'swum', 'swims'], 0, 'swim → swam.'),
+  W('The Past Simple of “go” is “went”.', true, 'go → went.'),
+  W('The Past Simple of “have” is “haved”.', false, 'have → had.'),
+  W('After “didn’t” we use the base form: I didn’t go.', true, 'didn’t + Grundform.'),
+  P(null, [['went', 'ging (gehen)'], ['saw', 'sah (sehen)'], ['ate', 'aß (essen)'], ['bought', 'kaufte (kaufen)'], ['took', 'nahm (nehmen)']])
+]);
+ergaenze('en17', [
+  B('☔', 'Look at the sky! It’s going to ___ .', ['rain', 'rains', 'rained', 'raining'], 0, 'going to + Grundform.'),
+  B('🎂', 'Tomorrow is my birthday. I’m going to ___ a party.', ['have', 'having', 'had', 'has'], 0, 'going to + have.'),
+  W('“I’m going to swim” is about a plan for the future.', true, 'going to = Plan, Vorhaben.'),
+  W('After “going to” we use the base form: I’m going to play.', true, 'going to + Grundform.'),
+  W('“Tomorrow” and “next week” often go with “going to”.', true, 'Zukunftswörter.'),
+  P(null, [['tomorrow', 'morgen'], ['tonight', 'heute Abend'], ['next week', 'nächste Woche'], ['this summer', 'diesen Sommer'], ['in the holidays', 'in den Ferien']])
+]);
+
+}
+
+{
+/* ===== module/spiele2.js ===== */
+/* Spielerische Zusatzaufgaben für das 2. Lernjahr (Bild-Quiz, True or false, Paare verbinden) */
+ergaenze('j2u1', [
+  B('🧪', 'Which school subject is this?', ['Science', 'History', 'Music', 'Art'], 0, 'Science = Naturwissenschaften.'),
+  B('🎨', 'Which school subject is this?', ['Art', 'Maths', 'Geography', 'PE'], 0, 'Art = Kunst.'),
+  B('➗', 'Which school subject is this?', ['Maths', 'Music', 'English', 'History'], 0, 'Maths = Mathematik (britisch).'),
+  W('“Maths” is the British short form of “mathematics”.', true, 'In den USA heißt es math.'),
+  W('“Geography” is about maps and countries.', true, 'Geography = Geografie.'),
+  P(null, [['History', 'Geschichte'], ['Geography', 'Geografie'], ['Music', 'Musik'], ['Art', 'Kunst'], ['PE', 'Turnen']])
+]);
+ergaenze('j2u2', [
+  B('🥱', 'The film is …', ['boring', 'bored', 'bore', 'borrow'], 0, 'Die Sache ist boring, du bist bored.'),
+  B('🤩', 'I’m … about the trip.', ['excited', 'exciting', 'excite', 'excites'], 0, 'Du bist excited, die Reise ist exciting.'),
+  W('We say “The lesson is boring” (not “bored”).', true, '-ing beschreibt die Sache.'),
+  W('“I’m interested” means that I want to know more about something.', true, 'interested = interessiert.'),
+  W('The Past Simple of “play” is “played”.', true, 'play → played.'),
+  P(null, [['boring', 'langweilig'], ['bored', 'gelangweilt'], ['exciting', 'spannend'], ['excited', 'aufgeregt'], ['interesting', 'interessant']])
+]);
+ergaenze('j2u3', [
+  B('🎃', 'What is this?', ['a pumpkin', 'an apple', 'a ball', 'a lamp'], 0, 'pumpkin = Kürbis.'),
+  B('👻', 'What is this?', ['a ghost', 'a bat', 'a spider', 'a cat'], 0, 'ghost = Geist.'),
+  B('🦇', 'What is this?', ['a bat', 'a bird', 'a ghost', 'a mouse'], 0, 'bat = Fledermaus.'),
+  W('“Should” is used for advice.', true, 'You should … = Du solltest …'),
+  W('After “should” we use the base form: You should go.', true, 'should + Grundform.'),
+  W('“Shouldn’t” means “müssen”.', false, 'shouldn’t = sollte nicht.'),
+  P(null, [['ghost', 'Geist'], ['pumpkin', 'Kürbis'], ['bat', 'Fledermaus'], ['costume', 'Kostüm'], ['spider', 'Spinne']])
+]);
+ergaenze('j2u4', [
+  B('🐘', 'An elephant is ___ than a mouse.', ['bigger', 'big', 'biggest', 'more big'], 0, 'Komparativ: big → bigger.'),
+  B('🐢', 'A tortoise is ___ than a rabbit.', ['slower', 'slow', 'slowest', 'more slow'], 0, 'slow → slower.'),
+  B('🐆', 'The cheetah is the ___ animal.', ['fastest', 'faster', 'fast', 'most fast'], 0, 'Superlativ: fast → the fastest.'),
+  W('“good – better – best” are irregular.', true, 'Unregelmäßige Steigerung.'),
+  W('The comparative of “big” is “bigger”.', true, 'Der Endkonsonant verdoppelt sich.'),
+  W('The superlative of “beautiful” is “beautifulest”.', false, 'Richtig: the most beautiful.'),
+  P(null, [['big', 'groß'], ['small', 'klein'], ['fast', 'schnell'], ['slow', 'langsam'], ['heavy', 'schwer']])
+]);
+ergaenze('j2u5', [
+  B('🏥', 'What is this building?', ['a hospital', 'a school', 'a bank', 'a church'], 0, 'hospital = Krankenhaus.'),
+  B('🏫', 'What is this building?', ['a school', 'a hospital', 'a shop', 'a park'], 0, 'school = Schule.'),
+  B('🏦', 'What is this building?', ['a bank', 'a school', 'a station', 'a cinema'], 0, 'bank = Bank.'),
+  W('“Turn left” means “bieg rechts ab”.', false, 'left = links, right = rechts.'),
+  W('“Go straight on” means “geh geradeaus”.', true, 'straight on = geradeaus.'),
+  P(null, [['turn left', 'links abbiegen'], ['turn right', 'rechts abbiegen'], ['go straight on', 'geradeaus gehen'], ['opposite', 'gegenüber'], ['corner', 'Ecke']])
+]);
+ergaenze('j2u6', [
+  B('⛺', 'What is this?', ['a tent', 'a house', 'a bed', 'a boat'], 0, 'tent = Zelt.'),
+  B('🔥', 'What is this?', ['a campfire', 'a lamp', 'a sun', 'a torch'], 0, 'campfire = Lagerfeuer.'),
+  B('🔦', 'What do you use in the dark? (British English)', ['a torch', 'a rubber', 'a ruler', 'a map'], 0, 'torch = Taschenlampe (britisch).'),
+  W('“You don’t have to” means “du musst nicht”.', true, 'Es ist nicht nötig.'),
+  W('“You mustn’t” and “You don’t have to” mean the same.', false, 'mustn’t = nicht dürfen (verboten). don’t have to = nicht müssen.'),
+  P(null, [['tent', 'Zelt'], ['campfire', 'Lagerfeuer'], ['torch', 'Taschenlampe'], ['sleeping bag', 'Schlafsack'], ['map', 'Landkarte']])
+]);
+ergaenze('j2u7', [
+  B('🎬', 'Let’s go to the …', ['cinema', 'bank', 'hospital', 'library'], 0, 'cinema = Kino.'),
+  B('🏊', 'We’re going to the swimming pool. We’re going to …', ['swim', 'read', 'cook', 'sleep'], 0, 'swim = schwimmen.'),
+  W('“Might” shows that something is possible.', true, 'might = könnte, vielleicht.'),
+  W('“I might go” means “Ich gehe sicher”.', false, 'might = vielleicht. Sicher wäre: I’m going to go.'),
+  W('“Would you like to come to my party?” is an invitation.', true, 'Das ist eine Einladung.'),
+  P(null, [['invite', 'einladen'], ['party', 'Party'], ['maybe', 'vielleicht'], ['I’d love to.', 'Sehr gern.'], ['Sorry, I can’t.', 'Tut mir leid, ich kann nicht.']])
+]);
+ergaenze('j2u8', [
+  B('🚀', 'What is this?', ['a rocket', 'a plane', 'a car', 'a boat'], 0, 'rocket = Rakete.'),
+  B('👽', 'What is this?', ['an alien', 'a robot', 'a ghost', 'a monkey'], 0, 'alien = Außerirdische(r).'),
+  B('🤖', 'What is this?', ['a robot', 'an alien', 'a computer', 'a ghost'], 0, 'robot = Roboter.'),
+  W('The Past Simple of “land” is “landed”.', true, 'land → landed.'),
+  W('The -ed in “wanted” is pronounced /ɪd/.', true, 'Nach t und d spricht man -ed als /ɪd/.'),
+  P(null, [['rocket', 'Rakete'], ['alien', 'Außerirdische(r)'], ['robot', 'Roboter'], ['planet', 'Planet'], ['space', 'Weltraum']])
+]);
+ergaenze('j2u9', [
+  B('🥗', 'What is this?', ['a salad', 'a cake', 'a soup', 'a sandwich'], 0, 'salad = Salat.'),
+  B('🍰', 'What is this?', ['a cake', 'a salad', 'a pizza', 'a burger'], 0, 'cake = Kuchen, Torte.'),
+  B('🧾', 'In a restaurant, you ask for the …', ['bill', 'menu', 'plate', 'fork'], 0, 'bill = Rechnung.'),
+  W('“Can I have the bill, please?” asks for the check.', true, 'bill = Rechnung.'),
+  W('We use “any” in questions and negative sentences.', true, 'Have you got any …? I haven’t got any …'),
+  P(null, [['menu', 'Speisekarte'], ['waiter', 'Kellner'], ['bill', 'Rechnung'], ['starter', 'Vorspeise'], ['dessert', 'Nachspeise']])
+]);
+ergaenze('j2u10', [
+  B('👶', 'What is this?', ['a baby', 'a teacher', 'a grandfather', 'a monkey'], 0, 'baby = Baby.'),
+  B('👴', 'Who is this?', ['a grandfather', 'a baby', 'a sister', 'an aunt'], 0, 'grandfather = Großvater.'),
+  W('“I like swimming” is correct.', true, 'like + -ing.'),
+  W('“You mustn’t run in the corridor” means “Du darfst nicht rennen”.', true, 'mustn’t = nicht dürfen.'),
+  W('“Must” means “müssen”.', true, 'must = müssen.'),
+  P(null, [['grandparents', 'Großeltern'], ['niece', 'Nichte'], ['nephew', 'Neffe'], ['twins', 'Zwillinge'], ['relatives', 'Verwandte']])
+]);
+ergaenze('j2u11', [
+  B('🛋️', 'What is this?', ['a sofa', 'a bed', 'a table', 'a lamp'], 0, 'sofa = Sofa.'),
+  B('🚿', 'You have a wash in the …', ['shower', 'kitchen', 'garden', 'bedroom'], 0, 'shower = Dusche.'),
+  W('“Whose” asks who something belongs to.', true, 'Whose bag is this?'),
+  W('“This book is mine” means “Das Buch gehört mir”.', true, 'mine = meins.'),
+  W('We say “yours book”.', false, 'Vor einem Nomen heißt es your book. yours steht allein: The book is yours.'),
+  P(null, [['kitchen', 'Küche'], ['bathroom', 'Badezimmer'], ['living room', 'Wohnzimmer'], ['bedroom', 'Schlafzimmer'], ['garden', 'Garten']])
+]);
+ergaenze('j2u12', [
+  B('🤒', 'The boy is ill. He’s got a …', ['temperature', 'torch', 'tent', 'ticket'], 0, 'a temperature = Fieber.'),
+  B('🦷', 'What’s the matter?', ['I’ve got a toothache.', 'I’ve got a headache.', 'I’ve got a cold.', 'I’ve got a cough.'], 0, 'toothache = Zahnschmerzen.'),
+  W('The Present Perfect is made with have / has and the past participle.', true, 'have/has + Partizip.'),
+  W('The past participle of “go” is “went”.', false, 'go – went – gone.'),
+  W('The past participle of “eat” is “eaten”.', true, 'eat – ate – eaten.'),
+  P(null, [['headache', 'Kopfschmerzen'], ['toothache', 'Zahnschmerzen'], ['stomach ache', 'Bauchschmerzen'], ['sore throat', 'Halsschmerzen'], ['cough', 'Husten']])
+]);
+ergaenze('j2u13', [
+  B('☀️', 'What’s the weather like?', ['It’s sunny.', 'It’s rainy.', 'It’s snowy.', 'It’s foggy.'], 0, 'sunny = sonnig.'),
+  B('🌧️', 'What’s the weather like?', ['It’s rainy.', 'It’s sunny.', 'It’s windy.', 'It’s hot.'], 0, 'rainy = regnerisch.'),
+  B('❄️', 'What’s the weather like?', ['It’s snowing.', 'It’s raining.', 'It’s sunny.', 'It’s hot.'], 0, 'snow = Schnee.'),
+  W('“Will” is used for predictions and promises.', true, 'I’ll help you.'),
+  W('Adverbs of manner often end in -ly, for example “quickly”.', true, 'quick → quickly.'),
+  W('The adverb of “good” is “well”.', true, 'He plays well.'),
+  P(null, [['sunny', 'sonnig'], ['cloudy', 'bewölkt'], ['windy', 'windig'], ['foggy', 'neblig'], ['stormy', 'stürmisch']])
+]);
+ergaenze('j2u14', [
+  B('⚽', 'What sport is this?', ['football', 'tennis', 'basketball', 'golf'], 0, 'football = Fußball.'),
+  B('🎾', 'What sport is this?', ['tennis', 'football', 'swimming', 'skiing'], 0, 'tennis = Tennis.'),
+  B('🏀', 'What sport is this?', ['basketball', 'tennis', 'football', 'rugby'], 0, 'basketball = Basketball.'),
+  W('“He’s been to London” means that he is back from London.', true, 'been = war dort und ist zurück.'),
+  W('“Already” is often used in positive sentences.', true, 'I’ve already finished.'),
+  W('“Yet” is used in questions and negative sentences.', true, 'Have you finished yet? I haven’t finished yet.'),
+  P(null, [['already', 'schon'], ['yet', 'schon / noch (in Fragen, Verneinung)'], ['ever', 'jemals'], ['never', 'nie'], ['just', 'gerade eben']])
+]);
+ergaenze('j2u15', [
+  B('🦴', 'What does a dog like?', ['a bone', 'a book', 'a bag', 'a bike'], 0, 'bone = Knochen.'),
+  B('🐟', 'What is this?', ['a fish', 'a bird', 'a cat', 'a frog'], 0, 'fish = Fisch.'),
+  W('“So do I” means “Ich auch”.', true, 'Nach einem positiven Satz: A: I like pizza. B: So do I.'),
+  W('“Neither do I” means “Ich auch nicht”.', true, 'Nach einem verneinten Satz.'),
+  W('After “I don’t like fish” we say “So do I”.', false, 'Richtig: Neither do I.'),
+  P(null, [['lead', 'Leine'], ['cage', 'Käfig'], ['vet', 'Tierarzt'], ['collar', 'Halsband'], ['bowl', 'Napf, Schüssel']])
+]);
+
+}
+
 /* ===== teile/04-kern.js ===== */
 /* ==========================================================================
    TEIL 4: KERN (Browser): Bauhilfen, Fortschritt, Vorlesen, Eingabefeld
@@ -4732,6 +5041,25 @@ function enFeld(opt) {
   return { inp, leiste: sonderleiste(inp) };
 }
 
+/* Doppelte Abfragekarten je Kapitel entfernen (gleicher englischer Text) */
+THEMEN.forEach(t => { if (t.karten) { const g = new Set(); t.karten = t.karten.filter(k => { const x = grundform(k[0]); if (g.has(x)) return false; g.add(x); return true; }); } });
+
+/* Automatische Aufgaben aus den Abfragekarten eines Kapitels: „Paare verbinden“ und ein Hör-Wort.
+   Sie werden bei jeder Runde neu gemischt, so ist jede Runde etwas anders. */
+function karteKurz(k) { return k[0].length <= 24 && k[1].length <= 30 && !/[·/]/.test(k[0] + k[1]); }
+function autoAufgaben(t, mitTon) {
+  const karten = (t.karten || []).filter(karteKurz);
+  const unique = [], en = new Set(), de = new Set();
+  for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b)) continue; en.add(a); de.add(b); unique.push(k); }
+  const out = [];
+  if (unique.length >= 5) out.push(P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.'));
+  if (mitTon && unique.length >= 4) {
+    const k = unique[unique.length - 1], falsch = shuffle(unique.filter(x => x !== k)).slice(0, 3).map(x => x[1]);
+    out.push(H(k[0], 'Du hörst etwas auf Englisch. Was bedeutet es?', [k[1], ...falsch], 0, k[0] + ' = ' + k[1]));
+  }
+  return out;
+}
+
 function view(fn) {
   if (cleanup) { cleanup(); cleanup = null; }
   if (hatSynth) { try { speechSynthesis.cancel(); } catch (e) {} }
@@ -4749,7 +5077,7 @@ let cleanup = null;
    ========================================================================== */
 function exAuswahl(ex, box) {
   let sel = -1, locked = false;
-  const order = shuffle(ex.opt.map((_, i) => i));
+  const order = ex.fix ? ex.opt.map((_, i) => i) : shuffle(ex.opt.map((_, i) => i));
   const btns = order.map(i => {
     const b = h('button', { type: 'button', class: 'opt', role: 'radio', 'aria-checked': 'false', lang: ex.optLang === 'de' ? 'de' : 'en-GB', onclick: () => {
       if (locked) return;
@@ -4804,6 +5132,43 @@ function exZuordnen(ex, box) {
       r.row.classList.add(ok ? 'ok' : 'bad');
       if (!ok) r.row.append(h('span', { class: 'zl' }, '→ ' + ex.kat[r.k]));
     })
+  };
+}
+
+/* Paare verbinden: erst ein englisches Wort antippen, dann die passende deutsche Bedeutung */
+function exPaare(ex, box) {
+  const n = ex.items.length;
+  let waehl = null, fehler = 0, fertig = 0, locked = false;
+  const mk = (txt, lang, i, seite) => {
+    const b = h('button', { type: 'button', class: 'opt paar', lang, 'aria-pressed': 'false' }, txt);
+    b.onclick = () => klick(b, i, seite);
+    return b;
+  };
+  const links = ex.items.map(([e], i) => mk(e, 'en-GB', i, 'l'));
+  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, 'de', o.i, 'r'));
+  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
+  function klick(b, i, seite) {
+    if (locked || b.disabled) return;
+    if (!waehl || waehl.seite === seite) {
+      if (waehl) { waehl.b.classList.remove('sel'); waehl.b.setAttribute('aria-pressed', 'false'); }
+      waehl = { b, i, seite }; b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); return;
+    }
+    const a = waehl; waehl = null; a.b.classList.remove('sel'); a.b.setAttribute('aria-pressed', 'false');
+    if (a.i === i) {
+      [a.b, b].forEach(x => { x.classList.add('ok'); x.disabled = true; }); fertig++;
+      info.textContent = fertig === n ? '✓ Alle Paare gefunden! Tippe auf „Prüfen“.' : `✓ Passt! Noch ${n - fertig} Paar(e).`;
+    } else {
+      fehler++; [a.b, b].forEach(x => x.classList.add('bad'));
+      info.textContent = '✗ Das passt nicht zusammen.';
+      setTimeout(() => [a.b, b].forEach(x => x.classList.remove('bad')), 700);
+    }
+  }
+  box.append(info, h('div', { class: 'paare' }, h('div', { class: 'paare-spalte' }, links), h('div', { class: 'paare-spalte' }, rechts)));
+  return {
+    answered: () => fertig === n,
+    score: () => Math.max(0, 1 - fehler / (n + 1)),
+    lock: () => { locked = true; },
+    reveal: () => (fehler ? `Du hattest ${fehler} falsche${fehler === 1 ? 'n' : ''} Versuch${fehler === 1 ? '' : 'e'}. ` : '')
   };
 }
 
@@ -4868,8 +5233,10 @@ function exSortieren(ex, box) {
 function buildEx(ex) {
   const box = h('div', { class: 'ex' });
   box.append(h('p', { class: 'ex-frage' }, ex.frage));
+  if (ex.emoji) box.append(h('p', { class: 'emoji-gross' }, ex.emoji));
+  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: 'en-GB' }, ex.zeige));
   if (ex.audio) box.append(h('p', { class: 'audio-zeile' }, sprechKnoepfe(ex.audio)));
-  const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren })[ex.t](ex, box);
+  const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren, paare: exPaare })[ex.t](ex, box);
   const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
   box.append(fb);
   return {
@@ -5250,7 +5617,7 @@ function themaPage(id) {
     const n = Math.min(RUNDE, t.pool.length);
     wrap.append(h('section', { class: 'abschnitt' }, h('h2', null, 'Jetzt bist du dran'),
       begleiter(BEGLEITER_TIPPS[hashStr(id) % BEGLEITER_TIPPS.length]),
-      h('p', null, `${n} Aufgaben aus einem Vorrat von ${t.pool.length}, jedes Mal neu gemischt. Ab 70 % hast du das Kapitel geschafft.`),
+      h('p', null, `${n} Aufgaben aus einem Vorrat von ${t.pool.length} (dazu Paare- und Hör-Aufgaben aus den Wörtern des Kapitels), jedes Mal neu gemischt. Ab 70 % hast du das Kapitel geschafft.`),
       h('div', { class: 'btnrow' },
         h('a', { class: 'btn', href: '#/ueben/' + id }, p ? 'Nochmal üben' : 'Üben starten'),
         h('a', { class: 'btn sec', href: '#/eltern/abfrage?k=' + id }, 'Abfragen (Eltern-Modus)'))));
@@ -5272,7 +5639,8 @@ async function ueben(id) {
   /* Aufgaben mit Ton nur, wenn eine lokale englische Stimme da ist */
   const vorrat = t.pool.filter(ex => !ex.audio || TTS.bereit);
   const ohneTon = vorrat.length < t.pool.length;
-  const tasks = shuffle(vorrat).slice(0, Math.min(RUNDE, vorrat.length)).map(ex => ({ tid: id, ex }));
+  const auto = autoAufgaben(t, TTS.bereit).slice(0, 2);
+  const tasks = shuffle(shuffle(vorrat).slice(0, Math.min(RUNDE, vorrat.length) - auto.length).concat(auto)).map(ex => ({ tid: id, ex }));
   const head = h('p', { class: 'crumb' }, h('a', { href: '#/thema/' + id }, '← ' + t.titel));
   if (ohneTon) app.append(h('p', { class: 'hint-box' }, 'Auf diesem Gerät ist keine englische Stimme installiert, deshalb fehlen die Hör-Aufgaben. Wie du eine Stimme installierst, steht unter „Vorlesen einstellen“ (Link unten auf jeder Seite).'));
   runner(tasks, res => {
@@ -5362,7 +5730,7 @@ function spielFreischalten(id) {
   saveProg();
 }
 const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const artikelWeg = s => s.replace(/^(el|la|los|las|un|una|unos|unas)\s+/i, '');
+const artikelWeg = s => s.replace(/^(the|a|an|to)\s+/i, '');
 
 /* Kleiner Hinweis auf der Kapitelseite und der Ergebnisseite */
 function spielHinweis(id) {
@@ -5404,7 +5772,7 @@ function spielPage(id) {
 function spielLaeuft(t, wrap, bis) {
   const id = t.id;
   const paare = t.karten.map(k => ({ en: k[0], de: k[1] }));
-  const punkte = { memory: 0, blitz: 0, salat: 0 };
+  const punkte = { memory: 0, blitz: 0, salat: 0, ballon: 0, wahr: 0, hoer: 0 };
   let ende = false, gen = 0;
   const zeit = h('strong', { class: 'spiel-zeit' }, mmss(bis - Date.now()));
   const kopf = h('div', { class: 'spiel-kopf' }, h('span', null, '⏱ Noch ', zeit), h('span', { class: 'sr', role: 'status', 'aria-live': 'polite', id: 'spiel-ansage' }));
@@ -5433,7 +5801,8 @@ function spielLaeuft(t, wrap, bis) {
     buehne.replaceChildren(h('div', { class: 'card' },
       begleiter('Time’s up! Die Spielzeit ist um. Gut gespielt!', 'jubel'),
       h('h2', null, 'Deine Punkte'),
-      h('ul', null, zeile('Memory (gefundene Paare)', punkte.memory, 'memory'), zeile('Blitz (richtige Antworten)', punkte.blitz, 'blitz'), zeile('Buchstabensalat (Punkte)', punkte.salat, 'salat')),
+      h('ul', null, zeile('Memory (gefundene Paare)', punkte.memory, 'memory'), zeile('Blitz (richtige Antworten)', punkte.blitz, 'blitz'), zeile('Buchstabensalat (Punkte)', punkte.salat, 'salat'),
+        zeile('Ballon-Rätsel (Punkte)', punkte.ballon, 'ballon'), zeile('True or false (richtige Antworten)', punkte.wahr, 'wahr'), zeile('Hör-Blitz (richtige Antworten)', punkte.hoer, 'hoer')),
       h('p', null, 'Um wieder zu spielen, mach noch einmal eine Übungsrunde mit 100 %.'),
       h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/ueben/' + id }, 'Nochmal üben'), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Zum Kapitel'), h('a', { class: 'btn sec', href: '#/' }, 'Lernpfad'))));
   }
@@ -5443,6 +5812,9 @@ function spielLaeuft(t, wrap, bis) {
 
   /* Menü ------------------------------------------------------------ */
   const salatKand = paare.map(p => ({ w: artikelWeg(p.en).replace(/[?!.]/g, ''), de: p.de })).filter(k => /^[a-z]+$/i.test(k.w) && k.w.length >= 4 && k.w.length <= 12);
+  /* Für das Ballon-Rätsel dürfen es auch kurze Wendungen sein (Leerzeichen und Apostroph werden gezeigt) */
+  const ballonKand = paare.map(p => ({ w: artikelWeg(p.en).replace(/[?!.,]/g, '').replace(/[’‘]/g, "'").trim(), de: p.de }))
+    .filter(k => /^[a-z' -]+$/i.test(k.w) && k.w.replace(/[^a-z]/gi, '').length >= 4 && k.w.replace(/[^a-z]/gi, '').length <= 16 && k.w.split(' ').length <= 3);
   function menue() {
     gen++;
     buehne.replaceChildren(
@@ -5450,6 +5822,9 @@ function spielLaeuft(t, wrap, bis) {
       h('div', { class: 'spiel-menue' },
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: memory }, h('strong', null, '🃏 Memory'), h('span', { class: 'small' }, 'Finde die Paare: englisches Wort und deutsche Bedeutung.')),
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: blitz }, h('strong', null, '⚡ Blitz'), h('span', { class: 'small' }, 'Wähle schnell die richtige Übersetzung, hin und zurück.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', disabled: ballonKand.length < 4, onclick: ballon }, h('strong', null, '🎈 Ballon-Rätsel'), h('span', { class: 'small' }, ballonKand.length < 4 ? 'Für dieses Thema gibt es zu wenige einzelne Wörter.' : 'Rate Wort oder Wendung Buchstabe für Buchstabe. Sechs Fehler und die Ballons sind weg.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', onclick: wahrfalsch }, h('strong', null, '✅ True or false?'), h('span', { class: 'small' }, 'Stimmt die Übersetzung? Entscheide schnell.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', disabled: !TTS.bereit, onclick: hoerBlitz }, h('strong', null, '🎧 Hör-Blitz'), h('span', { class: 'small' }, TTS.bereit ? 'Hör das englische Wort oder den Satz und wähle die Bedeutung.' : 'Dafür braucht dein Gerät eine englische Stimme (siehe „Vorlesen einstellen“).')),
         h('button', { type: 'button', class: 'opt spiel-wahl', disabled: salatKand.length < 4, onclick: salat }, h('strong', null, '🔤 Buchstabensalat'), h('span', { class: 'small' }, salatKand.length < 4 ? 'Für dieses Thema gibt es zu wenige einzelne Wörter.' : 'Bring die Buchstaben in die richtige Reihenfolge und schreibe das Wort.'))));
   }
   const zurueck = () => h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn sec', onclick: menue }, '← Anderes Spiel'));
@@ -5555,6 +5930,96 @@ function spielLaeuft(t, wrap, bis) {
     zeigePunkte('salat');
     buehne.replaceChildren(h('h2', null, '🔤 Buchstabensalat'), punkteAnzeige, box, zurueck());
     neu();
+  }
+
+  /* Ballon-Rätsel (wie Galgenmännchen, aber freundlich): Buchstaben raten, sechs Fehler ----------------------- */
+  function ballon() {
+    gen++;
+    let vorrat = shuffle(ballonKand);
+    const box = h('div');
+    function neu() {
+      if (!vorrat.length) vorrat = shuffle(ballonKand);
+      const k = vorrat.pop(), wort = k.w.toLowerCase();
+      const istBuchstabe = c => /[a-z]/.test(c);
+      const geraten = new Set(); let fehler = 0, aus = false;
+      const anzeige = h('p', { class: 'ballon-wort', lang: 'en-GB', 'aria-live': 'polite' });
+      const ballons = h('p', { class: 'ballon-leben', 'aria-live': 'polite' });
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const weiter = h('button', { type: 'button', class: 'btn', style: 'display:none', onclick: neu }, 'Nächstes Wort');
+      const tasten = h('div', { class: 'tasten', role: 'group', 'aria-label': 'Buchstaben' });
+      const zeigen = () => {
+        anzeige.textContent = wort.split('').map(c => !istBuchstabe(c) ? (c === ' ' ? '\u00a0\u00a0' : c) : geraten.has(c) ? c.toUpperCase() : '_').join(' ');
+        ballons.textContent = '🎈'.repeat(6 - fehler) + '💨'.repeat(fehler);
+        ballons.setAttribute('aria-label', (6 - fehler) + ' Ballons übrig');
+      };
+      const knoepfe = 'abcdefghijklmnopqrstuvwxyz'.split('').map(c => h('button', { type: 'button', class: 'taste', 'aria-label': 'Buchstabe ' + c, onclick: ev => {
+        if (ende || aus || geraten.has(c)) return;
+        geraten.add(c); ev.currentTarget.disabled = true;
+        if (wort.includes(c)) ev.currentTarget.classList.add('ok'); else { fehler++; ev.currentTarget.classList.add('bad'); }
+        zeigen();
+        if (wort.split('').every(x => !istBuchstabe(x) || geraten.has(x))) { aus = true; const p = 6 - fehler; punkte.ballon += p; zeigePunkte('ballon'); fb.textContent = `✓ Richtig: ${wort} (+${p})`; weiter.style.display = ''; weiter.focus(); }
+        else if (fehler >= 6) { aus = true; fb.textContent = 'Die Ballons sind weg. Das Wort war: ' + wort; wort.split('').forEach(x => { if (istBuchstabe(x)) geraten.add(x); }); zeigen(); weiter.style.display = ''; weiter.focus(); }
+      } }, c.toUpperCase()));
+      tasten.append(...knoepfe);
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Welches englische Wort (oder welche Wendung) ist das? Bedeutung: ', h('strong', { lang: 'de' }, k.de)), ballons, anzeige, tasten, fb, h('div', { class: 'btnrow' }, weiter));
+      zeigen();
+    }
+    zeigePunkte('ballon');
+    buehne.replaceChildren(h('h2', null, '🎈 Ballon-Rätsel'), punkteAnzeige, box, zurueck());
+    neu();
+  }
+
+  /* True or false: Stimmt die Übersetzung? -------------------------------------------------------------------- */
+  function wahrfalsch() {
+    gen++;
+    let serie = 0;
+    const box = h('div');
+    function frage() {
+      const k = paare[Math.floor(Math.random() * paare.length)];
+      const stimmt = Math.random() < 0.5;
+      let de = k.de;
+      if (!stimmt) { const ander = shuffle(paare.filter(p => p.de !== k.de)); de = ander[0].de; }
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const antwort = a => {
+        if (ende) return;
+        btns.forEach(b => { b.disabled = true; });
+        const gut = a === stimmt;
+        if (gut) { punkte.wahr++; serie++; fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); }
+        else { serie = 0; fb.textContent = stimmt ? '✗ Doch, das stimmt: ' + k.en + ' = ' + k.de : '✗ Nein, das stimmt nicht. Richtig: ' + k.en + ' = ' + k.de; }
+        zeigePunkte('wahr'); nach(gut ? 800 : 2200, frage);
+      };
+      const btns = [h('button', { type: 'button', class: 'opt', onclick: () => antwort(true) }, '✓ True (stimmt)'), h('button', { type: 'button', class: 'opt', onclick: () => antwort(false) }, '✗ False (stimmt nicht)')];
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Stimmt diese Übersetzung?'), h('p', { class: 'blitz-wort' }, h('span', { lang: 'en-GB' }, k.en), ' = ', h('span', { lang: 'de' }, de)), h('div', { class: 'opts' }, btns), fb);
+    }
+    zeigePunkte('wahr');
+    buehne.replaceChildren(h('h2', null, '✅ True or false?'), punkteAnzeige, box, zurueck());
+    frage();
+  }
+
+  /* Hör-Blitz: ein englisches Wort wird vorgelesen, du wählst die Bedeutung -------------------------------- */
+  function hoerBlitz() {
+    gen++;
+    let serie = 0;
+    const box = h('div');
+    function frage() {
+      const k = paare[Math.floor(Math.random() * paare.length)];
+      const falsch = []; for (const p of shuffle(paare)) { if (p.de !== k.de && !falsch.includes(p.de)) falsch.push(p.de); if (falsch.length === 3) break; }
+      const opt = shuffle([k.de, ...falsch]);
+      const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
+      const btns = opt.map(o => h('button', { type: 'button', class: 'opt', lang: 'de', onclick: () => {
+        if (ende) return;
+        btns.forEach(b => b.disabled = true);
+        const gut = o === k.de;
+        btns.forEach(b => { if (b.textContent === k.de) b.classList.add('ok'); else if (b.textContent === o) b.classList.add('bad'); });
+        if (gut) { punkte.hoer++; serie++; fb.textContent = '✓ Richtig! ' + k.en + ' = ' + k.de + (serie >= 3 ? ` (${serie} in Folge!)` : ''); } else { serie = 0; fb.textContent = '✗ Nicht ganz: ' + k.en + ' = ' + k.de; }
+        zeigePunkte('hoer'); nach(gut ? 1000 : 2200, frage);
+      } }, o));
+      box.replaceChildren(h('p', { class: 'ex-frage' }, 'Hör gut zu. Was bedeutet das?'), h('p', null, sprechKnoepfe(k.en)), h('div', { class: 'opts' }, btns), fb);
+      sprich(k.en);
+    }
+    zeigePunkte('hoer');
+    buehne.replaceChildren(h('h2', null, '🎧 Hör-Blitz'), punkteAnzeige, box, zurueck());
+    frage();
   }
 
   menue();

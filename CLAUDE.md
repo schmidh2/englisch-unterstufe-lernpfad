@@ -80,8 +80,14 @@ Noch offen: 3. und 4. Lernjahr (28 Platzhalter), Unit-Themen aus Band 1 und 2 oh
 - Verbtrainer (`#/konjugieren`): Present Simple, Present Progressive, Present Perfect, ~64 unregelmäßige Verben (Past Simple / Past Participle). Vokabeltrainer (Leitner), Eltern-Modus mit Aussprache-Spickzettel, Lernspiel nach 100 % wie im Spanisch-Pfad.
 - Lokal testen **nur aus einem Scratch-Ordner**: `index.html` kopieren, dort `python3 -m http.server <freier Port>`.
 
+## Spielerische Aufgaben (Stand 18.12.2026)
+- Neue Aufgabentypen in `01-daten.js` / `05-aufgaben.js`: `B` Bild-Quiz (großes Emoji als „Bild“, keine Bilddateien), `W` True or false (feste Reihenfolge True/False, Satz in `zeige`), `P` Paare verbinden (Typ `paare`, 4 bis 6 Paare, Paare eindeutig). Je Kapitel in `module/spiele1.js` (Band 1) und `spiele2.js` (Band 2) per `ergaenze(id, [...])` ergänzt (ca. 5 bis 7 je Kapitel, zusammen 207).
+- Automatisch: Jede Übungsrunde bekommt zwei Aufgaben aus den Abfragekarten des Kapitels (`autoAufgaben` in `04-kern.js`): Paare verbinden und ein Hör-Wort (nur mit englischer Stimme). Doppelte Abfragekarten (gleicher englischer Text) werden beim Start je Kapitel entfernt.
+- Lernspiel (nach 100 %): zusätzlich zu Memory, Blitz, Buchstabensalat jetzt **Ballon-Rätsel** (Wort/Wendung raten, 6 Fehler; auch Wendungen mit Leerzeichen und Apostroph), **True or false?** (stimmt die Übersetzung) und **Hör-Blitz** (Wort wird vorgelesen, Bedeutung wählen; nur mit lokaler englischer Stimme).
+- Geprüft im Browser (Desktop und 375 px): alle 207 Spielaufgaben und 66 Auto-Aufgaben mit der Musterlösung = richtig; Ballon, True or false, Hör-Blitz gespielt, keine Konsolenfehler. Fachliche Prüfung durch die Lehrkraft steht aus (Emoji-Bilder: auf manchen Geräten sehen sie anders aus).
+
 ## Stand 17.12.2026
-- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei (33 Kapitel, 1606 Aufgaben, 817 Karten, 86 Verbtabellen); im Browser (Desktop) alle Kapitel- und Übungsrouten (Band 1 und 2) sowie Vokabeln, Verben, Eltern, Vorlesen, Avatar, Datenschutz ohne Konsolenfehler; Handybreite 375 px: kein Seitenüberlauf, eine Übungsseite angesehen; Stimme „Daniel“ (en-GB) vorhanden. Nicht geprüft: iPad, jede Aufgabe einzeln im Browser.
+- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei (33 Kapitel, 1813 Aufgaben inkl. 207 Spielaufgaben, 817 Karten, 86 Verbtabellen); im Browser (Desktop) alle Kapitel- und Übungsrouten (Band 1 und 2) sowie Vokabeln, Verben, Eltern, Vorlesen, Avatar, Datenschutz ohne Konsolenfehler; Handybreite 375 px: kein Seitenüberlauf, eine Übungsseite angesehen; Stimme „Daniel“ (en-GB) vorhanden. Nicht geprüft: iPad, jede Aufgabe einzeln im Browser.
 - Offen: Repo/Pages erst nach Rückfrage; 3. und 4. Lernjahr; Auflage der Klasse bestätigen lassen; fachliche Prüfung aller Kapitel durch eine Englisch-Lehrkraft.
 
 ## Prüfliste für die Englisch-Lehrkraft

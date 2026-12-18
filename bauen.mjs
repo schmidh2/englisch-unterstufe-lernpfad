@@ -68,7 +68,7 @@ for (const t of THEMEN) {
     if (x.t === 'auswahl') {
       if (!Number.isInteger(x.ok) || x.ok < 0 || x.ok >= x.opt.length) w('ok außerhalb der Optionen');
       if (new Set(x.opt).size !== x.opt.length) w('doppelte Optionen');
-      if (x.opt.length < 3) w('weniger als 3 Optionen');
+      if (x.opt.length < (x.fix ? 2 : 3)) w('zu wenige Optionen');
     } else if (x.t === 'luecke') {
       if (!x.diktat && (x.satz.match(/___/g) || []).length !== 1) w('genau eine Lücke ___ nötig');
       if (!x.ok.length || x.ok.some(o => !String(o).trim())) w('Lösung fehlt');
@@ -83,6 +83,9 @@ for (const t of THEMEN) {
       if (x.items.some(i => i.ok && /[.,;:!?]/.test(i.x))) w('markiertes Wort enthält ein Satzzeichen');
       if (!x.items.some(i => i.ok)) w('keine richtigen Wörter markiert');
       if (x.items.every(i => i.ok)) w('alles markiert');
+    } else if (x.t === 'paare') {
+      if (x.items.length < 4 || x.items.length > 6) w('Paare: 4 bis 6 Paare nötig');
+      if (new Set(x.items.map(i => i[0])).size !== x.items.length || new Set(x.items.map(i => i[1])).size !== x.items.length) w('Paare: doppelte Einträge (nicht eindeutig)');
     } else if (x.t === 'sortieren') {
       if (x.items.length < 3) w('zu wenige Teile');
       if (new Set(x.items).size !== x.items.length) w('doppelte Teile (Reihenfolge nicht eindeutig)');
