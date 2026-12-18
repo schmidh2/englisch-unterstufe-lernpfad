@@ -16,7 +16,7 @@ Selbstlern-Seite Englisch, AHS-Unterstufe (1. bis 4. Klasse), Lehrbuch „More!�
   - Band 2: https://www.helbling.com/sites/default/files/media/documents/371140021_Demo.pdf (15 Units)
   - Band 3: https://www.helbling.com/sites/default/files/media/documents/371140272_Demo.pdf (14 Units)
   - Band 4: https://www.helbling.com/sites/default/files/media/documents/371140414_MORE_4_SB_E-Book_WZ.pdf (14 Units)
-- **Belegt:** Band 1 vollständig (Unit-Titel, Seiten, Vokabel- und Grammatikangaben je Unit). **Band 2 vollständig belegt (Stand 17.12.2026, nochmals gezielt geprüft):** Unit-Titel, Seiten und die Grammatik je Unit stehen im Inhaltsverzeichnis S. 4–7 des Verlags-PDFs (Zeilen „Vocabulary / Grammar / Speaking …“ je Unit-Block; die Blöcke stehen dort in anderer Reihenfolge als die Überschriften, die Zuordnung ergibt sich aus Inhalt und Seitenzahlen); die Grammatikübersicht S. 122–134 stimmt damit überein. Die frühere Schätzung hat sich als richtig erwiesen. Band 3 und 4: nur Unit-Titel (Band 3 Unit 1 bis 4 ohne Seiten), noch **nicht** ausgearbeitet.
+- **Belegt:** Band 1 vollständig (Unit-Titel, Seiten, Vokabel- und Grammatikangaben je Unit). **Band 2 vollständig belegt (Stand 17.12.2026, nochmals gezielt geprüft):** Unit-Titel, Seiten und die Grammatik je Unit stehen im Inhaltsverzeichnis S. 4–7 des Verlags-PDFs (Zeilen „Vocabulary / Grammar / Speaking …“ je Unit-Block; die Blöcke stehen dort in anderer Reihenfolge als die Überschriften, die Zuordnung ergibt sich aus Inhalt und Seitenzahlen); die Grammatikübersicht S. 122–134 stimmt damit überein. Die frühere Schätzung hat sich als richtig erwiesen. **Band 3 und 4 (Stand 18.12.2026): Inhaltsverzeichnis (Unit-Titel, Seiten, Grammatikthemen) aus den Verlags-Leseproben gelesen; die PDFs wurden nach dem Lesen gelöscht, kein Buchtext übernommen.** Die Kapitel sind eigene Ausarbeitungen.
 - Die Lehrkraft muss prüfen, welche Auflage die Klasse benutzt (hier: Ausgabe 2023, 3. Druck 2024).
 
 ## Lehrplan (Kurzfassung, Details `LEHRPLAN` in `01-daten.js`)
@@ -64,7 +64,46 @@ Selbstlern-Seite Englisch, AHS-Unterstufe (1. bis 4. Klasse), Lehrbuch „More!�
 | j2u14 | Sport, Present Perfect mit already/yet/ever/never/just, been/gone, Bitten und Angebote | Unit 14 | H2b L2a G2a G2b Z2 S2a S2c M |
 | j2u15 | Haustiere pflegen, So do I / Neither do I | Unit 15 | H2a H2b L2a G2a G2b Z2 S2a S2b M |
 Neu im Verbtrainer: Zeit „Present Perfect“ (8 Verben, ab j2u12) und 14 weitere unregelmäßige Verben (`IRREG2`, ab j2u12). Kapitelnummern: `nr` = Position in `THEMEN` (en0 = 0, j2u1 = 18).
-Noch offen: 3. und 4. Lernjahr (28 Platzhalter), Unit-Themen aus Band 1 und 2 ohne eigenes Kapitel (Band 1: Körperteile Unit 3, Uhrzeitfragen im Alltag, Everyday English, Songs/Chants; Band 2: Everyday English, Songs und Gedichte, „The Twins“, „The Story of the Stones“, „Our Young World“, Sounds right nur teilweise).
+Noch offen: Unit-Themen aus Band 1 und 2 ohne eigenes Kapitel (Band 1: Körperteile Unit 3, Uhrzeitfragen im Alltag, Everyday English, Songs/Chants; Band 2: Everyday English, Songs und Gedichte, „The Twins“, „The Story of the Stones“, „Our Young World“, Sounds right nur teilweise).
+
+## Kapitel (3. Lernjahr = More! 3, 14 Kapitel, ids `j3u1` bis `j3u14`, Dateien `module/j3uN.js`, je ~45 Aufgaben, ~24 Karten; Stand 18.12.2026)
+| id | Thema | Buch | Lehrplan |
+|---|---|---|---|
+| j3u1 | Musik, Talentshow, Present/Past Simple wiederholen, Meinungen, E-Mail Konzert | Unit 1 | H3 L3a G3a G3b Z3 S3a S3b M |
+| j3u2 | Past Continuous (when/while), Zufälle, Geschichte, /w/ vs /v/ | Unit 2 | H3 L3a L3b G3a Z3 S3a S3b M |
+| j3u3 | Reisen, Zeitwörter (time linkers), schlechter Urlaub, E-Mail | Unit 3 | H3 L3a G3a G3b Z3 S3a S3b M K |
+| j3u4 | Steigerung, much/nearly/as … as, Tiere, Filmkritik, Steckbrief | Unit 4 | H3 L3a L3b G3a Z3 S3a S3b M |
+| j3u5 | First Conditional, unless, Aberglaube | Unit 5 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u6 | Relativsätze, Orte in der Stadt, Ausflug planen, /ð/ vs /θ/ | Unit 6 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u7 | Present Perfect mit for/since, Freundschaft, Gesundheit, Leserbrief | Unit 7 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u8 | Past Simple vs Present Perfect, Erfindungen, E-Mail | Unit 8 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u9 | be allowed to / let / make, Freizeit, Gruppendiskussion, Bericht | Unit 9 | H3 L3a L3b G3a Z3 S3a S3b M K |
+| j3u10 | could / was able to / was allowed to, Kinderrechte, Flyer | Unit 10 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u11 | Present Perfect Continuous, Kalifornien, Postkarte | Unit 11 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u12 | Passiv (Present/Past, by), Naturkatastrophen, Brandschutz | Unit 12 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u13 | Second Conditional, Dilemmas, Rat geben | Unit 13 | H3 L3a L3b G3a G3b Z3 S3a S3b M |
+| j3u14 | be going to / will / Present Continuous, Safari, Zusammenfassung | Unit 14 | H3 L3a L3b G3a G3b Z3 S3a S3b S3c M |
+
+## Kapitel (4. Lernjahr = More! 4, 14 Kapitel, ids `j4u1` bis `j4u14`, Dateien `module/j4uN.js`, je ~45 Aufgaben, ~24 Karten; Stand 18.12.2026)
+Band 4 wurde zuerst gebaut (Wunsch des Nutzers); die Kapitel sind deshalb in sich verständlich, die Voraussetzungen (`voraus`) sind „weich“.
+| id | Thema | Buch | Lehrplan |
+|---|---|---|---|
+| j4u1 | Irland, Past Continuous (while/when), Überraschung, Postkarte | Unit 1 | H4 L4a L4b G4a Z4a S4a S4b M K |
+| j4u2 | Cyberkriminalität, Past Perfect, Beschwerden | Unit 2 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u3 | New York, indirekte Rede (Aussagen), say/tell, Zusammenfassung | Unit 3 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u4 | Berufe, indirekte Fragen (if/whether), Vorstellungsgespräch, Bewerbung | Unit 4 | H4 L4a L4b G4a Z4b S4a S4b M |
+| j4u5 | Essen, Past Perfect mit just/after, Verbindungswörter, Rezept | Unit 5 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u6 | Adverbien der Art, Question Tags, Zustimmen/Widersprechen, Biografie | Unit 6 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u7 | Australien, Present Simple für die Zukunft, want/ask/tell someone to | Unit 7 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u8 | Present Perfect vs Past Simple, Erfahrungen, Entschuldigung | Unit 8 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u9 | might/may/could/must/can’t (Vermutungen), Aussehen, Hochzeitsbräuche | Unit 9 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u10 | 1st/2nd/3rd Conditional, Fair Trade, SDGs, Blogkommentar | Unit 10 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u11 | Reflexivpronomen, Buchgenres, Empfehlungen, Buchkritik | Unit 11 | H4 L4a L4b G4a Z4a S4a S4b M |
+| j4u12 | Phrasal Verbs (trennbar/untrennbar), Weltraum, Bildergeschichte | Unit 12 | H4 L4a L4b G4a Z4a Z4b S4a S4b M |
+| j4u13 | Vor- und Nachsilben, Ferienpläne, Blogeintrag, Wortbetonung | Unit 13 | H4 L4a L4b G4a Z4a Z4b S4a S4b M K |
+| j4u14 | used to, Tierrechte, Gedicht und Haiku | Unit 14 | H4 L4a L4b G4a Z4a Z4b S4a S4b S4c M K |
+Neu im Verbtrainer: Zeit „Past Perfect“ (8 Verben, ab j4u2). Die Seitenangaben je Unit (`MORE`) stammen aus dem Inhaltsverzeichnis der Verlags-Leseprobe.
+Noch offen (Band 3 und 4): Unit-Themen ohne eigenes Kapitel (Everyday English, Songs und Gedichte, „Sounds right“ nur teilweise, Lesetexte des Buchs bewusst nicht abgebildet).
 
 ## Aufbau
 - `quelle/app.template.html` Gerüst mit CSP; `schriften.css` (Fira Sans, Ubuntu als `data:`); `stil.css`.
@@ -86,9 +125,10 @@ Noch offen: 3. und 4. Lernjahr (28 Platzhalter), Unit-Themen aus Band 1 und 2 oh
 - Lernspiel (nach 100 %): zusätzlich zu Memory, Blitz, Buchstabensalat jetzt **Ballon-Rätsel** (Wort/Wendung raten, 6 Fehler; auch Wendungen mit Leerzeichen und Apostroph), **True or false?** (stimmt die Übersetzung) und **Hör-Blitz** (Wort wird vorgelesen, Bedeutung wählen; nur mit lokaler englischer Stimme).
 - Geprüft im Browser (Desktop und 375 px): alle 207 Spielaufgaben und 66 Auto-Aufgaben mit der Musterlösung = richtig; Ballon, True or false, Hör-Blitz gespielt, keine Konsolenfehler. Fachliche Prüfung durch die Lehrkraft steht aus (Emoji-Bilder: auf manchen Geräten sehen sie anders aus).
 
-## Stand 17.12.2026
-- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei (33 Kapitel, 1813 Aufgaben inkl. 207 Spielaufgaben, 817 Karten, 86 Verbtabellen); im Browser (Desktop) alle Kapitel- und Übungsrouten (Band 1 und 2) sowie Vokabeln, Verben, Eltern, Vorlesen, Avatar, Datenschutz ohne Konsolenfehler; Handybreite 375 px: kein Seitenüberlauf, eine Übungsseite angesehen; Stimme „Daniel“ (en-GB) vorhanden. Nicht geprüft: iPad, jede Aufgabe einzeln im Browser.
-- Offen: Repo/Pages erst nach Rückfrage; 3. und 4. Lernjahr; Auflage der Klasse bestätigen lassen; fachliche Prüfung aller Kapitel durch eine Englisch-Lehrkraft.
+## Stand 18.12.2026
+- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei (61 Kapitel, 3276 Aufgaben inkl. Spielaufgaben, 1489 Karten, 94 Verbtabellen). Browser-Test siehe unten (Band 3 und 4 beim Anlegen nur stichprobenartig im Browser geprüft). Nicht geprüft: iPad, jede Aufgabe einzeln im Browser.
+- Offen: Auflage der Klasse bestätigen lassen; fachliche Prüfung aller Kapitel durch eine Englisch-Lehrkraft (alle Inhalte sind von Claude erstellt).
+- Veröffentlichung siehe oben (GitHub Pages, Aktualisieren: `node bauen.mjs`, `index.html` committen, pushen).
 
 ## Prüfliste für die Englisch-Lehrkraft
 - Passt die Reihenfolge zu dem, was die Klasse wirklich hatte (Units 1 bis 15)? Sind Kapitel zu groß oder zu klein?
@@ -101,3 +141,4 @@ Noch offen: 3. und 4. Lernjahr (28 Platzhalter), Unit-Themen aus Band 1 und 2 oh
 - Verbtabellen und deutsche Formen in `VERBEN` / `IRREG`.
 - Lehrplanzuordnung (`lp`) je Kapitel: stimmig?
 - Band 2: Present Perfect (j2u12, j2u14) und der Unterschied zum Past Simple; been/gone; will/going to (j2u13); may/might/must/mustn’t/don’t have to (j2u6, j2u7, j2u10); So do I / Neither do I (j2u15); -ed-Aussprache (j2u8); Hinweise zu Halloween (j2u3, Allerheiligen) und Tierhaltung (j2u15) angemessen?
+- Band 3 und 4 (neu): Past Continuous (j3u2, j4u1), First/Second/Third Conditional (j3u5, j3u13, j4u10), Relativsätze (j3u6), Present Perfect Continuous (j3u11), Passiv (j3u12), indirekte Rede (j4u3, j4u4), Past Perfect (j4u2, j4u5, auch im Verbtrainer), Phrasal Verbs (j4u12), used to (j4u14); Hinweise zu Aberglaube (j3u5), Kinderrechten (j3u10), Naturkatastrophen (j3u12), Dilemmas (j3u13), Cybercrime (j4u2), Tierrechten (j4u14) und Bräuchen (j4u9) angemessen und sachlich? Erfundene Personen, Filme und Firmen (z. B. „The Wild Pack“, „Maria Lang“) unbedenklich?

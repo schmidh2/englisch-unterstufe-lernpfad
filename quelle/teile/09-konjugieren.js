@@ -64,7 +64,7 @@ function konjugierenPage() {
   zeigeTab(aktiv); zeigeSel.value = aktiv;
   app.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Zurück zum Lernpfad')),
     h('div', { class: 'titelblock' }, h('h1', null, 'Verben'),
-      h('p', { class: 'lead' }, 'Verbformen lernen und trainieren: Present Simple (be, have got, go …), Present Progressive und die unregelmäßigen Verben mit Simple Past und Past Participle. Groß- und Kleinschreibung zählt nicht, I’m und I am sind gleich gut.')),
+      h('p', { class: 'lead' }, 'Verbformen lernen und trainieren: Present Simple (be, have got, go …), Present Progressive, Present Perfect, Past Perfect und die unregelmäßigen Verben mit Simple Past und Past Participle. Groß- und Kleinschreibung zählt nicht, I’m und I am sind gleich gut.')),
     h('section', { class: 'card' }, h('h2', null, 'Tabelle ansehen'),
       h('div', { class: 'field' }, h('label', null, 'Verb'), zeigeSel), tabBox),
     h('section', { class: 'card' }, h('h2', null, 'Present Simple: das -s bei he / she / it'),
