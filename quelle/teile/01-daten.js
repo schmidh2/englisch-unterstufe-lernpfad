@@ -51,10 +51,10 @@ const LEHRPLAN = {
   LS: ['Lernstrategien', 0, 'Lernstrategien und Lerntechniken für das selbstständige Weiterlernen aufbauen (Bildungs- und Lehraufgabe).']
 };
 
-/* Lernjahre (Klassen) der Unterstufe. Nur das 1. Lernjahr ist ausgearbeitet. */
+/* Lernjahre (Klassen) der Unterstufe. Ausgearbeitet: 1. und 2. Lernjahr (More! 1 und 2). */
 const LERNJAHRE = {
   1: { titel: '1. Lernjahr · 1. Klasse', niveau: 'Niveau A1/A2', frage: 'Sich vorstellen, Zahlen, Klassenzimmer, Familie, Gefühle, Tagesablauf, Essen, Kleidung, Haustiere, Einkaufen, Uhrzeit, Datum, Gestern und Pläne.' },
-  2: { titel: '2. Lernjahr · 2. Klasse', niveau: 'Niveau A2', frage: 'Wiederholen, vergleichen, Ratschläge, Wege, Pläne, Present Perfect.', bald: 'In Vorbereitung: Die Titel folgen dem Inhaltsverzeichnis von „More!“ Band 2, die Kapitel werden später ausgearbeitet.' },
+  2: { titel: '2. Lernjahr · 2. Klasse', niveau: 'Niveau A2', frage: 'Wiederholen, vergleichen, Ratschläge, Wege, Pläne, Present Perfect, Wetter und Tierpflege.' },
   3: { titel: '3. Lernjahr · 3. Klasse', niveau: 'Niveau A2+', frage: 'Erfahrungen, Ratschläge, Meinungen und Gefühle.', bald: 'In Vorbereitung: Die Titel folgen dem Inhaltsverzeichnis von „More!“ Band 3.' },
   4: { titel: '4. Lernjahr · 4. Klasse', niveau: 'Niveau A2+ mit B1-Deskriptoren', frage: 'Berichten, begründen, Pläne und Vermutungen.', bald: 'In Vorbereitung: Die Titel folgen dem Inhaltsverzeichnis von „More!“ Band 4.' }
 };
@@ -129,7 +129,7 @@ const THEMEN = [
 const MORE = { en0: 'Unit 1, S. 8–15', en1: 'Unit 1, 2 und 4', en2: 'Unit 1 und Unit 10', en3: 'Unit 1, S. 8–15', en4: 'Unit 2, S. 16–21', en5: 'Unit 3 und 5 (und 9)', en6: 'Unit 4, S. 30–37',
   en7: 'Unit 5, S. 38–45', en8: 'Unit 6, S. 46–51', en9: 'Unit 7, S. 52–59', en10: 'Unit 8, S. 60–65', en11: 'Unit 9, S. 66–75', en12: 'Unit 10, S. 76–81', en13: 'Unit 11, S. 82–91',
   en14: 'Unit 12, S. 92–99', en15: 'Unit 13, S. 100–109', en16: 'Unit 14, S. 110–117', en17: 'Unit 15, S. 118–121',
-  j2u1: 'More! 2, Unit 1, S. 8–15', j2u2: 'More! 2, Unit 2, S. 16–23', j2u3: 'More! 2, Unit 3, S. 24–31', j2u4: 'More! 2, Unit 4, S. 32–39', j2u5: 'More! 2, Unit 5, S. 40–47', j2u6: 'More! 2, Unit 6, S. 48–53', j2u7: 'More! 2, Unit 7, S. 54–61', j2u8: 'More! 2, Unit 8, S. 62–67', j2u9: 'More! 2, Unit 9, S. 68–77', j2u10: 'More! 2, Unit 10, S. 78–83', j2u11: 'More! 2, Unit 11, S. 84–91', j2u12: 'More! 2, Unit 12, S. 92–99', j2u13: 'More! 2, Unit 13, S. 100–107', j2u14: 'More! 2, Unit 14, S. 108–115', j2u15: 'More! 2, Unit 15, S. 116–121', j3u1: 'More! 3, Unit 1', j3u2: 'More! 3, Unit 2', j3u3: 'More! 3, Unit 3', j3u4: 'More! 3, Unit 4', j3u5: 'More! 3, Unit 5, S. 42–49', j3u6: 'More! 3, Unit 6, S. 50–57', j3u7: 'More! 3, Unit 7, S. 58–65', j3u8: 'More! 3, Unit 8, S. 66–73', j3u9: 'More! 3, Unit 9, S. 74–83', j3u10: 'More! 3, Unit 10, S. 84–91', j3u11: 'More! 3, Unit 11, S. 92–99', j3u12: 'More! 3, Unit 12, S. 100–107', j3u13: 'More! 3, Unit 13, S. 108–115', j3u14: 'More! 3, Unit 14, S. 116–123', j4u1: 'More! 4, Unit 1, S. 8–15', j4u2: 'More! 4, Unit 2, S. 16–23', j4u3: 'More! 4, Unit 3, S. 24–31', j4u4: 'More! 4, Unit 4, S. 32–39', j4u5: 'More! 4, Unit 5, S. 40–47', j4u6: 'More! 4, Unit 6, S. 48–55', j4u7: 'More! 4, Unit 7, S. 56–63', j4u8: 'More! 4, Unit 8, S. 64–71', j4u9: 'More! 4, Unit 9, S. 72–79', j4u10: 'More! 4, Unit 10, S. 80–89', j4u11: 'More! 4, Unit 11, S. 90–99', j4u12: 'More! 4, Unit 12, S. 100–109', j4u13: 'More! 4, Unit 13, S. 110–117', j4u14: 'More! 4, Unit 14, S. 118–123' };
+  j2u1: 'Band 2, Unit 1, S. 8–15', j2u2: 'Band 2, Unit 2, S. 16–23', j2u3: 'Band 2, Unit 3, S. 24–31', j2u4: 'Band 2, Unit 4, S. 32–39', j2u5: 'Band 2, Unit 5, S. 40–47', j2u6: 'Band 2, Unit 6, S. 48–53', j2u7: 'Band 2, Unit 7, S. 54–61', j2u8: 'Band 2, Unit 8, S. 62–67', j2u9: 'Band 2, Unit 9, S. 68–77', j2u10: 'Band 2, Unit 10, S. 78–83', j2u11: 'Band 2, Unit 11, S. 84–91', j2u12: 'Band 2, Unit 12, S. 92–99', j2u13: 'Band 2, Unit 13, S. 100–107', j2u14: 'Band 2, Unit 14, S. 108–115', j2u15: 'Band 2, Unit 15, S. 116–121', j3u1: 'Band 3, Unit 1', j3u2: 'Band 3, Unit 2', j3u3: 'Band 3, Unit 3', j3u4: 'Band 3, Unit 4', j3u5: 'Band 3, Unit 5, S. 42–49', j3u6: 'Band 3, Unit 6, S. 50–57', j3u7: 'Band 3, Unit 7, S. 58–65', j3u8: 'Band 3, Unit 8, S. 66–73', j3u9: 'Band 3, Unit 9, S. 74–83', j3u10: 'Band 3, Unit 10, S. 84–91', j3u11: 'Band 3, Unit 11, S. 92–99', j3u12: 'Band 3, Unit 12, S. 100–107', j3u13: 'Band 3, Unit 13, S. 108–115', j3u14: 'Band 3, Unit 14, S. 116–123', j4u1: 'Band 4, Unit 1, S. 8–15', j4u2: 'Band 4, Unit 2, S. 16–23', j4u3: 'Band 4, Unit 3, S. 24–31', j4u4: 'Band 4, Unit 4, S. 32–39', j4u5: 'Band 4, Unit 5, S. 40–47', j4u6: 'Band 4, Unit 6, S. 48–55', j4u7: 'Band 4, Unit 7, S. 56–63', j4u8: 'Band 4, Unit 8, S. 64–71', j4u9: 'Band 4, Unit 9, S. 72–79', j4u10: 'Band 4, Unit 10, S. 80–89', j4u11: 'Band 4, Unit 11, S. 90–99', j4u12: 'Band 4, Unit 12, S. 100–109', j4u13: 'Band 4, Unit 13, S. 110–117', j4u14: 'Band 4, Unit 14, S. 118–123' };
 THEMEN.forEach((t, i) => { t.nr = i; t.more = MORE[t.id] || ''; });
 const BY = Object.fromEntries(THEMEN.map(t => [t.id, t]));
 const verfuegbar = t => !!(t && t.pool && t.pool.length);
@@ -236,12 +236,38 @@ IRREG.forEach(([inf, de, past, pp, dp, dpp, ob, loes]) => {
   VERBEN.push({ inf, de, typ: 'unregelmäßig', zeit: 'Irregular verbs', ab: 'en16', formen: [past, pp], labels: ['Simple Past', 'Past Participle'],
     bsp: [`Yesterday I ${p1} ${ob}.`, `I have ${pp} ${ob}.`], dform: [dp, dpp], fragen: [0, 1], loes: [loes || [past], [pp]] });
 });
+/* Weitere unregelmäßige Verben (ab More! 2, Unit 12: Present Perfect) */
+const IRREG2 = [
+  ['break', 'brechen, kaputt machen', 'broke', 'broken', 'brach', 'gebrochen', 'my pencil'], ['build', 'bauen', 'built', 'built', 'baute', 'gebaut', 'a sandcastle'],
+  ['catch', 'fangen', 'caught', 'caught', 'fing', 'gefangen', 'the ball'], ['choose', 'wählen, aussuchen', 'chose', 'chosen', 'wählte', 'gewählt', 'a book'],
+  ['cut', 'schneiden', 'cut', 'cut', 'schnitt', 'geschnitten', 'the paper'], ['hide', 'verstecken', 'hid', 'hidden', 'versteckte', 'versteckt', 'my present'],
+  ['hold', 'halten', 'held', 'held', 'hielt', 'gehalten', 'her hand'], ['hurt', 'wehtun, verletzen', 'hurt', 'hurt', 'verletzte', 'verletzt', 'my knee'],
+  ['keep', 'behalten, aufbewahren', 'kept', 'kept', 'behielt', 'behalten', 'a secret'], ['lend', 'leihen (verleihen)', 'lent', 'lent', 'lieh', 'geliehen', 'him my pen'],
+  ['pay', 'bezahlen', 'paid', 'paid', 'bezahlte', 'bezahlt', 'for the tickets'], ['spend', 'verbringen, ausgeben', 'spent', 'spent', 'verbrachte', 'verbracht', 'a lot of time there'],
+  ['stand', 'stehen', 'stood', 'stood', 'stand', 'gestanden', 'in the queue'], ['throw', 'werfen', 'threw', 'thrown', 'warf', 'geworfen', 'the ball']
+];
+IRREG2.forEach(([inf, de, past, pp, dp, dpp, ob, loes]) => {
+  VERBEN.push({ inf, de, typ: 'unregelmäßig', zeit: 'Irregular verbs', ab: 'j2u12', formen: [past, pp], labels: ['Simple Past', 'Past Participle'],
+    bsp: [`Yesterday I ${past.split(' / ')[0]} ${ob}.`, `I have ${pp} ${ob}.`], dform: [dp, dpp], fragen: [0, 1], loes: [loes || [past], [pp]] });
+});
+/* Present Perfect: have / has + Past Participle (More! 2, Unit 12 und 14) */
+const HAVE = ['have', 'have', 'has', 'have', 'have', 'have'];
+const dePerf = pp => ['ich habe ', 'du hast ', 'er / sie / es hat ', 'wir haben ', 'ihr habt ', 'sie haben '].map(x => x + pp);
+function pfVerb(inf, de, pp, rest, dpp, hl) {
+  const formen = HAVE.map(b => b + ' ' + pp);
+  VERBEN.push({ inf, de, typ: hl ? 'regelmäßig' : 'unregelmäßig', zeit: 'Present Perfect', ab: 'j2u12', formen, bsp: satzAus(formen, rest), hl: hl ? formen.map(() => hl) : null, dform: dePerf(dpp), fragen: [0, 2] });
+}
+pfVerb('play', 'spielen', 'played', 'football', 'gespielt', 'ed'); pfVerb('watch', 'anschauen', 'watched', 'a film', 'angeschaut', 'ed');
+pfVerb('visit', 'besuchen', 'visited', 'London', 'besucht', 'ed'); pfVerb('finish', 'beenden, fertig machen', 'finished', 'my homework', 'beendet', 'ed');
+pfVerb('see', 'sehen', 'seen', 'that film', 'gesehen'); pfVerb('eat', 'essen', 'eaten', 'breakfast', 'gegessen');
+pfVerb('write', 'schreiben', 'written', 'an email', 'geschrieben'); pfVerb('do', 'tun, machen', 'done', 'my homework', 'gemacht');
 /* Zeiten in der Reihenfolge der Anzeige */
-const ZEITEN = ['Present Simple', 'Present Progressive', 'Irregular verbs'];
+const ZEITEN = ['Present Simple', 'Present Progressive', 'Irregular verbs', 'Present Perfect'];
 const ZEIT_INFO = {
   'Present Simple': 'Gewohnheiten, Tatsachen, Zeitpläne: Nur bei he / she / it kommt ein -s dazu.',
   'Present Progressive': 'Was gerade passiert: am / is / are + Verb mit -ing.',
-  'Irregular verbs': 'Diese Formen musst du auswendig lernen: Infinitive – Simple Past – Past Participle. Im Buch beginnen sie in Unit 14 (Kapitel 16).'
+  'Irregular verbs': 'Diese Formen musst du auswendig lernen: Infinitive – Simple Past – Past Participle. Im Buch beginnen sie in Band 1, Unit 14 (Kapitel 16); die Past Participles brauchst du ab Band 2, Unit 12 (Kapitel 29).',
+  'Present Perfect': 'have / has + Past Participle: etwas ist passiert und hat mit jetzt zu tun. Bei regelmäßigen Verben ist das Past Participle = Simple Past (-ed).'
 };
 VERBEN.forEach(v => { v.id = v.inf + '|' + v.zeit; });
 const VERB_BY = Object.fromEntries(VERBEN.map(v => [v.id, v]));

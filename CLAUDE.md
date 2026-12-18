@@ -16,7 +16,7 @@ Selbstlern-Seite Englisch, AHS-Unterstufe (1. bis 4. Klasse), Lehrbuch „More!�
   - Band 2: https://www.helbling.com/sites/default/files/media/documents/371140021_Demo.pdf (15 Units)
   - Band 3: https://www.helbling.com/sites/default/files/media/documents/371140272_Demo.pdf (14 Units)
   - Band 4: https://www.helbling.com/sites/default/files/media/documents/371140414_MORE_4_SB_E-Book_WZ.pdf (14 Units)
-- **Belegt:** Band 1 vollständig (Unit-Titel, Seiten, Vokabel- und Grammatikangaben je Unit). Band 2: Unit-Titel und Seiten belegt; die **Grammatikzuordnung je Unit ist aus der (durcheinandergeratenen) Textextraktion geschätzt**. Band 3 und 4: nur Unit-Titel (Band 3 Unit 1 bis 4 ohne Seiten); Seiten für Band 4 aus dem Verzeichnis. Die Platzhalter `j2u…`, `j3u…`, `j4u…` sind noch ohne Kapitel.
+- **Belegt:** Band 1 vollständig (Unit-Titel, Seiten, Vokabel- und Grammatikangaben je Unit). **Band 2 vollständig belegt (Stand 17.12.2026, nochmals gezielt geprüft):** Unit-Titel, Seiten und die Grammatik je Unit stehen im Inhaltsverzeichnis S. 4–7 des Verlags-PDFs (Zeilen „Vocabulary / Grammar / Speaking …“ je Unit-Block; die Blöcke stehen dort in anderer Reihenfolge als die Überschriften, die Zuordnung ergibt sich aus Inhalt und Seitenzahlen); die Grammatikübersicht S. 122–134 stimmt damit überein. Die frühere Schätzung hat sich als richtig erwiesen. Band 3 und 4: nur Unit-Titel (Band 3 Unit 1 bis 4 ohne Seiten), noch **nicht** ausgearbeitet.
 - Die Lehrkraft muss prüfen, welche Auflage die Klasse benutzt (hier: Ausgabe 2023, 3. Druck 2024).
 
 ## Lehrplan (Kurzfassung, Details `LEHRPLAN` in `01-daten.js`)
@@ -45,7 +45,26 @@ Selbstlern-Seite Englisch, AHS-Unterstufe (1. bis 4. Klasse), Lehrbuch „More!�
 | en15 | Past Simple regelmäßig, and/but/because | Unit 13 | H1a L1b Z1 S1a S2c M |
 | en16 | unregelmäßige Verben, didn’t, did | Unit 14 | H1a L1b Z1 S1a S2c M |
 | en17 | going to | Unit 15 | H1a L1b G1b Z1 S1b S2c M |
-Noch offen: 2. bis 4. Lernjahr (43 Platzhalter), Unit-Themen aus Band 1 ohne eigenes Kapitel (Körperteile Unit 3, Uhrzeitfragen im Alltag, Everyday English, Songs/Chants).
+## Kapitel (2. Lernjahr = More! 2, 15 Kapitel Nr. 18 bis 32, ids `j2u1` bis `j2u15`, je ~47 Aufgaben, ~26 Karten; Dateien `module/j2uN.js`)
+| Kap. | Thema | More! 2 | Lehrplanpunkte |
+|---|---|---|---|
+| j2u1 | Schulfächer, Present/Past Simple wiederholen | Unit 1 | H2b L2b G2a G2b Z2 S2c M |
+| j2u2 | -ing/-ed-Adjektive, Past Simple Verneinung/Fragen, why/because | Unit 2 | H2b L2a G2a G2b Z2 S2b S2c M |
+| j2u3 | Halloween, should/shouldn’t, Vorschläge | Unit 3 | H2b L2a G2b S2a S2b M K |
+| j2u4 | Tiere vergleichen: Komparativ, as … as, Superlativ | Unit 4 | H2b L2a Z2 S2a S2b M |
+| j2u5 | Gebäude, Wegbeschreibung | Unit 5 | H2a L2b G2a G2b S2a S2c M |
+| j2u6 | Camp, have to / don’t have to | Unit 6 | H2a L2b G2b Z2 S2a S2c M |
+| j2u7 | Wochenende, going to verneint, might, Einladungen | Unit 7 | H2a H2b L2b G2a G2b Z2 S2a S2c M |
+| j2u8 | Science Fiction, Past Simple, Zeitangaben, -ed-Aussprache | Unit 8 | H2b L2a G2a Z2 S2a S2c M |
+| j2u9 | Restaurant, some/any, one/ones | Unit 9 | H2a H2b L2b G2a G2b Z2 S2a S2c M |
+| j2u10 | Familie, like + -ing, must/mustn’t | Unit 10 | H2a H2b L2a G2a G2b Z2 S2a M |
+| j2u11 | Wohnen, whose, mine/yours, Possessiv-’s | Unit 11 | H2a L2b G2a G2b Z2 S2a M |
+| j2u12 | Beschwerden, Present Perfect, Past Participles | Unit 12 | H2b L2a G2a G2b S2a S2c M |
+| j2u13 | Wetter, will-Futur, Adverbien der Art und Weise | Unit 13 | H2a H2b L2b G2a Z2 S2a S2c M |
+| j2u14 | Sport, Present Perfect mit already/yet/ever/never/just, been/gone, Bitten und Angebote | Unit 14 | H2b L2a G2a G2b Z2 S2a S2c M |
+| j2u15 | Haustiere pflegen, So do I / Neither do I | Unit 15 | H2a H2b L2a G2a G2b Z2 S2a S2b M |
+Neu im Verbtrainer: Zeit „Present Perfect“ (8 Verben, ab j2u12) und 14 weitere unregelmäßige Verben (`IRREG2`, ab j2u12). Kapitelnummern: `nr` = Position in `THEMEN` (en0 = 0, j2u1 = 18).
+Noch offen: 3. und 4. Lernjahr (28 Platzhalter), Unit-Themen aus Band 1 und 2 ohne eigenes Kapitel (Band 1: Körperteile Unit 3, Uhrzeitfragen im Alltag, Everyday English, Songs/Chants; Band 2: Everyday English, Songs und Gedichte, „The Twins“, „The Story of the Stones“, „Our Young World“, Sounds right nur teilweise).
 
 ## Aufbau
 - `quelle/app.template.html` Gerüst mit CSP; `schriften.css` (Fira Sans, Ubuntu als `data:`); `stil.css`.
@@ -58,12 +77,12 @@ Noch offen: 2. bis 4. Lernjahr (43 Platzhalter), Unit-Themen aus Band 1 ohne eig
 ## Englisch-Besonderheiten
 - Tolerante Prüfung (`pruefeAntwort`): Groß/Klein und Satzzeichen egal, Kurz- = Langform (I’m = I am), fehlender Apostroph oder amerikanische Schreibung = „fast richtig“ (0,5). Keine Sonderzeichenleiste.
 - Vorlesen: `speechSynthesis`, nur lokale englische Stimmen (en-GB zuerst), Tempo 0,9 / langsam 0,55; keine Online-Stimmen, keine Spracherkennung. Hinweis zur Stimmeninstallation in der App.
-- Verbtrainer (`#/konjugieren`): Present Simple, Present Progressive, ~50 unregelmäßige Verben (Past Simple / Past Participle). Vokabeltrainer (Leitner), Eltern-Modus mit Aussprache-Spickzettel, Lernspiel nach 100 % wie im Spanisch-Pfad.
+- Verbtrainer (`#/konjugieren`): Present Simple, Present Progressive, Present Perfect, ~64 unregelmäßige Verben (Past Simple / Past Participle). Vokabeltrainer (Leitner), Eltern-Modus mit Aussprache-Spickzettel, Lernspiel nach 100 % wie im Spanisch-Pfad.
 - Lokal testen **nur aus einem Scratch-Ordner**: `index.html` kopieren, dort `python3 -m http.server <freier Port>`.
 
 ## Stand 17.12.2026
-- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei; im Browser (Desktop) alle Kapitel- und Übungsrouten sowie Vokabeln, Verben, Eltern, Vorlesen, Avatar, Datenschutz ohne Konsolenfehler; Stimme „Daniel“ (en-GB) vorhanden. Nicht geprüft: iPad, jede Aufgabe einzeln im Browser, Handybreite.
-- Offen: Repo/Pages erst nach Rückfrage; 2. bis 4. Lernjahr; Auflage der Klasse bestätigen lassen.
+- Geprüft: `node bauen.mjs --pruefen` und Bau fehlerfrei (33 Kapitel, 1606 Aufgaben, 817 Karten, 86 Verbtabellen); im Browser (Desktop) alle Kapitel- und Übungsrouten (Band 1 und 2) sowie Vokabeln, Verben, Eltern, Vorlesen, Avatar, Datenschutz ohne Konsolenfehler; Handybreite 375 px: kein Seitenüberlauf, eine Übungsseite angesehen; Stimme „Daniel“ (en-GB) vorhanden. Nicht geprüft: iPad, jede Aufgabe einzeln im Browser.
+- Offen: Repo/Pages erst nach Rückfrage; 3. und 4. Lernjahr; Auflage der Klasse bestätigen lassen; fachliche Prüfung aller Kapitel durch eine Englisch-Lehrkraft.
 
 ## Prüfliste für die Englisch-Lehrkraft
 - Passt die Reihenfolge zu dem, was die Klasse wirklich hatte (Units 1 bis 15)? Sind Kapitel zu groß oder zu klein?
@@ -75,3 +94,4 @@ Noch offen: 2. bis 4. Lernjahr (43 Platzhalter), Unit-Themen aus Band 1 ohne eig
 - Wortschatzauswahl in `karten` (kein Abschreiben des Buchs; passt sie zum Stand der Klasse?), alle Hör-/Diktattexte, Zuordnungs- und Klickaufgaben (Eindeutigkeit der Lösungen).
 - Verbtabellen und deutsche Formen in `VERBEN` / `IRREG`.
 - Lehrplanzuordnung (`lp`) je Kapitel: stimmig?
+- Band 2: Present Perfect (j2u12, j2u14) und der Unterschied zum Past Simple; been/gone; will/going to (j2u13); may/might/must/mustn’t/don’t have to (j2u6, j2u7, j2u10); So do I / Neither do I (j2u15); -ed-Aussprache (j2u8); Hinweise zu Halloween (j2u3, Allerheiligen) und Tierhaltung (j2u15) angemessen?

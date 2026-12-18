@@ -22,7 +22,7 @@ function home() {
       emp ? h('p', { style: 'margin-top:20px' }, h('a', { class: 'btn', href: '#/thema/' + emp.id }, 'Weiter mit: ' + emp.titel)) : null),
     h('div', { class: 'facts' },
       fact(verf.length, 'Kapitel mit Erklärung und Übungen'),
-      fact(VERBEN.length, 'Verbtabellen zum Konjugieren (Present Simple, Present Progressive, unregelmäßige Verben)'),
+      fact(VERBEN.length, 'Verbtabellen zum Konjugieren (Present Simple, Present Progressive, Present Perfect, unregelmäßige Verben)'),
       fact(prog.vokabeln.length, 'eigene Vokabelkarten' + (prog.vokabeln.length ? `, ${faelligeVokabeln()} heute fällig` : ' (du tippst sie aus dem Buch ein)')),
       fact(`${fertig}`, `Kapitel geschafft (ab 70 %), ${verf.filter(t => stern(t.id)).length} mit ★`)))));
 
