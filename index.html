@@ -465,9 +465,9 @@ const THEMEN = [
   T('en12', 12, 1, 'In a shop: Zahlen bis 1000, Preise, this / that', 'Einkaufen: Preise (pounds, pence), this, that, these, those und „How much is / are …?“', ['en2', 'en3'], ['H1a', 'L1b', 'G1a', 'G1b', 'M']),
   T('en13', 13, 1, 'What’s the time? Uhrzeit und Present Progressive', 'Die Uhrzeit und was gerade passiert: am / is / are + -ing, die Schreibung der -ing-Form und der Unterschied zum Present Simple.', ['en8', 'en7'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1a', 'M']),
   T('en14', 14, 1, 'Dates and birthdays: Datum, Ordnungszahlen, was / were', 'Monate, das Datum (the 5th of May), on / in / at bei Zeitangaben und die Vergangenheit von be: was und were.', ['en2', 'en6'], ['H1a', 'L1b', 'G1a', 'G1b', 'S1b', 'M', 'K']),
-  T('en15', 15, 1, 'Yesterday: Past Simple (regelmäßige Verben)', 'Von gestern erzählen: played, watched, studied, und die Wörter and, but, because.', ['en14'], ['H1a', 'L1b', 'Z1', 'S1a', 'M']),
-  T('en16', 16, 1, 'Irregular verbs: unregelmäßige Verben, didn’t', 'went, saw, ate …: die wichtigsten unregelmäßigen Verben, Verneinung mit didn’t und Fragen mit did.', ['en15'], ['H1a', 'L1b', 'Z1', 'S1a', 'M']),
-  T('en17', 17, 1, 'Plans: going to', 'Über Pläne sprechen: I’m going to …, Fragen und Verneinung, und Zeitangaben wie tomorrow und next week.', ['en16', 'en13'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1b', 'M']),
+  T('en15', 15, 1, 'Yesterday: Past Simple (regelmäßige Verben)', 'Von gestern erzählen: played, watched, studied, und die Wörter and, but, because.', ['en14'], ['H1a', 'L1b', 'Z1', 'S1a', 'S2c', 'M']),
+  T('en16', 16, 1, 'Irregular verbs: unregelmäßige Verben, didn’t', 'went, saw, ate …: die wichtigsten unregelmäßigen Verben, Verneinung mit didn’t und Fragen mit did.', ['en15'], ['H1a', 'L1b', 'Z1', 'S1a', 'S2c', 'M']),
+  T('en17', 17, 1, 'Plans: going to', 'Über Pläne sprechen: I’m going to …, Fragen und Verneinung, und Zeitangaben wie tomorrow und next week.', ['en16', 'en13'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1b', 'S2c', 'M']),
   /* 2. bis 4. Lernjahr: nur vorbereitet. Titel und Reihenfolge nach dem Inhaltsverzeichnis von „More!“ 2, 3 und 4 (Units); Kapitel folgen später */
   T('j2u1', 0, 2, "Unit 1: First day back at school", "Schulfächer; Present Simple und Past Simple wiederholen.", [], []),
   T('j2u2', 0, 2, "Unit 2: How embarrassing!", "Peinliche Geschichten erzählen: Past Simple verneint und Fragen, why und because.", [], []),
@@ -814,6 +814,39 @@ Object.assign(THEMEN.find(t => t.id === 'en0'), {
 }
 
 {
+/* ===== module/en0z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en0');
+t.inhalt.push({"h":"Aussprache verstehen: Was ist im Englischen anders als im Deutschen?", html: `
+  <p>Im Deutschen sprichst du fast jeden Buchstaben so, wie er geschrieben wird. Das Englische ist unregelmäßig, weil viele Wörter ihre Schreibung aus früheren Jahrhunderten behalten haben, aber die Aussprache sich geändert hat. Darum lernst du neue Wörter <b>immer</b> mit dem Klang: Sieh dir das Wort an, hör es mit 🔊, sprich es nach, schreib es auf.</p>
+  <p><b>Drei Laute, die es im Deutschen nicht gibt:</b> (1) das <b>th</b>: Zungenspitze leicht zwischen die Zähne und Luft ausblasen (<i>think</i>) oder mit Stimme (<i>this</i>). (2) das <b>w</b>: Lippen rund wie bei „u“, ohne die Zähne zu berühren (<i>water</i>). (3) das lange <b>r</b>: Zunge zurückziehen, nicht rollen (<i>red</i>). Dazu kommt, dass <b>v</b> wie das deutsche „w“ klingt (<i>very</i>) und <b>w</b> wie „u“ (<i>we</i>): <i>wine</i> (Wein) und <i>vine</i> (Rebe) klingen unterschiedlich!</p>
+  <p>Eine kleine Übung: Buchstabiere deinen Vor- und Nachnamen laut und frag dein Gegenüber, ob es sie schreiben kann. Wenn du es nicht verstehst, frag höflich: <i>Sorry, can you repeat that, please?</i> Lies auch den Aussprache-Spickzettel im Eltern-Bereich durch. <b>Stolpersteine:</b> (1) <i>e</i> und <i>i</i> heißen im Englischen „ie“ und „ai“, (2) <i>g</i> und <i>j</i> klingen ähnlich („dschie“ und „dschei“), (3) <i>a</i> heißt „ei“ und <i>e</i> „ie“.</p>` });
+t.pool.push(
+  A('Welcher Buchstabe klingt wie „dschei“?', ['J', 'G', 'K', 'Y'], 0, 'J = „dschei“, G = „dschie“.'),
+  A('Wie heißt Z im britischen Englisch?', ['zed', 'zee', 'set', 'zet'], 0, 'Britisch: zed. Amerikanisch: zee.'),
+  A('Wie sagst du „Bis bald!“?', ['See you!', 'Thank you!', 'Excuse me!', 'Please!'], 0, 'See you! = Bis bald!'),
+  A('Was sagst du, wenn du jemanden ansprechen willst?', ['Excuse me.', 'Goodbye.', 'You’re welcome.', 'Pardon?'], 0, 'Excuse me. = Entschuldigung (um etwas zu fragen).'),
+  A('Wie sagst du „Gern geschehen“?', ['You’re welcome.', 'Thank you.', 'Please.', 'Sorry.'], 0, 'You’re welcome. antwortet auf Thank you.'),
+  A('Welcher Laut steht am Anfang von „think“?', ['th (Zunge zwischen den Zähnen)', 's', 'f', 't'], 0, 'th wird mit der Zungenspitze zwischen den Zähnen gesprochen.'),
+  Z('Ordne zu: sh oder ch?', ['sh („sch“)', 'ch („tsch“)'], [['shop', 0], ['chair', 1], ['fish', 0], ['lunch', 1], ['shoe', 0], ['cheese', 1]], 'sh = „sch“, ch = „tsch“.'),
+  Z('Ordne zu: Höflichkeitswort oder Gruß?', ['Höflichkeitswort', 'Gruß'], [['please', 0], ['hello', 1], ['thanks', 0], ['hi', 1], ['sorry', 0], ['bye', 1]], 'please, thanks, sorry sind höflich; hello, hi, bye sind Grüße.'),
+  L('Good ___ ! (vor dem Schlafen: Gute Nacht)', ['night', 'Night'], 'Good night. sagst du nur vor dem Schlafen.', 'Setze das fehlende Wort ein.'),
+  L('Sorry? – Can you ___ that, please?', ['repeat'], 'repeat = wiederholen.', 'Setze das fehlende Wort ein.'),
+  L('Hello! – ___ ! (kurz: Hallo)', ['hi', 'Hi', 'hello', 'Hello'], 'Hi! und Hello! bedeuten beide Hallo.', 'Setze eine Antwort ein.'),
+  K('Klicke alle Wörter an, die mit „th“ beginnen.', '*think* *this* sink *three* shop *the* sheep', 'think, this, three, the beginnen mit th.'),
+  K('Klicke alle Höflichkeitswörter an.', '*Please* open the door and *thank* you *Sorry* I’m late', 'Please, thank you und Sorry sind höflich.'),
+  S('Buchstabiere „name“ in der richtigen Reihenfolge.', ['N', 'A', 'M', 'E'], 'name = N-A-M-E.', true),
+  S('Ordne die Wörter zu einer Bitte.', ['Can', 'you', 'repeat', 'that', 'please'], 'Can you repeat that, please?', true),
+  H('P, A, U, L', 'Du hörst einen Namen buchstabiert. Wie heißt er?', ['Paul', 'Pablo', 'Paula', 'Peter'], 0, 'P-A-U-L = Paul.'),
+  H('You’re welcome. See you tomorrow.', 'Du hörst zwei Sätze. Was bedeuten sie?', ['Gern geschehen. Bis morgen.', 'Danke. Bis bald.', 'Bitte. Tschüss.', 'Entschuldigung. Hallo.'], 0, 'You’re welcome = Gern geschehen. See you tomorrow = Bis morgen.'),
+  D('Excuse me, how do you spell that?', ['Excuse me, how do you spell that?'], 'Excuse me, how do you spell that? = Entschuldigung, wie buchstabiert man das?'),
+  D('Good night', ['Good night'], 'Good night = Gute Nacht (vor dem Schlafen).')
+);
+t.karten.push(['Good morning.', 'Guten Morgen.'], ['Good night.', 'Gute Nacht.'], ['capital T', 'großes T'], ['Sorry?', 'Wie bitte?'], ['Yes. · No.', 'Ja. · Nein.'], ['What’s this in English?', 'Wie heißt das auf Englisch?'], ['Hi!', 'Hallo!'], ['Bye!', 'Tschüss!'], ['Nice to meet you.', 'Schön, dich kennenzulernen.'], ['How do you spell that?', 'Wie buchstabiert man das?']);
+}
+
+}
+
+{
 /* ===== module/en1.js ===== */
 /* Kapitel 1: Hello! I am … (be im Present Simple, Pronomen, Begrüßung). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en1'), {
@@ -967,6 +1000,44 @@ Object.assign(THEMEN.find(t => t.id === 'en10'), {
 }
 
 {
+/* ===== module/en10z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en10');
+t.inhalt.push({ h: 'Fragen im Present Simple: do / does erklärt', html: `
+  <p>Im Deutschen drehst du das Verb um: <i>Du magst Pizza. → Magst du Pizza?</i> Im Englischen wäre <s>Like you pizza?</s> falsch. Das Verb <b>like</b> darf nicht wandern, stattdessen kommt <b>do</b> oder <b>does</b> an den Anfang: <b>Do you like pizza?</b> Das Hilfsverb ist das „Fragezeichen“ des Satzes. Wichtig: Wenn <b>does</b> da ist, verliert das Hauptverb sein -s: <i>She likes pizza. → Does she like pizza?</i> (das -s ist nach <i>does</i> gewandert).</p>
+  <p>Ein Gespräch im Kleidergeschäft (erfunden): <i>– Do you like this jacket? – Yes, I do. It’s nice. – Does it come in blue? – No, it doesn’t, but we’ve got a green one. – Do you have it in my size? – I’ll check.</i> Und ein Schulgespräch: <i>– Do you wear a uniform at your school? – No, we don’t. We wear jeans and T-shirts. – What does your teacher wear? – She usually wears a jumper and trousers.</i></p>
+  <p><b>Fragewörter</b> stehen <b>vor</b> do / does: <i>What do you wear? Where does she buy her shoes? Which colour does he like? How often do you wash your jeans?</i> Die Wortstellung bleibt gleich: <b>Fragewort – do/does – Person – Grundform</b>. <b>Stolpersteine:</b> (1) <i>Does he likes?</i> ist falsch. (2) Bei <b>be</b> und <b>can</b> brauchst du kein <i>do</i>. (3) Kurzantworten wiederholen <i>do / does</i>: <i>Yes, I do.</i> nicht <s>Yes, I like.</s></p>` });
+t.pool.push(
+  A('Wie fragst du „Trägst du eine Uniform?“', ['Do you wear a uniform?', 'Wear you a uniform?', 'Does you wear a uniform?', 'Are you wear a uniform?'], 0, 'Do you wear …?'),
+  A('Wie fragst du „Was trägt sie?“', ['What does she wear?', 'What she wears?', 'What do she wear?', 'What wears she?'], 0, 'What does she wear?'),
+  A('Wie fragst du „Welche Jacke magst du?“', ['Which jacket do you like?', 'Which jacket you like?', 'Which jacket does you like?', 'Which jacket like you?'], 0, 'Fragewort + do + you + Grundform.'),
+  A('Wie antwortest du auf „Does he wear glasses?“ (ja)', ['Yes, he does.', 'Yes, he wears.', 'Yes, he is.', 'Yes, he do.'], 0, 'Yes, he does.'),
+  A('Wie heißt „Turnschuhe“ britisch?', ['trainers', 'sneakers', 'slippers', 'boots'], 0, 'Britisch: trainers.'),
+  A('Wie heißt „Pullover“ britisch?', ['jumper', 'pullover bag', 'sweaty', 'top coat'], 0, 'Britisch: jumper.'),
+  A('Was bedeutet „a pair of jeans“?', ['eine Jeans', 'zwei Jeans', 'ein Paar Schuhe', 'eine Hose und ein Hemd'], 0, 'a pair of jeans = eine Jeans (ein „Paar“).'),
+  Z('Ordne zu: Oberteil oder Unterteil?', ['Oberteil', 'Hose / Rock'], [['T-shirt', 0], ['jeans', 1], ['jumper', 0], ['skirt', 1], ['jacket', 0], ['shorts', 1]], 'T-shirt, jumper, jacket = oben; jeans, skirt, shorts = unten.'),
+  Z('Ordne zu: do oder does?', ['do', 'does'], [['Do you', 0], ['Does she', 1], ['Do they', 0], ['Does it', 1], ['Do we', 0], ['Does he', 1]], 'I, you, we, they → do; he, she, it → does.'),
+  L('___ she like blue? – Yes, she does.', ['does', 'Does'], 'Does she …?', 'Setze do oder does ein.'),
+  L('___ they wear uniforms? – No, they don’t.', ['do', 'Do'], 'Do they …?', 'Setze do oder does ein.'),
+  L('What colour ___ you like?', ['do'], 'What colour do you like?', 'Setze do oder does ein.'),
+  L('Where ___ he buy his shoes?', ['does'], 'Where does he buy …?', 'Setze do oder does ein.'),
+  L('A ___ T-shirt. (gelb)', ['yellow'], 'yellow = gelb.', 'Schreibe die Farbe.'),
+  L('A pair of ___ . (Socken)', ['socks'], 'socks = Socken.', 'Schreibe das Wort.'),
+  L('My ___ colour is green. (Lieblings-)', ['favourite', 'favorite'], 'favourite (britisch).', 'Schreibe das Wort.', false),
+  K('Klicke alle Kleidungsstücke an.', 'I wear a *jacket* and *jeans* and *trainers* to the park with my dog', 'jacket, jeans, trainers.'),
+  K('Klicke alle Farben an.', 'My bag is *black* and my shoes are *white* and my cap is *pink*', 'black, white, pink.'),
+  S('Ordne die Wörter zu einer Frage.', ['Does', 'she', 'wear', 'a', 'dress', 'to', 'school'], 'Does she wear a dress to school?', true),
+  S('Ordne die Wörter zu einer Frage.', ['What', 'colour', 'do', 'you', 'like'], 'What colour do you like?', true),
+  H('Do you like my new red jumper? – Yes, I do. It’s nice.', 'Du hörst ein Gespräch. Welche Farbe hat der Pullover?', ['rot', 'blau', 'grün', 'gelb'], 0, 'red = rot.'),
+  H('She wears a blue skirt and white socks.', 'Du hörst einen Satz. Was trägt sie?', ['einen blauen Rock und weiße Socken', 'ein blaues Kleid', 'eine weiße Hose', 'blaue Schuhe'], 0, 'skirt = Rock, socks = Socken.'),
+  D('Do you like my jumper?', ['Do you like my jumper?'], 'Do you like my jumper? = Gefällt dir mein Pullover?'),
+  D('Does he wear a uniform?', ['Does he wear a uniform?'], 'Does he wear a uniform? = Trägt er eine Uniform?')
+);
+t.karten.push(['shoes', 'Schuhe'], ['dress', 'Kleid'], ['jacket', 'Jacke'], ['cap', 'Kappe'], ['uniform', 'Uniform'], ['wear', 'tragen'], ['What do you wear?', 'Was trägst du?'], ['red · blue · green', 'rot · blau · grün'], ['yellow · pink · purple', 'gelb · rosa · lila'], ['black · white · grey', 'schwarz · weiß · grau']);
+}
+
+}
+
+{
 /* ===== module/en11.js ===== */
 /* Kapitel 11: Pets and questions (Fragewörter, Objektpronomen, Possessiv-s, Haustiere). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en11'), {
@@ -1040,6 +1111,43 @@ Object.assign(THEMEN.find(t => t.id === 'en11'), {
 }
 
 {
+/* ===== module/en11z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en11');
+t.inhalt.push({ h: 'Fragewörter genauer: Wortstellung, Vergleich mit dem Deutschen', html: `
+  <p>Im Deutschen steht nach dem Fragewort das Verb: <i>Wo wohnt sie? Was frisst deine Katze?</i> Im Englischen folgt auf das Fragewort bei fast allen Verben <b>do / does</b>, dann die Person, dann das Verb in der Grundform: <b>Where does she live? What does your cat eat?</b> Du kannst dir die Reihenfolge als Zug merken: <b>Fragewort – do/does – Person – Verb – Rest</b>. Nur wenn das Fragewort <b>selbst die Person</b> ist (<i>Who feeds the dog? What happens?</i>), kommt kein do/does dazu.</p>
+  <p>Ein Brief an ein Tierheim (erfunden): <i>Dear Sir or Madam, I’d like to adopt a cat. I live in a flat in Vienna with my parents and my sister. We haven’t got any pets, but we love animals. Can you tell me how much a cat costs? What does it eat? How often do I have to go to the vet? Best wishes, Hanna.</i> Du siehst: Mit Fragewörtern kannst du viel mehr herausfinden als mit Ja-Nein-Fragen.</p>
+  <p><b>Objektpronomen:</b> Wenn die Person nicht handelt, sondern etwas „erleidet“, nimmst du me, you, him, her, it, us, them: <i>My dog loves me. I love him. Give her the ball. Look at us!</i> <b>Stolpersteine:</b> (1) <i>I like she</i> ist falsch (<i>I like her</i>). (2) <i>her</i> kann „ihr, ihre“ (<i>her dog</i>) oder „sie, ihr“ (<i>I like her</i>) heißen; der Satz entscheidet. (3) Nach Ortswörtern steht das Objektpronomen: <i>behind me, next to him, for them</i>.</p>` });
+t.pool.push(
+  A('Wie fragst du „Wann geht er mit dem Hund spazieren?“', ['When does he walk the dog?', 'When he walks the dog?', 'When do he walk the dog?', 'When walks he the dog?'], 0, 'When + does + he + walk.'),
+  A('Wie fragst du „Wer hat einen Hund?“', ['Who has got a dog?', 'Who does have a dog?', 'Who do has a dog?', 'Who is have a dog?'], 0, 'Fragt who nach dem Subjekt, kommt kein do.'),
+  A('Wie fragst du „Wie viele Haustiere hast du?“', ['How many pets have you got?', 'How much pets have you?', 'How many pets you have?', 'What many pets have you?'], 0, 'How many + Mehrzahl.'),
+  A('Wie heißt das Objektpronomen zu „we“?', ['us', 'we', 'our', 'ours'], 0, 'we → us.'),
+  A('Wie heißt das Objektpronomen zu „I“?', ['me', 'my', 'mine', 'myself'], 0, 'I → me.'),
+  A('Welches Wort passt: „The cat is hungry. Feed ___ .“', ['it', 'he', 'its', 'they'], 0, 'Objekt zu it: it.'),
+  A('Welches Wort passt: „My brother is nice. I like ___ .“', ['him', 'he', 'his', 'her'], 0, 'Objekt zu he: him.'),
+  Z('Ordne zu: Wie wird gefragt?', ['nach dem Ort', 'nach der Zeit', 'nach der Anzahl'], [['where', 0], ['when', 1], ['how many', 2], ['what time', 1], ['which place', 0], ['how many pets', 2]], 'where = Ort, when/what time = Zeit, how many = Anzahl.'),
+  Z('Ordne zu: Pronomen-Paare.', ['Subjekt', 'Objekt'], [['she', 0], ['her', 1], ['they', 0], ['them', 1], ['we', 0], ['us', 1]], 'Subjekt: handelt; Objekt: ist betroffen.'),
+  L('___ does she live? – In Linz.', ['where', 'Where'], 'Ort: Where.', 'Setze das Fragewort ein.'),
+  L('___ pets have you got? – Two.', ['how many', 'How many'], 'Anzahl: How many.', 'Setze das Fragewort ein.'),
+  L('___ do you walk the dog? – Twice a day.', ['how often', 'How often'], 'wie oft = how often.', 'Setze das Fragewort ein.'),
+  L('Look at the dog. I like ___ . (it)', ['it'], 'it bleibt it.', 'Setze das Pronomen ein.'),
+  L('My friends are here. Come with ___ . (them)', ['them'], 'Objekt zu they: them.', 'Setze das Pronomen ein.'),
+  L('One pony, two ___ .', ['ponies'], 'pony → ponies.', 'Schreibe die Mehrzahl.'),
+  K('Klicke alle Haustiere an.', 'I’ve got a *hamster* and a *rabbit* and my friend has a *parrot* and a big house', 'hamster, rabbit und parrot sind Haustiere.'),
+  K('Klicke alle Objektpronomen an.', 'She loves *me* and he loves *her* and we love *them* and they love *us*', 'me, her, them, us.'),
+  S('Ordne die Wörter zu einer Frage.', ['Where', 'does', 'your', 'dog', 'sleep'], 'Where does your dog sleep?', true),
+  S('Ordne die Wörter zu einem Satz.', ['My', 'cat', 'sleeps', 'under', 'the', 'bed'], 'My cat sleeps under the bed.', true),
+  H('I’ve got two hamsters. They live in a big cage.', 'Du hörst einen Satz. Wo wohnen die Hamster?', ['in einem großen Käfig', 'im Garten', 'im Bett', 'in der Schule'], 0, 'big cage = großer Käfig.'),
+  H('How often do you feed your cat? – Twice a day.', 'Du hörst ein Gespräch. Wie oft wird die Katze gefüttert?', ['zweimal am Tag', 'einmal am Tag', 'dreimal am Tag', 'nie'], 0, 'twice a day = zweimal am Tag.'),
+  D('How often do you walk the dog?', ['How often do you walk the dog?'], 'How often do you walk the dog? = Wie oft gehst du mit dem Hund spazieren?'),
+  D('Where does your rabbit sleep?', ['Where does your rabbit sleep?'], 'Where does your rabbit sleep? = Wo schläft dein Kaninchen?')
+);
+t.karten.push(['horse', 'Pferd'], ['goldfish', 'Goldfisch'], ['parrot', 'Papagei'], ['feed', 'füttern'], ['walk the dog', 'mit dem Hund spazieren gehen'], ['cage', 'Käfig'], ['twice a day', 'zweimal am Tag'], ['How many pets have you got?', 'Wie viele Haustiere hast du?'], ['Who feeds the cat?', 'Wer füttert die Katze?'], ['vet', 'Tierarzt, Tierärztin']);
+}
+
+}
+
+{
 /* ===== module/en12.js ===== */
 /* Kapitel 12: In a shop (Zahlen bis 1000, Preise, this / that / these / those, How much). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en12'), {
@@ -1109,6 +1217,44 @@ Object.assign(THEMEN.find(t => t.id === 'en12'), {
     D('I’ll take it.', ['I’ll take it.', 'I will take it.'], 'I’ll take it. = Ich nehme es.')
   ]
 });
+
+}
+
+{
+/* ===== module/en12z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en12');
+t.inhalt.push({ h: 'Zahlen, Preise und „this / that“ genauer erklärt', html: `
+  <p><b>Warum „and“ nach hundert?</b> Im britischen Englisch trennst du Hunderter und den Rest mit <i>and</i>: <i>three hundred and twelve</i> (312). Bei „glatten“ Zahlen (300, 2000) entfällt es. Und weil <b>hundred</b> und <b>thousand</b> wie Maßwörter funktionieren, bleiben sie in der Einzahl: <i>two hundred, five thousand</i>. (Aber <i>hundreds of people</i> = „Hunderte von Leuten“.)</p>
+  <p><b>Preise:</b> Beim Pfund gibt es kein „Komma“ wie bei Euro: £3.50 liest du <i>three pounds fifty</i>. Kleine Beträge heißen <i>pence</i>, in der Umgangssprache <i>p</i>: <i>forty p</i>. Wenn du in einem Geschäft in London etwas kaufst, hörst du: <i>That’s six pounds twenty, please.</i> Du antwortest: <i>Here you are.</i> Und die Verkäuferin sagt: <i>Thank you. Have a nice day!</i></p>
+  <p><b>Dialog in einem Sportgeschäft (erfunden):</b> <i>– Can I help you? – Yes, please. I’m looking for trainers. – These are very popular. – How much are they? – They’re thirty-five pounds. – And those over there? – Those are forty-nine pounds ninety-nine. – I’ll take these. Thank you.</i> Achte auf <i>these</i> (hier, in der Hand) und <i>those</i> (dort drüben).</p>
+  <p><b>Stolpersteine:</b> (1) <i>This / that</i> sind Einzahl, <i>these / those</i> Mehrzahl. (2) Bei den Preisen steht <i>is</i> bei einem Gegenstand (<i>How much is the bag?</i>) und <i>are</i> bei Mehrzahl (<i>How much are the socks?</i>). (3) „Wie viel“ ist <i>how much</i> bei Preisen und nicht zählbaren Dingen, „wie viele“ ist <i>how many</i>.</p>` });
+t.pool.push(
+  A('Wie sagst du „312“?', ['three hundred and twelve', 'three hundreds twelve', 'three hundred twelfty', 'three and hundred twelve'], 0, 'Hunderter in der Einzahl, and, Rest.'),
+  A('Wie sagst du „£3.50“?', ['three pounds fifty', 'three point fifty', 'three pound fifteen', 'thirty fifty pounds'], 0, 'Pfund und Pence.'),
+  A('Wie sagst du „45p“?', ['forty-five pence', 'fourteen-five pence', 'forty-five pounds', 'five and forty pence'], 0, 'pence = Pence.'),
+  A('Wie sagst du „Ich nehme diese hier“ (Mehrzahl)?', ['I’ll take these.', 'I’ll take this.', 'I take those.', 'I’ll take those one.'], 0, 'these = diese hier.'),
+  A('Welches Wort passt: „How ___ are the apples?“ (Preis)', ['much', 'many', 'long', 'old'], 0, 'Preis → how much.'),
+  A('Welches Wort passt: „How ___ apples are there?“ (Anzahl)', ['many', 'much', 'long', 'old'], 0, 'Anzahl → how many.'),
+  A('Wie sagst du „Es ist zu teuer“?', ['It’s too expensive.', 'It’s too much cheap.', 'It’s very much.', 'It costs too.'], 0, 'too expensive.'),
+  Z('Ordne zu: this / these oder that / those?', ['this / these (nah)', 'that / those (weit)'], [['This bag here', 0], ['That bag over there', 1], ['These shoes here', 0], ['Those shoes over there', 1]], 'nah = this/these; weit = that/those.'),
+  Z('Ordne zu: Betrag in Pfund oder in Pence?', ['pounds', 'pence'], [['£5', 0], ['50p', 1], ['£12', 0], ['20p', 1], ['£3.99', 0], ['99p', 1]], '£ = pounds, p = pence.'),
+  L('How much ___ this book? – Seven pounds.', ['is'], 'Einzahl: is.', 'Setze is oder are ein.'),
+  L('How much ___ these socks? – Four pounds.', ['are'], 'Mehrzahl: are.', 'Setze is oder are ein.'),
+  L('Look at ___ man over there! (that)', ['that'], 'Einzahl, weit: that.', 'Setze das Wort ein.'),
+  L('I like ___ shoes here. (diese)', ['these'], 'Mehrzahl, nah: these.', 'Setze das Wort ein.'),
+  L('£1.20 = one pound ___', ['twenty'], 'one pound twenty.', 'Setze das fehlende Wort ein.'),
+  L('300 = three ___ ', ['hundred'], 'three hundred.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Zahlwörter an, die über 100 liegen.', 'I have *thousand* ideas and ten friends and *hundred* books but only two cats', 'hundred und thousand sind Zahlwörter über 100 (Beispielsatz).'),
+  K('Klicke alle Wörter an, die beim Einkaufen vorkommen.', 'It costs *five* *pounds* and it is *cheap* but that one is *expensive*', 'pounds, cheap, expensive gehören zum Einkaufen.'),
+  S('Ordne die Wörter zu einem Satz.', ['I’m', 'looking', 'for', 'a', 'blue', 'jumper'], 'I’m looking for a blue jumper.', true),
+  S('Ordne die Wörter zu einer Frage.', ['How', 'much', 'is', 'that', 'bag'], 'How much is that bag?', true),
+  H('That’s six pounds twenty, please. – Here you are.', 'Du hörst ein Gespräch an der Kasse. Wie viel kostet es?', ['6,20 Pfund', '16,20 Pfund', '6,02 Pfund', '60,20 Pfund'], 0, 'six pounds twenty = £6.20.'),
+  H('These jeans are thirty pounds and those are forty.', 'Du hörst einen Satz. Welche Jeans kosten 30 Pfund?', ['diese hier', 'die dort', 'beide', 'keine'], 0, 'These = diese hier.'),
+  D('I’m looking for a jumper.', ['I’m looking for a jumper.', 'I am looking for a jumper.'], 'I’m looking for a jumper. = Ich suche einen Pullover.'),
+  D('How much are these shoes?', ['How much are these shoes?'], 'How much are these shoes? = Wie viel kosten diese Schuhe?')
+);
+t.karten.push(['a pound', 'ein Pfund'], ['pence', 'Pence'], ['cheap', 'billig'], ['expensive', 'teuer'], ['shop', 'Geschäft'], ['price', 'Preis'], ['Here you are.', 'Bitte sehr.'], ['Have a nice day!', 'Schönen Tag noch!'], ['hundreds of people', 'Hunderte von Leuten'], ['five thousand', 'fünftausend']);
+}
 
 }
 
@@ -1192,6 +1338,45 @@ Object.assign(THEMEN.find(t => t.id === 'en13'), {
     D('It’s quarter past eight.', ['It’s quarter past eight.', 'It is quarter past eight.'], 'It’s quarter past eight. = Es ist Viertel nach acht.')
   ]
 });
+
+}
+
+{
+/* ===== module/en13z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en13');
+t.inhalt.push({ h: 'Die zwei Gegenwarten: Present Simple oder Present Progressive?', html: `
+  <p>Im Deutschen reicht „Ich lese“ für beides: „Ich lese jeden Tag eine Stunde“ und „Ich lese gerade“. Im Englischen musst du dich entscheiden. <b>Present Simple</b> sagt: „So ist es immer / so mache ich es regelmäßig.“ <b>Present Progressive</b> sagt: „Genau jetzt passiert es, es läuft noch.“ Stell dir ein Foto (Progressive: ein Moment) und einen Film der Woche (Simple: wiederholte Szenen) vor.</p>
+  <p>Zwei Telefonate (erfunden): <i>– Hi, Mia. What are you doing? – I’m doing my homework. And you? – I’m watching a film with my brother. – Do you watch films every evening? – No, I usually read a book. Tonight is special, because it’s Friday.</i> Die Frage <b>What are you doing?</b> fragt immer nach dem Moment, <b>What do you do?</b> nach dem Beruf oder der Gewohnheit.</p>
+  <p><b>Die Uhrzeit:</b> Im Englischen gibt es zwei Zählweisen: Du sagst entweder „Minuten + <b>past</b> / <b>to</b> + Stunde“ (<i>ten past six, twenty to seven</i>) oder die Ziffern (<i>six ten, six forty</i>). Bei „halb“ denkst du: <i>half past</i> = „halb nach“, die Stunde davor steht also <b>vorne</b>: 6:30 ist <i>half past six</i>. Fürs Amtliche und Digitale: <i>a.m.</i> (vormittags) und <i>p.m.</i> (nachmittags): <i>7 a.m.</i>, <i>7 p.m.</i></p>
+  <p><b>Stolpersteine:</b> (1) <i>I am playing every day</i> ist falsch (Gewohnheit → Simple). (2) <i>I like</i>, <i>I want</i>, <i>I know</i> nie mit -ing. (3) Das Verb <b>have</b>: <i>I’m having lunch</i> (essen) ist richtig, <i>I’m having a dog</i> ist falsch. (4) Die Frage <i>What time is it?</i> hat <b>kein</b> do.</p>` });
+t.pool.push(
+  A('Welche Form passt: „Look! The dog ___ in the garden.“', ['is running', 'runs', 'run', 'running'], 0, 'Look! → Progressive.'),
+  A('Welche Form passt: „I ___ TV every evening.“', ['watch', 'am watching', 'watching', 'watches'], 0, 'every evening → Present Simple.'),
+  A('Welche Form passt: „She ___ a book at the moment.“', ['is reading', 'reads', 'read', 'reading'], 0, 'at the moment → Progressive.'),
+  A('Wie sagst du „Es ist zehn nach sechs“?', ['It’s ten past six.', 'It’s ten to six.', 'It’s six past ten.', 'It’s ten six.'], 0, 'ten past six = 6:10.'),
+  A('Wie sagst du 6:50?', ['ten to seven', 'ten past six', 'fifty past six', 'six to ten'], 0, 'ten to seven = 6:50.'),
+  A('Wie heißt „sit“ mit -ing?', ['sitting', 'siting', 'sitiing', 'sittting'], 0, 'Kurzer Vokal + ein Konsonant: doppelt.'),
+  A('Wie heißt „dance“ mit -ing?', ['dancing', 'danceing', 'dancting', 'dancng'], 0, 'e fällt weg.'),
+  A('Welcher Satz ist richtig?', ['I want an ice cream.', 'I’m wanting an ice cream.', 'I am want an ice cream.', 'I wanting an ice cream.'], 0, 'want steht nicht im Progressive.'),
+  Z('Ordne zu: Present Simple oder Progressive?', ['Simple', 'Progressive'], [['every day', 0], ['now', 1], ['usually', 0], ['at the moment', 1], ['always', 0], ['today (jetzt gerade)', 1]], 'Gewohnheit → Simple; jetzt → Progressive.'),
+  Z('Ordne zu: vor oder nach der halben Stunde?', ['past', 'to'], [['ten past eight', 0], ['ten to nine', 1], ['quarter past two', 0], ['quarter to three', 1], ['five past one', 0], ['five to two', 1]], 'past = nach, to = vor.'),
+  L('It’s five ___ eight. (8:05)', ['past'], 'past = nach.', 'Setze past oder to ein.'),
+  L('It’s twenty ___ eight. (7:40)', ['to'], 'to = vor.', 'Setze past oder to ein.'),
+  L('We ___ having lunch now. (be)', ['are', '’re'], 'we → are.', 'Setze die richtige Form von „be“ ein.'),
+  L('He is ___ his bike. (ride)', ['riding'], 'e fällt weg: riding.', 'Setze die richtige Form ein.'),
+  L('They are ___ football. (play)', ['playing'], 'play + ing.', 'Setze die richtige Form ein.'),
+  L('What time ___ it? – It’s noon.', ['is'], 'What time is it?', 'Setze die richtige Form von „be“ ein.'),
+  K('Klicke alle Wörter an, die eine Uhrzeit angeben.', 'It’s *quarter* *past* *eight* and school starts at *half* *past* *eight*', 'quarter past eight und half past eight sind Uhrzeiten.'),
+  K('Klicke alle Verben an, die NICHT mit -ing stehen.', 'I *like* pizza and I *want* a cake and I *know* her but I am eating', 'like, want, know stehen nicht im Progressive.'),
+  S('Ordne die Wörter zu einem Satz.', ['It’s', 'half', 'past', 'seven', 'in', 'the', 'morning'], 'It’s half past seven in the morning.', true),
+  S('Ordne die Wörter zu einer Frage.', ['What', 'is', 'your', 'brother', 'doing', 'now'], 'What is your brother doing now?', true),
+  H('What are you doing? – I’m cooking dinner.', 'Du hörst ein Gespräch. Was macht die Person gerade?', ['kocht das Abendessen', 'liest ein Buch', 'schaut fern', 'schläft'], 0, 'cooking dinner = kocht das Abendessen.'),
+  H('The bus leaves at ten to eight.', 'Du hörst einen Satz. Wann fährt der Bus ab?', ['7:50', '8:10', '8:50', '7:10'], 0, 'ten to eight = 7:50.'),
+  D('What time is it?', ['What time is it?', 'What’s the time?'], 'What time is it? = Wie spät ist es?'),
+  D('They are playing in the park.', ['They are playing in the park.', 'They’re playing in the park.'], 'They’re playing in the park. = Sie spielen gerade im Park.')
+);
+t.karten.push(['noon', 'Mittag'], ['midnight', 'Mitternacht'], ['a.m. · p.m.', 'vormittags · nachmittags'], ['What time is it?', 'Wie spät ist es?'], ['five past six', 'fünf nach sechs'], ['twenty to seven', 'zwanzig vor sieben'], ['I’m having lunch.', 'Ich esse gerade zu Mittag.'], ['He isn’t listening.', 'Er hört gerade nicht zu.'], ['What do you do?', 'Was machst du (beruflich / gewöhnlich)?'], ['Are you listening?', 'Hörst du gerade zu?']);
+}
 
 }
 
@@ -1282,6 +1467,46 @@ Object.assign(THEMEN.find(t => t.id === 'en14'), {
 }
 
 {
+/* ===== module/en14z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en14');
+t.inhalt.push({ h: 'Datum, Geburtstag und die Vergangenheit von „be“ – ausführlich', html: `
+  <p><b>Schreiben und Sprechen des Datums:</b> Im britischen Englisch schreibst du <i>14 March</i> oder <i>14th March</i> (Tag zuerst, wie im Deutschen: 14.3.). Im amerikanischen Englisch steht der Monat zuerst (<i>3/14</i>), deshalb ist <b>4/5</b> in den USA der 5. April und in Großbritannien der 4. Mai! Beim Sprechen sagst du die <b>Ordnungszahl</b>: <i>the fourteenth of March</i> oder <i>March the fourteenth</i>.</p>
+  <p><b>Ein Geburtstagseintrag (erfunden):</b> <i>My birthday is on the 21st of June. It’s in summer, so we usually have a party in the garden. Last year there were twelve children and we played games. My cake was blue, because blue is my favourite colour. My best friend wasn’t there, because she was ill. I was a bit sad, but she came the next day with a present.</i> Hier siehst du <i>was</i> und <i>were</i> in Aussage und Verneinung (<i>was, wasn’t, were</i>).</p>
+  <p><b>Was und were verstehen:</b> Im Deutschen ändert sich „ich bin“ zu „ich war“. Im Englischen genauso: <i>am / is → was</i>, <i>are → were</i>. Frage und Verneinung bildest du <b>ohne do</b>, genau wie bei be in der Gegenwart: <i>Was she there? She wasn’t there. Were you late? No, we weren’t.</i> Zeitwörter für die Vergangenheit: <i>yesterday, last night, last week, last year, two days ago, in 2024</i>.</p>
+  <p><b>Stolpersteine:</b> (1) <i>I am born</i> ist falsch, es heißt <i>I was born in 2014</i>. (2) <i>in the summer</i> meint einen bestimmten Sommer, <i>in summer</i> den Sommer allgemein. (3) <i>on Monday morning</i> (on, weil es der Tag ist), aber <i>in the morning</i>. (4) Ordnungszahlen: <i>twelfth</i> (12.), <i>twentieth</i> (20.), <i>twenty-first</i> (21.).</p>` });
+t.pool.push(
+  A('Wie sagst du „Ich wurde im Mai geboren“?', ['I was born in May.', 'I am born in May.', 'I were born in May.', 'I born in May.'], 0, 'I was born.'),
+  A('Wie sagst du „Am Samstagabend“?', ['on Saturday evening', 'in Saturday evening', 'at Saturday evening', 'on the Saturday evening'], 0, 'on + Tag + Tageszeit.'),
+  A('Wie sagst du „am Wochenende“ (britisch)?', ['at the weekend', 'in the weekend', 'on the weekend', 'by the weekend'], 0, 'britisch: at the weekend.'),
+  A('Wie sagst du „im Jahr 2024“?', ['in 2024', 'on 2024', 'at 2024', 'by 2024'], 0, 'Jahre: in.'),
+  A('Was bedeutet „last year“?', ['letztes Jahr', 'nächstes Jahr', 'dieses Jahr', 'jedes Jahr'], 0, 'last = letzte(r).'),
+  A('Was bedeutet „two days ago“?', ['vor zwei Tagen', 'in zwei Tagen', 'zwei Tage lang', 'jeden zweiten Tag'], 0, 'ago = vor (zeitlich).'),
+  A('Wie heißt „12.“ als Ordnungszahl?', ['twelfth', 'twelveth', 'tenth two', 'twelve-th'], 0, 'twelfth.'),
+  A('Wie heißt „20.“ als Ordnungszahl?', ['twentieth', 'twentyth', 'twenty-th', 'twentith'], 0, 'twentieth.'),
+  Z('Ordne zu: Welcher Monat?', ['Frühling / Sommer', 'Herbst / Winter'], [['April', 0], ['October', 1], ['June', 0], ['December', 1], ['July', 0], ['January', 1]], 'Auf der Nordhalbkugel (Österreich).'),
+  Z('Ordne zu: Gegenwart oder Vergangenheit?', ['Gegenwart', 'Vergangenheit'], [['am', 0], ['was', 1], ['are', 0], ['were', 1], ['is', 0], ['wasn’t', 1]], 'am/are/is = Gegenwart; was/were = Vergangenheit.'),
+  L('My birthday is ___ July. (im)', ['in'], 'Monat: in.', 'Setze on, in oder at ein.'),
+  L('The party is ___ Saturday. (am)', ['on'], 'Wochentag: on.', 'Setze on, in oder at ein.'),
+  L('The film starts ___ eight o’clock. (um)', ['at'], 'Uhrzeit: at.', 'Setze on, in oder at ein.'),
+  L('I ___ at school yesterday. (war)', ['was'], 'I → was.', 'Setze was oder were ein.'),
+  L('They ___ at home last night. (waren)', ['were'], 'they → were.', 'Setze was oder were ein.'),
+  L('___ you ill last week? – No, I wasn’t.', ['were', 'Were'], 'Were you …?', 'Setze was oder were ein.'),
+  L('The 3rd = the ___', ['third'], '3rd = third.', 'Schreibe die Ordnungszahl.'),
+  K('Klicke alle Wörter an, die auf die Vergangenheit zeigen.', 'We were at home *yesterday* and *last* *week* we were in Salzburg and today we are in Vienna', 'yesterday und last week.'),
+  K('Klicke alle Monate an.', 'My birthday is in *May* and my sister’s is in *October* but Sunday is a day', 'May und October sind Monate.'),
+  S('Ordne die Wörter zu einem Satz.', ['My', 'birthday', 'is', 'on', 'the', 'fifth', 'of', 'June'], 'My birthday is on the fifth of June.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Were', 'you', 'at', 'the', 'party', 'last', 'night'], 'Were you at the party last night?', true),
+  H('My birthday is on the second of April.', 'Du hörst einen Satz. Wann hat die Person Geburtstag?', ['am 2. April', 'am 12. April', 'am 2. August', 'am 20. April'], 0, 'second of April = 2. April.'),
+  H('We weren’t at home yesterday. We were at the cinema.', 'Du hörst zwei Sätze. Wo waren sie gestern?', ['im Kino', 'zu Hause', 'in der Schule', 'im Park'], 0, 'at the cinema = im Kino.'),
+  D('My birthday is on the first of May.', ['My birthday is on the first of May.', 'My birthday is on 1 May.'], 'My birthday is on the first of May. = Mein Geburtstag ist am 1. Mai.'),
+  D('We were at the beach.', ['We were at the beach.'], 'We were at the beach. = Wir waren am Strand.')
+);
+t.karten.push(['February', 'Februar'], ['June', 'Juni'], ['July', 'Juli'], ['August', 'August'], ['September', 'September'], ['November', 'November'], ['December', 'Dezember'], ['the first of May', 'der 1. Mai'], ['I was born in 2014.', 'Ich wurde 2014 geboren.'], ['at the weekend', 'am Wochenende']);
+}
+
+}
+
+{
 /* ===== module/en15.js ===== */
 /* Kapitel 15: Yesterday (Past Simple regelmäßig, Aussprache von -ed, and / but / because). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en15'), {
@@ -1360,6 +1585,45 @@ Object.assign(THEMEN.find(t => t.id === 'en15'), {
 }
 
 {
+/* ===== module/en15z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en15');
+t.inhalt.push({ h: 'Past Simple: Erzählen mit klarer Zeit', html: `
+  <p>Das <b>Past Simple</b> ist die „Erzählzeit“. Du benutzt es für Dinge, die zu einem bestimmten Zeitpunkt in der Vergangenheit passiert und abgeschlossen sind: <i>Yesterday I played football. Last summer we visited London. In 2020 my brother started school.</i> Im Deutschen sagst du dafür oft das Perfekt („Ich habe gespielt“) oder das Präteritum („Ich spielte“). Im Englischen gibt es für beide <b>eine</b> Form: <i>I played</i>.</p>
+  <p>Eine Erzählung (erfunden): <i>Last Saturday was a great day. First I cleaned my room and then I helped my mum in the kitchen. In the afternoon my friend Tim visited me. We played computer games and watched a film. Later we walked to the park and Tim stayed for dinner. I wanted to play more, but it was late.</i> Wenn du selbst etwas erzählst, helfen dir Wörter wie <b>first, then, later, after that, in the end</b>.</p>
+  <p><b>Aussprache:</b> Das <i>-ed</i> wird nach <b>p, k, s, ch, sh</b> wie „t“ gesprochen (<i>walked, stopped</i>), nach t und d wie „id“ (<i>wanted, needed</i>), sonst wie „d“ (<i>played, opened</i>). Sprich beim Üben jedes Wort laut: Viele Kinder sagen <i>walked</i> mit zwei Silben, es ist aber nur <i>wɔːkt</i>.</p>
+  <p><b>Stolpersteine:</b> (1) Bei <b>allen</b> Personen bleibt es <i>-ed</i>: <i>she played</i> (nicht <s>she playeds</s>). (2) Wer <i>yesterday</i> sagt, braucht Vergangenheit: <s>Yesterday I play</s>. (3) <i>study → studied</i>, aber <i>play → played</i>. (4) <i>stop → stopped</i>: Verdopplung nach kurzem Vokal.</p>` });
+t.pool.push(
+  A('Wie heißt „help“ im Past Simple?', ['helped', 'helpped', 'helping', 'helpd'], 0, 'help + ed.'),
+  A('Wie heißt „plan“ im Past Simple?', ['planned', 'planed', 'plannd', 'planning'], 0, 'Verdopplung: planned.'),
+  A('Wie heißt „try“ im Past Simple?', ['tried', 'tryed', 'trid', 'tryd'], 0, 'y → ied.'),
+  A('Wie heißt „dance“ im Past Simple?', ['danced', 'danceed', 'dancd', 'dancing'], 0, 'nur +d.'),
+  A('Welcher Satz ist richtig?', ['We visited London last summer.', 'We visit London last summer.', 'We visiting London last summer.', 'We did visited London last summer.'], 0, 'Zeitangabe → Past Simple.'),
+  A('Wie sagst du „Ich habe gestern Hausübung gemacht“?', ['I did my homework yesterday.', 'I have done my homework yesterday.', 'I do my homework yesterday.', 'I doed my homework yesterday.'], 0, 'did = Past Simple von do.'),
+  A('Wie klingt das -ed in „needed“?', ['„id“', '„t“', '„d“', 'gar nicht'], 0, 'nach d → „id“.'),
+  A('Welches Wort bedeutet „danach“?', ['then', 'because', 'but', 'so'], 0, 'then = dann, danach.'),
+  Z('Ordne zu: Welche Endung?', ['+ ed', '+ d', 'verdoppelt'], [['walk', 0], ['live', 1], ['stop', 2], ['clean', 0], ['dance', 1], ['plan', 2]], 'walk, clean → +ed; live, dance → +d; stop, plan → doppelt.'),
+  Z('Ordne zu: Reihenfolge einer Erzählung.', ['Anfang', 'Ende'], [['first', 0], ['in the end', 1], ['then', 0], ['finally', 1]], 'first, then = Anfang; in the end, finally = Ende.'),
+  L('Last week we ___ our grandma. (visit)', ['visited'], 'visit + ed.', 'Schreibe das Verb im Past Simple.'),
+  L('He ___ the door. (open)', ['opened'], 'open + ed.', 'Schreibe das Verb im Past Simple.'),
+  L('I ___ for the bus. (wait)', ['waited'], 'wait + ed.', 'Schreibe das Verb im Past Simple.'),
+  L('She ___ her friend a letter. (send)', ['sent'], 'send ist unregelmäßig: sent.', 'Schreibe das Verb im Past Simple.'),
+  L('We ___ TV last night. (watch)', ['watched'], 'watch + ed.', 'Schreibe das Verb im Past Simple.'),
+  L('First I ate, ___ I went out. (dann)', ['then'], 'then = dann.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Wörter an, die im Past Simple stehen.', 'Last week I *cleaned* my room and *helped* my mum and *played* with my cat', 'cleaned, helped, played.'),
+  K('Klicke alle Wörter an, die die Reihenfolge anzeigen.', '*First* I got up and *then* I had breakfast and *after* *that* I went to school', 'First, then, after that.'),
+  S('Ordne die Wörter zu einem Satz.', ['Yesterday', 'we', 'walked', 'to', 'the', 'lake'], 'Yesterday we walked to the lake.', true),
+  S('Ordne die Wörter zu einem Satz.', ['She', 'started', 'school', 'in', '2020'], 'She started school in 2020.', true),
+  H('Last Saturday I cleaned my room and helped my mum.', 'Du hörst einen Satz. Wem hat die Person geholfen?', ['der Mutter', 'dem Vater', 'dem Bruder', 'der Oma'], 0, 'helped my mum = half der Mutter.'),
+  H('We walked to the park and played football.', 'Du hörst einen Satz. Was haben sie gespielt?', ['Fußball', 'Tennis', 'Basketball', 'Karten'], 0, 'football = Fußball.'),
+  D('I cleaned my room yesterday.', ['I cleaned my room yesterday.'], 'I cleaned my room yesterday. = Ich habe gestern mein Zimmer aufgeräumt.'),
+  D('We played games and watched TV.', ['We played games and watched TV.'], 'We played games and watched TV. = Wir spielten und sahen fern.')
+);
+t.karten.push(['help – helped', 'helfen – half'], ['clean – cleaned', 'putzen – putzte'], ['walk – walked', 'gehen – ging'], ['start – started', 'beginnen – begann'], ['wait – waited', 'warten – wartete'], ['first · then · after that', 'zuerst · dann · danach'], ['in the end', 'am Ende'], ['last Saturday', 'letzten Samstag'], ['I wanted to play.', 'Ich wollte spielen.'], ['It was late.', 'Es war spät.']);
+}
+
+}
+
+{
 /* ===== module/en16.js ===== */
 /* Kapitel 16: Irregular verbs (unregelmäßige Verben, didn’t, did-Fragen). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en16'), {
@@ -1431,6 +1695,53 @@ Object.assign(THEMEN.find(t => t.id === 'en16'), {
 }
 
 {
+/* ===== module/en16z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en16');
+t.inhalt.push({ h: 'Unregelmäßige Verben lernen: Tipps und Gruppen', html: `
+  <p>Im Deutschen kennst du viele unregelmäßige Verben: <i>gehen – ging – gegangen, sehen – sah – gesehen, essen – aß – gegessen</i>. Genauso gibt es im Englischen rund 200, aber nur etwa 50 sind wirklich wichtig. Sie sind leichter zu lernen, wenn du sie in <b>Gruppen</b> sortierst:</p>
+  ${tab(['Gruppe', 'Beispiele'], [
+    ['alle drei Formen gleich', V('put – put – put') + ' · ' + V('cut – cut – cut') + ' · ' + V('read – read – read') + ' (Aussprache: red)'],
+    ['mit -ought / -aught', V('buy – bought') + ' · ' + V('think – thought') + ' · ' + V('catch – caught') + ' · ' + V('teach – taught')],
+    ['Vokalwechsel i → a', V('drink – drank') + ' · ' + V('swim – swam') + ' · ' + V('sing – sang') + ' · ' + V('sit – sat')],
+    ['mit -t am Ende', V('send – sent') + ' · ' + V('spend – spent') + ' · ' + V('leave – left') + ' · ' + V('feel – felt')],
+    ['ganz anders', V('go – went') + ' · ' + V('be – was / were') + ' · ' + V('do – did') + ' · ' + V('have – had')]
+  ])}
+  <p>Eine Erzählung (erfunden): <i>Last weekend we went to the lake. I got up early and ate a big breakfast. My brother took the bag and my dad bought some ice cream. We swam, saw some ducks and made a fire. In the evening I felt tired and slept in the car. I didn’t see the sunset, but my sister took a photo.</i></p>
+  <p><b>Fragen und Verneinung:</b> Hier ist der wichtigste Satz des Kapitels: <b>Nach <i>did</i> und <i>didn’t</i> steht immer die Grundform.</b> <i>I went</i> → <i>I didn’t go</i> → <i>Did you go?</i>. Das Hilfsverb trägt die Vergangenheit, das Verb muss sie nicht mehr zeigen. Eine Ausnahme: <i>be</i> (<i>was / were</i>) braucht kein <i>did</i>.</p>` });
+t.pool.push(
+  A('Wie heißt „think“ im Past Simple?', ['thought', 'thinked', 'thoughted', 'thank'], 0, 'think → thought.'),
+  A('Wie heißt „swim“ im Past Simple?', ['swam', 'swimmed', 'swum', 'swom'], 0, 'swim → swam.'),
+  A('Wie heißt „take“ im Past Simple?', ['took', 'taked', 'taken', 'tooked'], 0, 'take → took.'),
+  A('Wie heißt „leave“ im Past Simple?', ['left', 'leaved', 'lefted', 'leaft'], 0, 'leave → left.'),
+  A('Wie heißt „drink“ im Past Simple?', ['drank', 'drinked', 'drunk', 'drunken'], 0, 'drink → drank.'),
+  A('Wie heißt „write“ im Past Simple?', ['wrote', 'writed', 'written', 'wroted'], 0, 'write → wrote.'),
+  A('Wie heißt „come“ im Past Simple?', ['came', 'comed', 'come', 'camed'], 0, 'come → came.'),
+  A('Wie fragst du „Was hast du gestern gegessen?“', ['What did you eat yesterday?', 'What did you ate yesterday?', 'What you ate yesterday?', 'What do you eat yesterday?'], 0, 'did + Grundform.'),
+  A('Wie sagst du „Er hat nicht angerufen“?', ['He didn’t call.', 'He didn’t called.', 'He not called.', 'He doesn’t called.'], 0, 'didn’t + Grundform.'),
+  Z('Ordne zu: Grundform oder Past Simple?', ['Grundform', 'Past Simple'], [['buy', 0], ['bought', 1], ['sit', 0], ['sat', 1], ['feel', 0], ['felt', 1]], 'buy, sit, feel = Grundform.'),
+  Z('Ordne zu: Welche Gruppe?', ['bought, thought', 'sang, swam'], [['buy', 0], ['sing', 1], ['think', 0], ['swim', 1]], 'buy/think → -ought; sing/swim → i→a.'),
+  L('We ___ a lot of ice cream. (eat)', ['ate'], 'eat → ate.', 'Schreibe das Verb im Past Simple.'),
+  L('I ___ my keys at home. (leave)', ['left'], 'leave → left.', 'Schreibe das Verb im Past Simple.'),
+  L('He ___ me a present. (give)', ['gave'], 'give → gave.', 'Schreibe das Verb im Past Simple.'),
+  L('She ___ a cake for my birthday. (make)', ['made'], 'make → made.', 'Schreibe das Verb im Past Simple.'),
+  L('They didn’t ___ the match. (win)', ['win'], 'Nach didn’t Grundform.', 'Schreibe das Verb in der Grundform.'),
+  L('Did he ___ his homework? (do)', ['do'], 'Nach did Grundform.', 'Schreibe das Verb in der Grundform.'),
+  L('I ___ him at the shop. (see)', ['saw'], 'see → saw.', 'Schreibe das Verb im Past Simple.'),
+  K('Klicke alle unregelmäßigen Vergangenheitsformen an.', 'We *went* to the lake and *swam* and *saw* ducks and played games', 'went, swam, saw sind unregelmäßig.'),
+  K('Klicke alle Verben in der Grundform nach „did / didn’t“ an.', 'Did you *go* and did she *see* it and I didn’t *eat* anything', 'go, see, eat stehen nach did / didn’t in der Grundform.'),
+  S('Ordne die Wörter zu einem Satz.', ['We', 'went', 'to', 'the', 'lake', 'and', 'swam'], 'We went to the lake and swam.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Did', 'you', 'see', 'the', 'film', 'last', 'night'], 'Did you see the film last night?', true),
+  H('We went to the lake and I swam for an hour.', 'Du hörst einen Satz. Was machte die Person im See?', ['schwimmen', 'angeln', 'segeln', 'tauchen'], 0, 'swam = schwamm.'),
+  H('Did you see the match? – Yes, I did. We won three to one.', 'Du hörst ein Gespräch. Wie ging das Spiel aus?', ['3 : 1 gewonnen', '1 : 3 verloren', '3 : 3 unentschieden', 'Das Spiel fiel aus'], 0, 'won three to one = 3:1 gewonnen.'),
+  D('I didn’t see the film.', ['I didn’t see the film.', 'I did not see the film.'], 'I didn’t see the film. = Ich habe den Film nicht gesehen.'),
+  D('What did you eat yesterday?', ['What did you eat yesterday?'], 'What did you eat yesterday? = Was hast du gestern gegessen?')
+);
+t.karten.push(['think – thought', 'denken – dachte'], ['swim – swam', 'schwimmen – schwamm'], ['write – wrote', 'schreiben – schrieb'], ['give – gave', 'geben – gab'], ['leave – left', 'verlassen – verließ'], ['drink – drank', 'trinken – trank'], ['sit – sat', 'sitzen – saß'], ['come – came', 'kommen – kam'], ['do – did', 'tun – tat'], ['win – won', 'gewinnen – gewann']);
+}
+
+}
+
+{
 /* ===== module/en17.js ===== */
 /* Kapitel 17: Plans (be going to, Zeitangaben für die Zukunft). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en17'), {
@@ -1496,6 +1807,82 @@ Object.assign(THEMEN.find(t => t.id === 'en17'), {
     D('What are you going to do?', ['What are you going to do?'], 'What are you going to do? = Was wirst du tun?')
   ]
 });
+
+}
+
+{
+/* ===== module/en17z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en17');
+t.inhalt.push({ h: 'Zukunft ausdrücken: going to, Present Progressive und mehr', html: `
+  <p>Das Deutsche braucht für die Zukunft oft nur die Gegenwart: „Morgen gehe ich ins Kino.“ Das Englische hat mehrere Möglichkeiten. <b>be going to</b> benutzt du, wenn du <b>schon einen Plan oder eine Absicht</b> hast: <i>I’m going to buy a new bike.</i> Auch wenn du aufgrund von Anzeichen etwas voraussiehst: <i>Look at the sky! It’s going to rain.</i> Das <b>Present Progressive</b> passt bei einem festen Termin: <i>I’m meeting Tim at five.</i> Das <b>will-Futur</b> lernst du später für spontane Entscheidungen und Vorhersagen.</p>
+  <p>Eine E-Mail an einen Brieffreund (erfunden): <i>Hi Sam! Thanks for your email. At the weekend I’m going to visit my grandparents in Graz. My cousin is going to come too, so we’re going to play games and go swimming. On Sunday my mum is going to cook a big lunch. What are you going to do? Are you going to see your friends? Write soon! Best wishes, Lena</i></p>
+  <p><b>Die Wortstellung</b> ist immer: <b>Person + am / is / are + (not) + going to + Grundform</b>. Die Frage dreht <i>am / is / are</i> um: <i>Are you going to come?</i>, mit Fragewort: <i>What are you going to eat?</i> Die Verneinung: <i>I’m not going to … / She isn’t going to …</i>.</p>
+  <p><b>Stolpersteine:</b> (1) <i>I going to</i> – das <i>am</i> darf nicht fehlen. (2) <i>She is going to goes</i> ist falsch: nach <i>to</i> steht die Grundform. (3) <i>going to go</i> darf man zu <i>going to</i> verkürzen: <i>I’m going to the cinema.</i> (4) <i>tomorrow, next week, in two days</i> zeigen die Zukunft, <i>last week, yesterday, ago</i> die Vergangenheit.</p>` });
+t.pool.push(
+  A('Wie sagst du „Es wird gleich regnen“ (du siehst dunkle Wolken)?', ['It’s going to rain.', 'It goes to rain.', 'It going to rain.', 'It is go to rain.'], 0, 'going to + Grundform.'),
+  A('Wie sagst du „Ich werde morgen Pizza essen“?', ['I’m going to eat pizza tomorrow.', 'I going to eat pizza tomorrow.', 'I am going eating pizza tomorrow.', 'I’m go to eat pizza tomorrow.'], 0, 'am going to + Grundform.'),
+  A('Wie fragst du „Was wirst du essen?“', ['What are you going to eat?', 'What you are going to eat?', 'What do you going to eat?', 'What are you going eat?'], 0, 'Fragewort + are + you + going to + Grundform.'),
+  A('Wie antwortest du auf „Are you going to swim?“ (ja)', ['Yes, I am.', 'Yes, I’m going.', 'Yes, I do.', 'Yes, I will.'], 0, 'Kurzantwort mit am.'),
+  A('Wie sagst du „Er wird nicht kommen“?', ['He isn’t going to come.', 'He doesn’t going to come.', 'He not going to come.', 'He isn’t go to come.'], 0, 'isn’t going to.'),
+  A('Welches Wort bedeutet „nächsten Monat“?', ['next month', 'last month', 'this month', 'each month'], 0, 'next month.'),
+  A('Welches Wort bedeutet „in drei Tagen“?', ['in three days', 'three days ago', 'for three days', 'three days last'], 0, 'in + Zeit = in (zukünftig).'),
+  A('Was ist richtig?', ['I’m going to the cinema.', 'I going the cinema.', 'I’m go the cinema.', 'I’m going at the cinema.'], 0, 'going to (Ort).'),
+  Z('Ordne zu: Plan oder Vergangenheit?', ['Plan / Zukunft', 'Vergangenheit'], [['I’m going to swim.', 0], ['I swam.', 1], ['She’s going to read.', 0], ['She read.', 1], ['We’re going to visit.', 0], ['We visited.', 1]], 'going to = Plan.'),
+  Z('Ordne zu: Welche Form von be?', ['am', 'is', 'are'], [['I', 0], ['he', 1], ['we', 2], ['they', 2], ['it', 1], ['she', 1]], 'I am, he/she/it is, we/they are.'),
+  L('I’m ___ to meet my friend at five.', ['going'], 'going to.', 'Setze das fehlende Wort ein.'),
+  L('We ___ going to play tennis. (nicht)', ['aren’t', 'are not'], 'aren’t going to.', 'Setze die Verneinung ein.'),
+  L('___ you going to come? – Yes, I am.', ['are', 'Are'], 'Are you going to …?', 'Setze die richtige Form von „be“ ein.'),
+  L('She is going to ___ a letter. (write)', ['write'], 'Nach going to Grundform.', 'Schreibe das Verb in der Grundform.'),
+  L('He’s going to ___ at home. (stay)', ['stay'], 'Nach going to Grundform.', 'Schreibe das Verb in der Grundform.'),
+  L('What are they going to ___ ? (do)', ['do'], 'Nach going to Grundform.', 'Schreibe das Verb in der Grundform.'),
+  K('Klicke alle Wörter an, die Zukunft anzeigen.', 'We are going to swim *tomorrow* and *next* week and *in* two days', 'tomorrow, next, in.'),
+  K('Klicke alle Formen von „be“ an.', 'I *am* going to swim and she *is* going to read and they *are* going to play', 'am, is, are.'),
+  S('Ordne die Wörter zu einem Satz.', ['She', 'is', 'going', 'to', 'play', 'football', 'tomorrow'], 'She is going to play football tomorrow.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Are', 'you', 'going', 'to', 'visit', 'your', 'grandma'], 'Are you going to visit your grandma?', true),
+  H('Look at the sky! It’s going to rain.', 'Du hörst einen Satz. Was passiert gleich?', ['Es regnet gleich.', 'Es schneit.', 'Die Sonne scheint.', 'Es ist neblig.'], 0, 'going to rain = wird regnen.'),
+  H('At the weekend I’m going to visit my grandparents and we’re going to cook together.', 'Du hörst einen Satz. Was haben sie vor?', ['die Großeltern besuchen und zusammen kochen', 'schwimmen gehen', 'ins Kino gehen', 'zu Hause bleiben'], 0, 'visit my grandparents + cook together.'),
+  D('I’m going to buy a new bike.', ['I’m going to buy a new bike.', 'I am going to buy a new bike.'], 'I’m going to buy a new bike. = Ich werde ein neues Fahrrad kaufen.'),
+  D('What are you going to do tomorrow?', ['What are you going to do tomorrow?'], 'What are you going to do tomorrow? = Was wirst du morgen tun?')
+);
+t.karten.push(['It’s going to rain.', 'Es wird regnen.'], ['I’m going to buy a bike.', 'Ich werde ein Fahrrad kaufen.'], ['We’re going to play games.', 'Wir werden spielen.'], ['She isn’t going to come.', 'Sie wird nicht kommen.'], ['next month', 'nächsten Monat'], ['at the weekend', 'am Wochenende'], ['in the holidays', 'in den Ferien'], ['plan', 'Plan'], ['Write soon!', 'Schreib bald!'], ['Best wishes', 'Alles Gute (Briefschluss)']);
+}
+
+}
+
+{
+/* ===== module/en1z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en1');
+t.inhalt.push({"h":"be genauer: Warum steht das Pronomen immer dabei?", html: `
+  <p>Im Deutschen erkennst du an der Verbform, wer gemeint ist: „Bin“ passt nur zu „ich“, „bist“ nur zu „du“. Im Englischen sind die Formen ähnlicher (<i>are</i> passt zu you, we, they), deshalb ist das <b>Pronomen Pflicht</b>: <i>I am, you are, he is</i>. Du kannst es nicht weglassen.</p>
+  <p><b>Ein kleiner Dialog</b> (erfunden): <i>– Hello! I’m Lena. What’s your name? – Hi, Lena. I’m Max. Nice to meet you. – Nice to meet you too. Where are you from? – I’m from Austria. And you? – I’m from Germany, but my mum is from Italy. – Cool! Are you in class 1B? – No, I’m not. I’m in 1A.</i> Wenn du den Dialog laut mit einer Freundin oder einem Freund liest, übst du Vorstellen, Fragen und Kurzantworten zugleich.</p>
+  <p><b>Wann Kurzform, wann Langform?</b> Im Sprechen und in E-Mails verwendest du meist die Kurzform (<i>I’m, he’s, we’re</i>). Die Langform brauchst du zur Betonung (<i>I am not!</i>) und in Kurzantworten (<i>Yes, I am.</i>). Das Apostroph (’) ersetzt die weggelassenen Buchstaben und darf in der Schule nicht fehlen. <b>Stolpersteine:</b> (1) <i>He’s</i> kann <i>he is</i> und <i>he has</i> bedeuten. (2) <i>It’s</i> (it is) und <i>its</i> (sein/ihr) sind verschieden. (3) <i>Are you Austrian?</i>: Nationalitäten schreibst du groß.</p>` });
+t.pool.push(
+  A('Welche Form passt: „They ___ in the garden.“', ['are', 'is', 'am', 'be'], 0, 'they → are.'),
+  A('Welche Form passt: „It ___ a book.“', ['is', 'are', 'am', 'be'], 0, 'it → is.'),
+  A('Wie sagst du „Ich bin nicht aus Linz“?', ['I’m not from Linz.', 'I not am from Linz.', 'I amn’t from Linz.', 'I don’t from Linz.'], 0, 'I am not / I’m not.'),
+  A('Wie fragst du „Woher kommt sie?“', ['Where is she from?', 'Where she is from?', 'Where does she from?', 'From where she?'], 0, 'Fragewort + be + Person.'),
+  A('Wie antwortest du auf „Are you tired?“ (ja)', ['Yes, I am.', 'Yes, I’m.', 'Yes, I do.', 'Yes, I are.'], 0, 'Kurzantwort nur in der Langform: Yes, I am.'),
+  A('Was sagst du am Nachmittag zur Begrüßung?', ['Good afternoon.', 'Good morning.', 'Good night.', 'Good bye.'], 0, 'Good afternoon = am Nachmittag.'),
+  A('Wie stellst du dich vor?', ['My name is Eva.', 'I am name Eva.', 'Me name Eva.', 'I name is Eva.'], 0, 'My name is … / I’m …'),
+  Z('Ordne zu: Wer ist gemeint?', ['one person', 'more people'], [['he', 0], ['they', 1], ['she', 0], ['we', 1], ['it', 0], ['you (Mehrzahl)', 1]], 'he, she, it = eine Person; they, we = mehrere.'),
+  Z('Ordne zu: Langform oder Kurzform?', ['Langform', 'Kurzform'], [['I am', 0], ['I’m', 1], ['he is', 0], ['he’s', 1], ['they are', 0], ['they’re', 1]], 'I am = I’m, he is = he’s, they are = they’re.'),
+  L('He ___ from Germany.', ['is', '’s'], 'he → is.', 'Setze die richtige Form von „be“ ein.'),
+  L('I ___ not from Italy.', ['am', '’m'], 'I am not.', 'Setze die richtige Form von „be“ ein.'),
+  L('___ they at school? – No, they aren’t.', ['are', 'Are'], 'Frage: Are they …?', 'Setze die richtige Form von „be“ ein.'),
+  L('My name ___ Anna.', ['is'], 'name → is.', 'Setze die richtige Form von „be“ ein.'),
+  LX('Schreibe die Kurzform von „they are“: ___', ['they’re'], 'they are = they’re.', 'Schreibe die Kurzform (mit Apostroph).'),
+  K('Klicke alle Pronomen an.', '*I* am happy and *you* are late but *he* is at home and *we* are here', 'I, you, he, we sind Pronomen.'),
+  K('Klicke alle Begrüßungen an.', '*Hello* Tom and *Hi* Mia but Goodbye is *Bye*', 'Hello und Hi sind Begrüßungen (Bye ist ein Abschied; hier nicht markiert).'),
+  S('Ordne die Wörter zu einer Frage.', ['Is', 'she', 'your', 'friend'], 'Is she your friend?', true),
+  S('Ordne die Wörter zu einem Satz.', ['We', 'are', 'from', 'Vienna'], 'We are from Vienna.', true),
+  H('Hello! I’m Anna. I’m from Salzburg.', 'Du hörst eine Vorstellung. Woher kommt Anna?', ['aus Salzburg', 'aus Wien', 'aus Graz', 'aus Linz'], 0, 'Salzburg.'),
+  H('Is he your brother? – No, he isn’t. He’s my cousin.', 'Du hörst ein Gespräch. Wer ist er?', ['der Cousin', 'der Bruder', 'der Onkel', 'der Freund'], 0, 'cousin = Cousin.'),
+  D('Where are you from?', ['Where are you from?', 'Where’re you from?'], 'Where are you from? = Woher kommst du?'),
+  D('I’m not tired.', ['I’m not tired.', 'I am not tired.'], 'I’m not tired. = Ich bin nicht müde.')
+);
+t.karten.push(['Good evening.', 'Guten Abend.'], ['He’s from Germany.', 'Er kommt aus Deutschland.'], ['They aren’t at home.', 'Sie sind nicht zu Hause.'], ['Is she your friend?', 'Ist sie deine Freundin?'], ['Yes, she is.', 'Ja, ist sie.'],
+  ['I’m not tired.', 'Ich bin nicht müde.'], ['We’re from Vienna.', 'Wir kommen aus Wien.'], ['Austrian', 'österreichisch, Österreicher/in'], ['German', 'deutsch, Deutsche/r'], ['at home', 'zu Hause']);
+}
 
 }
 
@@ -1581,6 +1968,42 @@ Object.assign(THEMEN.find(t => t.id === 'en2'), {
 }
 
 {
+/* ===== module/en2z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en2');
+t.inhalt.push({"h":"Zahlen im Alltag: so hörst du sie wirklich", html: `
+  <p>Zahlen begegnen dir ständig: im Bus (<i>Line fifty-two</i>), bei der Adresse (<i>Baker Street twenty-one</i>), beim Alter und bei Telefonnummern. Eine Tabelle zum Entdecken: 13 (<i>thirteen</i>) und 30 (<i>thirty</i>) klingen fast gleich. Der Unterschied: bei <b>-teen</b> wird die <b>zweite</b> Silbe betont und das <i>t</i> am Ende hörst du deutlich; bei <b>-ty</b> wird die <b>erste</b> betont. Sprich „thirTEEN, fourTEEN, fifTEEN“ und „THIRty, FORty, FIFty“ im Wechsel.</p>
+  <p><b>Der Zahlenstrahl im Kopf:</b> 1 – 12 sind eigene Wörter, ab 13 bildet das Englische mit <b>-teen</b>: thirteen, fourteen … nineteen. Die Zehner enden auf <b>-ty</b>: twenty, thirty, forty … ninety. Dazwischen steht der Bindestrich: <i>twenty-one, thirty-two</i>. Kleine Merkhilfe für die Schreibung: <b>fi</b>fteen / <b>fi</b>fty (nicht fiveteen), <b>eigh</b>teen / <b>eigh</b>ty, <b>for</b>ty (nicht <s>fourty</s>), aber four<b>teen</b>.</p>
+  <p><b>Alter erzählen:</b> <i>My brother is nine. My sister is fifteen. My mum is forty-three. How old is your granny?</i> Wenn du ein Alter schätzen willst, sagst du <i>She is about thirty.</i> Und noch ein kleiner Stolperstein: Eine <b>Million</b> heißt <i>a million</i>, eine <b>Milliarde</b> heißt <i>a billion</i> (tausend Millionen).</p>` });
+t.pool.push(
+  A('Wie schreibst du 40?', ['forty', 'fourty', 'fourteen', 'fortyy'], 0, 'forty (ohne u).'),
+  A('Wie sagst du „99“?', ['ninety-nine', 'nine-ninety', 'ninety and nine', 'nineteen-nine'], 0, 'Zehner zuerst: ninety-nine.'),
+  A('Wie heißt „18“?', ['eighteen', 'eighty', 'eightteen', 'eightyone'], 0, 'eighteen = 18, eighty = 80.'),
+  A('Welche Rechnung stimmt? „Four times five is twenty.“', ['4 × 5 = 20', '4 + 5 = 20', '4 − 5 = 20', '4 ÷ 5 = 20'], 0, 'times = mal.'),
+  A('Wie fragst du nach einer Telefonnummer?', ['What’s your phone number?', 'How old is your phone?', 'Where is your number?', 'Which phone you have?'], 0, 'What’s your phone number?'),
+  A('Wie sagst du „Ich bin zehn Jahre alt“?', ['I’m ten years old.', 'I have ten years.', 'I am ten years.', 'I have ten years old.'], 0, 'Alter mit be: I’m ten years old.'),
+  Z('Ordne zu: Welche Zahl ist es?', ['10er (-ty)', '10 bis 19 (-teen)'], [['sixty', 0], ['sixteen', 1], ['seventy', 0], ['seventeen', 1], ['eighty', 0], ['eighteen', 1]], '-ty = Zehner, -teen = 13 bis 19.'),
+  Z('Ordne zu: gerade oder ungerade?', ['gerade', 'ungerade'], [['two', 0], ['three', 1], ['four', 0], ['seven', 1], ['six', 0], ['nine', 1]], 'two, four, six = gerade; three, seven, nine = ungerade.'),
+  L('3 + 5 = 8: Three ___ five is eight.', ['plus'], 'plus = +.', 'Setze das fehlende Wort ein.'),
+  L('20 ÷ 4 = 5: Twenty divided ___ four is five.', ['by'], 'divided by = geteilt durch.', 'Setze das fehlende Wort ein.'),
+  L('2 × 6 = 12: Two ___ six is twelve.', ['times'], 'times = mal.', 'Setze das fehlende Wort ein.'),
+  L('How old ___ your brother? – He’s nine.', ['is'], 'Frage mit be: How old is …?', 'Setze die richtige Form von „be“ ein.'),
+  L('I am ___ . (11)', ['eleven'], '11 = eleven.', 'Schreibe die Zahl als Wort.'),
+  L('There are ___ days in a week. (7)', ['seven'], '7 = seven.', 'Schreibe die Zahl als Wort.'),
+  K('Klicke alle Zahlen an, die größer als 50 sind.', '*sixty* ten *eighty* fifteen *ninety* thirty *seventy*', 'sixty, eighty, ninety, seventy sind größer als 50.'),
+  K('Klicke alle Zahlwörter an, die auf -teen enden.', 'I am *thirteen* and my sister is *seventeen* but my dad is forty and my mum is fifty', 'thirteen und seventeen enden auf -teen.'),
+  S('Bringe die Zahlen in die richtige Reihenfolge (groß nach klein).', ['ninety', 'sixty', 'forty', 'fifteen', 'three'], '90 – 60 – 40 – 15 – 3.', true),
+  S('Ordne die Wörter zu einem Satz.', ['I', 'am', 'twelve', 'years', 'old'], 'I am twelve years old.', true),
+  H('My phone number is oh six, double four, one nine.', 'Du hörst eine Telefonnummer. Welche ist es?', ['06 44 19', '60 44 19', '06 4 19', '06 14 49'], 0, 'oh six = 06, double four = 44, one nine = 19.'),
+  H('Seventeen minus eight is nine.', 'Du hörst eine Rechnung. Welche ist es?', ['17 − 8 = 9', '70 − 8 = 62', '17 + 8 = 25', '17 − 9 = 8'], 0, 'seventeen = 17, minus = −, eight = 8, nine = 9.'),
+  D('Thirty-six plus four is forty.', ['Thirty-six plus four is forty.', 'Thirty six plus four is forty.'], '36 + 4 = 40.'),
+  D('How old are you?', ['How old are you?'], 'How old are you? = Wie alt bist du?')
+);
+t.karten.push(['eleven', 'elf'], ['fifteen', 'fünfzehn'], ['fifty', 'fünfzig'], ['seventy', 'siebzig'], ['ninety', 'neunzig'], ['thirty-five', 'fünfunddreißig'], ['Ten plus five is fifteen.', 'Zehn plus fünf ist fünfzehn.'], ['oh', 'null (in Telefonnummern)'], ['zero', 'null'], ['double three', '33']);
+}
+
+}
+
+{
 /* ===== module/en3.js ===== */
 /* Kapitel 3: In my classroom (a / an, Mehrzahl, Aufforderungen, Dinge im Klassenzimmer). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en3'), {
@@ -1660,6 +2083,44 @@ Object.assign(THEMEN.find(t => t.id === 'en3'), {
 }
 
 {
+/* ===== module/en3z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en3');
+t.inhalt.push({"h":"Mehrzahl, a / an und Befehle: Regeln mit Begründung", html: `
+  <p><b>Warum a oder an?</b> <i>An</i> ist nur eine Hilfe, damit zwei Vokale nicht aufeinanderstoßen. Deshalb entscheidet der <b>Laut</b>, nicht die Schreibung: <i>an hour</i> (das h ist stumm), aber <i>a house</i> (das h wird gesprochen); <i>an umbrella</i>, aber <i>a university</i> (klingt „ju“); <i>an MP3 player</i> (klingt „em“). Auch vor einem Adjektiv zählt der Laut des nächsten Wortes: <i>a big apple</i>, <i>an old book</i>.</p>
+  <p><b>Die Mehrzahl</b> ist im Englischen leicht, weil fast alle Nomen nur ein <b>-s</b> bekommen. Die Ausnahmen kommen aus der Geschichte der Sprache: <i>child – children, man – men, woman – women, foot – feet, tooth – teeth, mouse – mice, person – people</i>. Und einige Wörter sind in Einzahl und Mehrzahl gleich: <i>sheep, fish, deer</i>. Gewöhne dir an, bei jedem neuen Nomen im Heft die Mehrzahl dazuzuschreiben.</p>
+  <p><b>Aufforderungen im Klassenzimmer</b> hörst du ständig: <i>Open your books. Listen to the audio. Look at the picture. Work in pairs. Don’t shout. Please be quiet. Let’s start.</i> Du verstehst sie auch, wenn du nicht jedes Wort kennst: Das Verb steht ganz vorne, und <i>please</i> macht sie freundlich. <b>Stolpersteine:</b> (1) Im Deutschen heißt es „Öffne das Buch“ oder „Öffnet das Buch“, im Englischen für beides <i>Open the book</i>. (2) <i>Don’t</i> brauchst du für Verbote (<i>Don’t run!</i>), nicht <i>not</i> allein. (3) <i>this</i> / <i>these</i> kommen in Kapitel 12.</p>` });
+t.pool.push(
+  A('Welches Wort passt: „I have ___ orange.“', ['an', 'a', 'two', 'any'], 0, 'orange beginnt mit einem Vokallaut: an orange.'),
+  A('Wie heißt die Mehrzahl von „watch“?', ['watches', 'watchs', 'watchies', 'watchen'], 0, 'Nach ch kommt -es.'),
+  A('Wie heißt die Mehrzahl von „man“?', ['men', 'mans', 'manes', 'mens'], 0, 'man → men.'),
+  A('Wie heißt die Mehrzahl von „foot“?', ['feet', 'foots', 'feets', 'footes'], 0, 'foot → feet.'),
+  A('Wie heißt die Mehrzahl von „person“ (üblich)?', ['people', 'persons', 'peoples', 'peopels'], 0, 'person → people.'),
+  A('Wie sagst du „Lest den Text, bitte“?', ['Read the text, please.', 'You read the text, please.', 'Reads the text.', 'To read the text.'], 0, 'Aufforderung: Grundform.'),
+  A('Wie sagst du „Schreibe nicht!“?', ['Don’t write!', 'Not write!', 'Doesn’t write!', 'No you write!'], 0, 'Don’t + Verb.'),
+  A('Was bedeutet „Let’s go!“?', ['Gehen wir!', 'Lass ihn gehen!', 'Er geht.', 'Geh weg!'], 0, 'Let’s = Wir wollen …'),
+  Z('Ordne zu: a oder an?', ['a', 'an'], [['book', 0], ['apple', 1], ['table', 0], ['orange', 1], ['hour', 1], ['university', 0]], 'Entscheidend ist der Laut: hour beginnt mit Vokallaut, university mit „ju“.'),
+  Z('Ordne zu: Einzahl oder Mehrzahl?', ['Einzahl', 'Mehrzahl'], [['child', 0], ['children', 1], ['woman', 0], ['women', 1], ['tooth', 0], ['teeth', 1]], 'Unregelmäßige Mehrzahl.'),
+  L('One box, two ___ .', ['boxes'], 'Nach x kommt -es.', 'Schreibe die Mehrzahl.'),
+  L('One mouse, two ___ .', ['mice'], 'mouse → mice.', 'Schreibe die Mehrzahl.'),
+  L('One story, two ___ .', ['stories'], 'Konsonant + y → ies.', 'Schreibe die Mehrzahl.'),
+  L('One fish, two ___ .', ['fish'], 'fish bleibt fish.', 'Schreibe die Mehrzahl.'),
+  L('___ the door, please. (Schließe)', ['close', 'Close', 'shut', 'Shut'], 'Aufforderung: Close the door.', 'Setze das fehlende Wort ein.'),
+  L('Look ___ the board. (auf)', ['at'], 'look at = ansehen.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Gegenstände im Klassenzimmer an.', 'The *desk* and the *board* are in the room but the dog is in the garden with a *ruler*', 'desk, board, ruler sind Gegenstände im Klassenzimmer.'),
+  K('Klicke alle Mehrzahlformen an.', 'My *friends* have two *dogs* and three *mice* and one *cat*', 'friends, dogs, mice sind Mehrzahlformen.'),
+  S('Ordne die Wörter zu einem Satz.', ['Don’t', 'talk', 'in', 'class', 'please'], 'Don’t talk in class, please.', true),
+  S('Ordne die Wörter zu einem Satz.', ['Listen', 'to', 'the', 'teacher'], 'Listen to the teacher.', true),
+  H('Please close the door and sit down.', 'Du hörst eine Aufforderung. Was sollst du tun?', ['Tür schließen und hinsetzen', 'Tür öffnen und aufstehen', 'Fenster öffnen und gehen', 'Buch schließen und lesen'], 0, 'close = schließen, sit down = hinsetzen.'),
+  H('This is an eraser. In Britain we say rubber.', 'Du hörst einen Satz. Was heißt „Radiergummi“ britisch?', ['rubber', 'eraser', 'ruler', 'pencil'], 0, 'Britisch: rubber.'),
+  D('Open your books, please.', ['Open your books, please.'], 'Open your books, please. = Öffnet bitte eure Bücher.'),
+  D('Let’s start!', ['Let’s start!', 'Let us start!'], 'Let’s start! = Fangen wir an!')
+);
+t.karten.push(['pencil', 'Bleistift'], ['bag', 'Tasche'], ['chair', 'Sessel, Stuhl'], ['window', 'Fenster'], ['door', 'Tür'], ['teacher', 'Lehrer/in'], ['two women', 'zwei Frauen'], ['two mice', 'zwei Mäuse'], ['Close the door, please.', 'Schließe bitte die Tür.'], ['Look at the board.', 'Schau auf die Tafel.']);
+}
+
+}
+
+{
 /* ===== module/en4.js ===== */
 /* Kapitel 4: Where is it? (there is, there are, Ortswörter, Tiere). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en4'), {
@@ -1728,6 +2189,43 @@ Object.assign(THEMEN.find(t => t.id === 'en4'), {
     D('Where is the cat?', ['Where is the cat?', 'Where’s the cat?'], 'Where is the cat? = Wo ist die Katze?')
   ]
 });
+
+}
+
+{
+/* ===== module/en4z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en4');
+t.inhalt.push({"h":"there is / there are: Wie das Englische „es gibt“ sagt", html: `
+  <p>Im Deutschen sagst du „Es gibt einen Tisch“ oder „Da steht ein Tisch“. Das Englische hat kein „es gibt“. Es nimmt dafür das Wort <b>there</b> und das Verb <b>be</b>: <i>There is a table.</i> Das ist kein Ortswort, sondern ein kleines Startwort. Danach entscheidet das <b>Nomen</b>, ob <i>is</i> oder <i>are</i> steht: <i>There is a lamp. There are two lamps.</i></p>
+  <p>Ein Zimmer beschreiben (erfunden): <i>This is my room. There is a bed next to the window and there is a desk in front of the bed. There are two shelves on the wall and there is a poster of a football team. My cat sleeps under the desk. There isn’t a TV in my room, but there are lots of books.</i> Beachte, wie jeder Satz eine neue Sache einführt (<i>there is</i>) und die Lage sagt (<i>next to, in front of, on, under</i>).</p>
+  <p><b>Wo steht es? Der Trick mit den Präpositionen.</b> Zeichne ein Bild mit einem Würfel und lege einen Ball <i>on</i> den Würfel, <i>under</i>, <i>next to</i>, <i>in front of</i>, <i>behind</i>, <i>between</i> zwei Würfeln. So merkst du dir die Wörter mit dem Bild, nicht mit der Übersetzung. <b>Stolpersteine:</b> (1) <i>in the wall</i> ist falsch, es heißt <i>on the wall</i>. (2) Die Frage nach Mehrzahl heißt <i>Are there any … ?</i> (3) <i>There’s</i> ist die übliche Kurzform von <i>there is</i>; bei <i>there are</i> schreibst du die Langform.</p>` });
+t.pool.push(
+  A('Wie sagst du „Es gibt keinen Fernseher in meinem Zimmer“?', ['There isn’t a TV in my room.', 'It hasn’t a TV in my room.', 'There don’t a TV in my room.', 'No TV is in room.'], 0, 'there isn’t + Einzahl.'),
+  A('Welche Form passt: „There ___ a lot of books.“', ['are', 'is', 'am', 'does'], 0, 'a lot of books = Mehrzahl: there are.'),
+  A('Wo ist der Hund? „The dog is ___ the sofa.“ (auf)', ['on', 'in', 'at', 'between'], 0, 'on = auf.'),
+  A('Wo ist der Ball? „The ball is ___ the two boxes.“ (zwischen)', ['between', 'behind', 'under', 'next'], 0, 'between = zwischen.'),
+  A('Wie fragst du „Gibt es ein Sofa im Zimmer?“', ['Is there a sofa in the room?', 'Are there a sofa in the room?', 'Has the room a sofa?', 'There is a sofa in the room?'], 0, 'Is there …?'),
+  A('Was bedeutet „in front of“?', ['vor', 'hinter', 'neben', 'zwischen'], 0, 'in front of = vor.'),
+  A('Was bedeutet „elephant“?', ['Elefant', 'Pinguin', 'Papagei', 'Affe'], 0, 'elephant = Elefant.'),
+  Z('Ordne zu: Welches Ortswort passt zum Bild? (Katze und Bett)', ['auf dem Bett', 'unter dem Bett'], [['on', 0], ['under', 1], ['on top of', 0], ['below', 1]], 'on = auf, under = unter.'),
+  Z('Ordne zu: Tier oder Möbel?', ['Tier', 'Möbel'], [['parrot', 0], ['sofa', 1], ['zebra', 0], ['bed', 1], ['monkey', 0], ['desk', 1]], 'parrot, zebra, monkey = Tiere.'),
+  L('There ___ a lamp on my desk.', ['is', '’s'], 'a lamp = Einzahl.', 'Setze is oder are ein.'),
+  L('There ___ three birds in the tree.', ['are'], 'three birds = Mehrzahl.', 'Setze is oder are ein.'),
+  L('___ there any apples? – No, there aren’t.', ['are', 'Are'], 'Mehrzahl: Are there any …?', 'Setze is oder are ein.'),
+  L('There ___ a pencil in my bag. (nicht)', ['isn’t', 'is not'], 'There isn’t a pencil.', 'Setze die Verneinung ein.'),
+  L('The cat is ___ the bed. (unter)', ['under'], 'under = unter.', 'Setze das fehlende Wort ein.'),
+  L('The picture is ___ the wall. (an)', ['on'], 'an der Wand = on the wall.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Möbelstücke an.', 'There is a *bed* and a *desk* and a *sofa* but there are two cats', 'bed, desk, sofa sind Möbel.'),
+  K('Klicke alle Ortswörter an.', 'The ball is *behind* the box and the cat is *between* the chairs and the dog is *under* the table', 'behind, between, under sind Ortswörter.'),
+  S('Ordne die Wörter zu einem Satz.', ['There', 'are', 'two', 'chairs', 'in', 'my', 'room'], 'There are two chairs in my room.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Is', 'there', 'a', 'sofa', 'in', 'your', 'room'], 'Is there a sofa in your room?', true),
+  H('There isn’t a TV but there are two lamps.', 'Du hörst einen Satz. Was gibt es?', ['zwei Lampen, aber keinen Fernseher', 'einen Fernseher und zwei Lampen', 'zwei Fernseher', 'keine Lampen'], 0, 'isn’t a TV = kein Fernseher, are two lamps = zwei Lampen.'),
+  H('The bag is under the desk and the ball is behind the door.', 'Du hörst einen Satz. Wo ist der Ball?', ['hinter der Tür', 'unter dem Tisch', 'vor der Tür', 'neben dem Tisch'], 0, 'behind the door = hinter der Tür.'),
+  D('There is a cat under my bed.', ['There is a cat under my bed.', 'There’s a cat under my bed.'], 'There is a cat under my bed. = Unter meinem Bett ist eine Katze.'),
+  D('Are there any chairs?', ['Are there any chairs?'], 'Are there any chairs? = Gibt es Stühle?')
+);
+t.karten.push(['sofa', 'Sofa'], ['lamp', 'Lampe'], ['zebra', 'Zebra'], ['snake', 'Schlange'], ['There isn’t a TV.', 'Es gibt keinen Fernseher.'], ['Are there any books?', 'Gibt es Bücher?'], ['on the wall', 'an der Wand'], ['The cat is under the bed.', 'Die Katze ist unter dem Bett.'], ['Where are my shoes?', 'Wo sind meine Schuhe?'], ['There’s a bird in the tree.', 'Im Baum ist ein Vogel.']);
+}
 
 }
 
@@ -1812,6 +2310,44 @@ Object.assign(THEMEN.find(t => t.id === 'en5'), {
 }
 
 {
+/* ===== module/en5z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en5');
+t.inhalt.push({"h":"Besitz ausdrücken: have got, my / your und das Genitiv-s", html: `
+  <p>Im Deutschen drückst du Besitz mit „haben“ aus („Ich habe einen Bruder“) und mit dem Genitiv („das Buch meiner Schwester“) oder mit „von“. Das Englische kennt zwei Möglichkeiten für „haben“: <b>have</b> und <b>have got</b>. Im britischen Englisch sagst du meistens <i>I’ve got a brother</i>; <i>I have a brother</i> geht ebenso. Wichtig ist: Mit <b>have got</b> bildest du Fragen und Verneinung ohne <i>do</i> (<i>Have you got a pen? I haven’t got a pen.</i>), mit <b>have</b> allein braucht man <i>do</i> (<i>Do you have a pen?</i>).</p>
+  <p>Eine Familie vorstellen (erfunden): <i>This is my family. I’ve got a brother and a sister. My brother Max is fourteen and my sister Lisa is nine. My mum is a nurse and my dad is a teacher. We’ve got a dog called Rex. Our grandparents live in Graz. Grandpa’s garden is big and Grandma’s cat is old. Have you got a big family?</i></p>
+  <p><b>Besitzwörter:</b> <i>my, your, his, her, its, our, their</i>. Die Form richtet sich nach dem <b>Besitzer</b>, nicht nach dem Besitztum (auch im Deutschen hängt „sein“ oder „ihr“ vom Besitzer ab, aber zusätzlich ändert sich die Endung nach dem Besitztum: „sein Vater, seine Mutter“. Im Englischen gibt es keine Endungen: <i>his father, his mother</i>). <b>Stolpersteine:</b> (1) <i>her</i> heißt „ihr(e)“, <i>his</i> „sein(e)“, <i>its</i> bei Tieren und Dingen. (2) <i>Tom’s</i> (Besitz) und <i>Tom’s</i> (Tom is) sind gleich geschrieben. (3) Nach Mehrzahl-s steht nur ein Apostroph: <i>my parents’ car</i>.</p>` });
+t.pool.push(
+  A('Welche Form passt: „My parents ___ got a new car.“', ['have', 'has', 'are', 'is'], 0, 'parents = they → have got.'),
+  A('Welche Form passt: „Tom ___ got a sister.“', ['has', 'have', 'is', 'does'], 0, 'Tom = he → has got.'),
+  A('Wie sagst du „Ich habe keinen Bruder“?', ['I haven’t got a brother.', 'I don’t have got a brother.', 'I hasn’t got a brother.', 'I no have a brother.'], 0, 'haven’t got.'),
+  A('Wie fragst du „Hat sie eine Katze?“', ['Has she got a cat?', 'Have she got a cat?', 'Does she got a cat?', 'Has she a got cat?'], 0, 'Has she got …?'),
+  A('Welches Wort passt: „Ben and ___ dog are in the garden.“ (Bens Hund)', ['his', 'her', 'their', 'its'], 0, 'Ben ist männlich: his dog.'),
+  A('Welches Wort passt: „We love ___ grandma.“ (unsere Oma)', ['our', 'my', 'their', 'your'], 0, 'we → our.'),
+  A('Welches Wort passt: „Anna and Tom love ___ cat.“', ['their', 'her', 'his', 'our'], 0, 'they → their.'),
+  A('Wie fragst du „Wessen Buch ist das?“', ['Whose book is this?', 'Who’s book is this?', 'Which book is whose?', 'Whose is book this?'], 0, 'Whose …?'),
+  Z('Ordne zu: Wem gehört es?', ['my', 'your', 'his / her'], [['Das ist mein Bruder.', 0], ['Das ist dein Bruder.', 1], ['Das ist sein Bruder.', 2], ['Das ist ihr Bruder.', 2], ['Das ist meine Mutter.', 0], ['Das ist deine Mutter.', 1]], 'my = mein, your = dein, his/her = sein/ihr.'),
+  Z('Ordne zu: Männlich oder weiblich?', ['männlich', 'weiblich'], [['uncle', 0], ['aunt', 1], ['grandfather', 0], ['grandmother', 1], ['son', 0], ['daughter', 1]], 'uncle, grandfather, son = männlich.'),
+  L('I ___ got a small family. (haben)', ['have', '’ve'], 'I → have got.', 'Setze have oder has ein.'),
+  L('She ___ got two brothers.', ['has', '’s'], 'she → has got.', 'Setze have oder has ein.'),
+  L('He ___ got a dog. (nicht)', ['hasn’t', 'has not'], 'hasn’t got = hat nicht.', 'Setze die Verneinung ein.'),
+  L('That is Mia’s mum. = That is ___ mum.', ['her'], 'Mia → her.', 'Setze das richtige Wort ein.'),
+  L('That is my parents’ house. = That is ___ house.', ['their'], 'parents = they → their.', 'Setze das richtige Wort ein.'),
+  L('___ you got a brother? – No, I haven’t.', ['have', 'Have'], 'Have you got …?', 'Setze have oder has ein.'),
+  K('Klicke alle Besitzwörter an.', 'This is *my* aunt and that is *her* son *Tom* and *their* house is big', 'my, her, their zeigen Besitz.'),
+  K('Klicke alle Familienmitglieder an.', 'My *cousin* and my *grandpa* and my *aunt* are at home but the dog is in the garden', 'cousin, grandpa, aunt.'),
+  S('Ordne die Wörter zu einem Satz.', ['She', 'has', 'got', 'a', 'little', 'brother'], 'She has got a little brother.', true),
+  S('Ordne die Wörter zu einem Satz.', ['This', 'is', 'my', 'aunt’s', 'house'], 'This is my aunt’s house.', true),
+  H('I’ve got two brothers but I haven’t got a sister.', 'Du hörst einen Satz. Was hat die Person NICHT?', ['eine Schwester', 'einen Bruder', 'zwei Brüder', 'eine Tante'], 0, 'haven’t got a sister = hat keine Schwester.'),
+  H('Whose bag is this? – It’s Mia’s.', 'Du hörst ein Gespräch. Wem gehört die Tasche?', ['Mia', 'Tom', 'dem Lehrer', 'dem Sprecher'], 0, 'Mia’s = Mias.'),
+  D('I have got two brothers.', ['I have got two brothers.', 'I’ve got two brothers.'], 'I have got two brothers. = Ich habe zwei Brüder.'),
+  D('Has he got a pet?', ['Has he got a pet?'], 'Has he got a pet? = Hat er ein Haustier?')
+);
+t.karten.push(['grandma', 'Oma'], ['grandpa', 'Opa'], ['daughter', 'Tochter'], ['son', 'Sohn'], ['pet', 'Haustier'], ['friend', 'Freund/in'], ['Whose book is this?', 'Wessen Buch ist das?'], ['his sister', 'seine Schwester'], ['her brother', 'ihr Bruder'], ['their house', 'ihr Haus (von ihnen)']);
+}
+
+}
+
+{
 /* ===== module/en6.js ===== */
 /* Kapitel 6: How do you feel? (Gefühle, Wochentage, Tageszeiten, be verneint und Fragen). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en6'), {
@@ -1881,6 +2417,43 @@ Object.assign(THEMEN.find(t => t.id === 'en6'), {
     D('See you on Friday.', ['See you on Friday.'], 'See you on Friday. = Bis Freitag.')
   ]
 });
+
+}
+
+{
+/* ===== module/en6z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en6');
+t.inhalt.push({ h: 'Warum „sein“ und nicht „haben“? Der Vergleich mit dem Deutschen', html: `
+  <p>Im Deutschen sagen wir „Ich <b>habe</b> Hunger, Durst, Angst, Recht, Glück“. Im Englischen beschreibst du diese Zustände mit <b>be</b> und einem Eigenschaftswort: <i>I’m hungry, I’m thirsty, I’m scared, I’m right, I’m lucky</i>. Die Idee dahinter: Im Englischen <b>bist</b> du in einem Zustand, du „besitzt“ ihn nicht. Das Gleiche gilt für das Alter (<i>I’m twelve</i>) und für Temperatur (<i>I’m cold</i>, <i>I’m hot</i>).</p>
+  <p>Eine kleine Szene (erfunden): <i>Anna comes home from school. – Hi, Mum! I’m tired and I’m really hungry. – Are you thirsty too? – Yes, I am. – Here is some juice. Are you happy with your test? – No, I’m not. I’m a bit sad.</i> Lies den Text laut mit 🔊 und achte darauf, wie oft <i>I’m</i> vorkommt.</p>
+  <p><b>Stolpersteine:</b> (1) <i>I am cold</i> heißt „Mir ist kalt“, <i>It is cold</i> heißt „Es ist kalt (draußen)“. (2) Wochentage und Monate schreibst du <b>groß</b>, im Deutschen sind sie es auch, bei den englischen Wörtern vergisst man es aber leicht. (3) Das Wort <b>bored</b> (gelangweilt) und <b>boring</b> (langweilig) sind verschieden: <i>I’m bored</i> – <i>The film is boring</i>.</p>` });
+t.pool.push(
+  A('Wie sagst du „Ich habe Angst“?', ['I’m scared.', 'I have scared.', 'I have fear.', 'I am fear.'], 0, 'Zustand mit be: I’m scared.'),
+  A('Wie sagst du „Es ist kalt“ (draußen)?', ['It’s cold.', 'I have cold.', 'Is cold.', 'It has cold.'], 0, 'It’s cold.'),
+  A('Was passt: „The film is ___ .“ (langweilig)', ['boring', 'bored', 'bore', 'bores'], 0, 'boring = langweilig, bored = gelangweilt.'),
+  A('Was passt: „I’m ___ because the film is boring.“', ['bored', 'boring', 'bore', 'boredom'], 0, 'bored = gelangweilt.'),
+  A('Wie sagst du „Am Donnerstag“?', ['on Thursday', 'in Thursday', 'at Thursday', 'Thursday on'], 0, 'on + Tag.'),
+  A('Wie sagst du „am Abend“?', ['in the evening', 'at the evening', 'on the evening', 'by evening'], 0, 'in the evening.'),
+  A('Wie fragst du „Warum bist du traurig?“', ['Why are you sad?', 'Why you are sad?', 'Why do you sad?', 'How you are sad?'], 0, 'Why + be + Person.'),
+  Z('Ordne zu: Positiv oder negativ?', ['positives Gefühl', 'negatives Gefühl'], [['happy', 0], ['sad', 1], ['excited', 0], ['angry', 1], ['great', 0], ['scared', 1]], 'happy, excited, great sind positiv.'),
+  Z('Ordne zu: Vor- oder Nachmittag?', ['Vormittag', 'Nachmittag / Abend'], [['in the morning', 0], ['in the afternoon', 1], ['breakfast', 0], ['dinner', 1], ['at nine a.m.', 0], ['at six p.m.', 1]], 'morning = Vormittag, afternoon/evening = später.'),
+  L('I’m ___ . I want to sleep. (müde)', ['tired'], 'tired = müde.', 'Setze das passende Gefühl ein.'),
+  L('We aren’t ___ . We’re happy! (traurig)', ['sad'], 'sad = traurig.', 'Setze das passende Gefühl ein.'),
+  L('He ___ angry. (nicht)', ['isn’t', 'is not'], 'He isn’t angry.', 'Setze die Verneinung ein.'),
+  L('___ she hungry? – Yes, she is.', ['is', 'Is'], 'Frage: Is she …?', 'Setze die richtige Form von „be“ ein.'),
+  L('The day after Monday is ___ .', ['Tuesday'], 'Tuesday.', 'Schreibe den Wochentag.'),
+  L('The day before Friday is ___ .', ['Thursday'], 'Thursday.', 'Schreibe den Wochentag.'),
+  K('Klicke alle Wochentage an.', 'On *Monday* and *Friday* I am at school but on *Sunday* I am at home in May', 'Monday, Friday, Sunday sind Wochentage.'),
+  K('Klicke alle Zeitangaben an.', 'I do my homework in the *afternoon* and I read at *night* and I get up in the *morning*', 'afternoon, night, morning sind Tageszeiten.'),
+  S('Ordne die Wörter zu einem Satz.', ['I', 'am', 'not', 'angry', 'but', 'she', 'is', 'sad'], 'I am not angry but she is sad.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Are', 'you', 'happy', 'today'], 'Are you happy today?', true),
+  H('I’m cold and I’m hungry. Can I have some soup?', 'Du hörst zwei Sätze. Was braucht die Person?', ['etwas Warmes zum Essen', 'ein kaltes Getränk', 'ein Bett', 'einen Mantel'], 0, 'cold = kalt, hungry = hungrig, soup = Suppe.'),
+  H('We’re excited! It’s Friday and we’re going to the cinema.', 'Du hörst einen Satz. Wie fühlen sich die Kinder?', ['aufgeregt', 'müde', 'traurig', 'wütend'], 0, 'excited = aufgeregt.'),
+  D('Are you tired today?', ['Are you tired today?'], 'Are you tired today? = Bist du heute müde?'),
+  D('I’m hungry and thirsty.', ['I’m hungry and thirsty.', 'I am hungry and thirsty.'], 'hungry = hungrig, thirsty = durstig.')
+);
+t.karten.push(['excited', 'aufgeregt'], ['ill', 'krank'], ['hot', 'heiß'], ['great', 'toll'], ['Tuesday', 'Dienstag'], ['Thursday', 'Donnerstag'], ['Friday', 'Freitag'], ['Sunday', 'Sonntag'], ['in the evening', 'am Abend'], ['today · tomorrow · yesterday', 'heute · morgen · gestern']);
+}
 
 }
 
@@ -1961,6 +2534,44 @@ Object.assign(THEMEN.find(t => t.id === 'en7'), {
 }
 
 {
+/* ===== module/en7z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en7');
+t.inhalt.push({ h: 'Hilfsverben: warum „can“ so einfach ist (und worauf du achten musst)', html: `
+  <p>Das Deutsche „können“ verändert sich: <i>ich kann, du kannst, er kann, wir können</i>. Das englische <b>can</b> ist ein <b>Hilfsverb</b> und bleibt <b>immer gleich</b>: <i>I can, you can, he can, we can</i>. Es gibt auch keine Frage mit <i>do</i>: Du drehst einfach um (<i>Can you swim?</i>). Dafür muss dir klar sein: Nach <b>can</b> steht <b>nie</b> ein „to“ und das zweite Verb hat <b>nie</b> ein -s.</p>
+  <p>Mit <b>can</b> drückst du mehr aus als Fähigkeit: ${V('Can I open the window?')} (Darf ich das Fenster öffnen?) ist eine höfliche Bitte oder Erlaubnis, ${V('Can you help me?')} eine Bitte. Der Unterschied zu <i>could</i> kommt später.</p>
+  <p>Eine kleine Geschichte (erfunden): <i>Max is twelve. He can run very fast and he can swim, but he can’t dance. His sister Lena can play the piano and she can draw, but she can’t cook. They help each other: Lena draws a map and Max runs to the shop.</i> Frage dich selbst: Was kannst du, was kannst du (noch) nicht? Mit <i>yet</i> klingt es freundlicher: <i>I can’t swim yet.</i></p>
+  <p><b>Stolpersteine:</b> (1) <i>I can swimming</i> ist falsch, nach can steht die Grundform. (2) Bei Sport gilt: <i>play</i> (Ball), <i>do</i> (Judo, Yoga), <i>go</i> (swimming). (3) <i>I like to swim</i> und <i>I like swimming</i> sind beide richtig; im Buch steht meist die -ing-Form.</p>` });
+t.pool.push(
+  A('Welcher Satz ist richtig?', ['Can she play the drums?', 'Does she can play the drums?', 'Can she plays the drums?', 'Is she can play the drums?'], 0, 'can: Frage ohne do, Grundform.'),
+  A('Wie bittest du höflich um Hilfe?', ['Can you help me, please?', 'You help me!', 'Do you can help?', 'Help me you can!'], 0, 'Can you …, please?'),
+  A('Wie sagst du „Ich kann noch nicht schwimmen“?', ['I can’t swim yet.', 'I can’t swim already.', 'I not can swim yet.', 'I don’t can swim yet.'], 0, 'yet = noch (nicht).'),
+  A('Welches Verb passt: „We ___ yoga on Wednesdays.“', ['do', 'play', 'go', 'have to'], 0, 'do yoga.'),
+  A('Welches Verb passt: „She ___ chess every day.“', ['plays', 'does', 'goes', 'makes'], 0, 'play chess.'),
+  A('Wie sagst du „Er kann gut zeichnen“?', ['He can draw well.', 'He can draws good.', 'He cans draw well.', 'He can to draw well.'], 0, 'can + Grundform; Adverb: well.'),
+  A('Was bedeutet „I’m good at swimming“?', ['Ich bin gut im Schwimmen.', 'Ich schwimme jetzt.', 'Ich mag Schwimmen nicht.', 'Ich kann nicht schwimmen.'], 0, 'be good at + -ing.'),
+  Z('Ordne zu: Fähigkeit oder Hobby?', ['can …', 'like …-ing'], [['I can run', 0], ['I like running', 1], ['She can sing', 0], ['She likes singing', 1], ['They can dance', 0], ['They like dancing', 1]], 'can + Grundform; like + -ing.'),
+  Z('Ordne zu: Welches Instrument?', ['Saiten', 'Tasten / Schlag'], [['guitar', 0], ['piano', 1], ['violin', 0], ['drums', 1]], 'guitar, violin haben Saiten; piano hat Tasten, drums werden geschlagen.'),
+  L('I ___ speak English. (kann)', ['can'], 'can.', 'Setze das fehlende Wort ein.'),
+  L('She ___ play the violin. (kann nicht)', ['can’t', 'cannot'], 'can’t.', 'Setze die Verneinung ein.'),
+  L('___ he swim? – Yes, he can.', ['can', 'Can'], 'Can he …?', 'Setze das fehlende Wort ein.'),
+  L('We go ___ on Sundays. (cycle)', ['cycling'], 'go + -ing.', 'Schreibe das Wort mit -ing.'),
+  L('I like ___ . (dance)', ['dancing'], 'e fällt weg: dancing.', 'Schreibe das Wort mit -ing.'),
+  L('They ___ judo at school. (do)', ['do'], 'do judo.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Sportarten an.', 'We play *football* and *tennis* but we do *judo* and I like *chess*', 'football, tennis, judo sind Sportarten (chess ist ein Spiel).'),
+  K('Klicke alle Verben an, die eine Bewegung beschreiben.', 'I can *run* and *jump* and *climb* but I can’t read in the car', 'run, jump, climb sind Bewegungen.'),
+  S('Ordne die Wörter zu einem Satz.', ['He', 'can', 'run', 'but', 'he', 'can’t', 'swim'], 'He can run but he can’t swim.', true),
+  S('Ordne die Wörter zu einem Satz.', ['I', 'like', 'playing', 'the', 'guitar'], 'I like playing the guitar.', true),
+  H('Can you swim? – Yes, I can, but I can’t dive.', 'Du hörst ein Gespräch. Was kann die zweite Person NICHT?', ['tauchen', 'schwimmen', 'laufen', 'singen'], 0, 'can’t dive = kann nicht tauchen.'),
+  H('My sister can play the piano and the violin.', 'Du hörst einen Satz. Was spielt die Schwester?', ['Klavier und Geige', 'Gitarre und Schlagzeug', 'nur Klavier', 'Flöte'], 0, 'piano = Klavier, violin = Geige.'),
+  D('Can you play the guitar?', ['Can you play the guitar?'], 'Can you play the guitar? = Kannst du Gitarre spielen?'),
+  D('He can’t swim yet.', ['He can’t swim yet.', 'He cannot swim yet.'], 'He can’t swim yet. = Er kann noch nicht schwimmen.')
+);
+t.karten.push(['dance', 'tanzen'], ['sing', 'singen'], ['cook', 'kochen'], ['ride a bike', 'Rad fahren'], ['play the piano', 'Klavier spielen'], ['play the drums', 'Schlagzeug spielen'], ['do yoga', 'Yoga machen'], ['go cycling', 'Rad fahren gehen'], ['I’m good at swimming.', 'Ich bin gut im Schwimmen.'], ['I can’t swim yet.', 'Ich kann noch nicht schwimmen.']);
+}
+
+}
+
+{
 /* ===== module/en8.js ===== */
 /* Kapitel 8: My day (Present Simple: Aussage, -s-Regel, a lot of, Tagesablauf). Alle Beispiele und Aufgaben sind eigene. */
 Object.assign(THEMEN.find(t => t.id === 'en8'), {
@@ -2029,6 +2640,43 @@ Object.assign(THEMEN.find(t => t.id === 'en8'), {
     D('He plays football on Saturdays.', ['He plays football on Saturdays.'], 'He plays football on Saturdays. = Er spielt samstags Fußball.')
   ]
 });
+
+}
+
+{
+/* ===== module/en8z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en8');
+t.inhalt.push({ h: 'Warum das -s? Ein Blick auf die Regel und auf das Deutsche', html: `
+  <p>Im Deutschen hat <b>jede</b> Person eine eigene Endung (<i>ich spiele, du spielst, er spielt, wir spielen, ihr spielt, sie spielen</i>). Im Englischen ist fast alles gleich: <i>I play, you play, we play, they play</i> – nur <b>he / she / it</b> bekommt ein <b>-s</b>: <i>he plays</i>. Das ist eine Eigenheit, die Kinder beim Sprechen leicht vergessen, weil sie sich im Deutschen sonst nur nach dem Satzbau richten. Ein Merkspruch: <b>„Er, sie, es – das S muss mit!“</b></p>
+  <p>Ein Tagesablauf (erfunden), erzählt von Lena: <i>I get up at half past six. I have a shower and I have breakfast. My dad drives me to school. Lessons start at eight. I have lunch in the canteen and then I do my homework with my friend Mia. In the evening I read a book and I go to bed at nine.</i> Und über ihren Bruder: <i>Ben gets up at seven. He has breakfast and goes to school by bike. He plays football after school and does his homework in the evening.</i> Achte auf die Verben: <i>gets, has, goes, plays, does</i>.</p>
+  <p><b>Wann Present Simple?</b> Immer dann, wenn etwas <b>regelmäßig</b> geschieht (<i>every day, on Mondays, usually</i>) oder <b>immer gilt</b> (<i>The sun rises in the east</i>). <b>Stolpersteine:</b> (1) Aus <i>I go</i> wird <i>she goes</i> (nicht <s>she gos</s>). (2) <i>study → studies</i>, aber <i>play → plays</i>. (3) Im Present Simple steht <b>kein</b> <i>am / is / are</i> vor dem Verb. (4) Bei <b>have</b> sagst du <i>has</i>, sonst nichts: <i>She has a dog</i>.</p>` });
+t.pool.push(
+  A('Welche Form passt: „My dad ___ in an office.“', ['works', 'work', 'working', 'is work'], 0, 'he → works.'),
+  A('Welche Form passt: „Lena ___ her friend after school.“', ['meets', 'meet', 'meeting', 'is meets'], 0, 'she → meets.'),
+  A('Welche Form passt: „They ___ lunch at one.“', ['have', 'has', 'haves', 'having'], 0, 'they → have.'),
+  A('Wie heißt „fly“ bei he / she / it?', ['flies', 'flys', 'flyes', 'fly'], 0, 'Konsonant + y → ies.'),
+  A('Wie heißt „wash“ bei he / she / it?', ['washes', 'washs', 'washies', 'wash'], 0, 'Nach sh kommt -es.'),
+  A('Wie sagst du „Ich gehe um zehn ins Bett“?', ['I go to bed at ten.', 'I am go to bed at ten.', 'I goes to bed at ten.', 'I going to bed at ten.'], 0, 'go to bed.'),
+  A('Wie sagst du „Er hat viele Freunde“?', ['He has a lot of friends.', 'He have a lot friends.', 'He has many of friends.', 'He haves lots friends.'], 0, 'has + a lot of.'),
+  Z('Ordne zu: Endet das Verb auf …?', ['+ s', '+ es', 'ies'], [['read', 0], ['go', 1], ['carry', 2], ['wash', 1], ['live', 0], ['try', 2]], 'read, live → +s; go, wash → +es; carry, try → ies.'),
+  Z('Ordne zu: Gewohnheit oder jetzt?', ['jeden Tag', 'gerade jetzt'], [['every day', 0], ['now', 1], ['usually', 0], ['at the moment', 1], ['on Mondays', 0], ['look!', 1]], 'every day, usually, on Mondays → Present Simple.'),
+  L('My mum ___ coffee every morning. (drink)', ['drinks'], 'she → drinks.', 'Setze die richtige Form ein.'),
+  L('He ___ to school by bus. (go)', ['goes'], 'go → goes.', 'Setze die richtige Form ein.'),
+  L('She ___ English at school. (teach)', ['teaches'], 'teach → teaches.', 'Setze die richtige Form ein.'),
+  L('We ___ football after school. (play)', ['play'], 'we → Grundform.', 'Setze die richtige Form ein.'),
+  L('It ___ at seven o’clock. (start)', ['starts'], 'it → starts.', 'Setze die richtige Form ein.'),
+  L('Tom ___ his teeth twice a day. (brush)', ['brushes'], 'brush → brushes.', 'Setze die richtige Form ein.'),
+  K('Klicke alle Verben mit -s oder -es an.', 'She *gets* up at seven and *brushes* her teeth and then she *has* breakfast', 'gets, brushes, has gehören zu she.'),
+  K('Klicke alle Wörter an, die einen Zeitpunkt nennen.', 'I get up at *seven* and I go to school at *eight* and I get home at *four*', 'seven, eight, four sind Zeitpunkte.'),
+  S('Ordne die Wörter zu einem Satz.', ['He', 'gets', 'up', 'at', 'seven', 'every', 'day'], 'He gets up at seven every day.', true),
+  S('Ordne die Wörter zu einem Satz.', ['My', 'sister', 'does', 'her', 'homework', 'in', 'the', 'evening'], 'My sister does her homework in the evening.', true),
+  H('Ben gets up at seven. He has breakfast and goes to school by bike.', 'Du hörst einen Satz. Wie kommt Ben zur Schule?', ['mit dem Fahrrad', 'mit dem Bus', 'zu Fuß', 'mit dem Auto'], 0, 'by bike = mit dem Fahrrad.'),
+  H('We have lunch at one and then we do our homework.', 'Du hörst einen Satz. Was machen sie nach dem Mittagessen?', ['Hausübung', 'schlafen', 'fernsehen', 'einkaufen'], 0, 'homework = Hausübung.'),
+  D('He goes to school by bus.', ['He goes to school by bus.'], 'He goes to school by bus. = Er fährt mit dem Bus zur Schule.'),
+  D('She has breakfast at seven.', ['She has breakfast at seven.'], 'She has breakfast at seven. = Sie frühstückt um sieben.')
+);
+t.karten.push(['have a shower', 'duschen'], ['brush your teeth', 'sich die Zähne putzen'], ['go to bed', 'ins Bett gehen'], ['have lunch', 'zu Mittag essen'], ['every day', 'jeden Tag'], ['on Mondays', 'montags'], ['by bus · by bike', 'mit dem Bus · mit dem Rad'], ['He gets up at seven.', 'Er steht um sieben auf.'], ['She does her homework.', 'Sie macht ihre Hausübung.'], ['It starts at eight.', 'Es beginnt um acht.']);
+}
 
 }
 
@@ -2114,6 +2762,45 @@ Object.assign(THEMEN.find(t => t.id === 'en9'), {
     D('Can I have some water, please?', ['Can I have some water, please?'], 'Can I have some water, please? = Kann ich bitte etwas Wasser haben?')
   ]
 });
+
+}
+
+{
+/* ===== module/en9z.js ===== */
+{ const t = THEMEN.find(x => x.id === 'en9');
+t.inhalt.push({ h: 'Verneinen im Englischen: Wie unterscheidet es sich vom Deutschen?', html: `
+  <p>Im Deutschen setzt du „nicht“ oder „kein“ in den Satz: <i>Ich mag keinen Fisch. Er isst nicht gern.</i> Im Englischen brauchst du ein <b>Hilfsverb</b>: <b>do not</b> (<b>don’t</b>) oder <b>does not</b> (<b>doesn’t</b>). Das Hilfsverb trägt die Verneinung und das Hauptverb bleibt in der <b>Grundform</b>: <i>I don’t like fish. He doesn’t eat fish.</i> Der Merkspruch: <b>„Does“ und „doesn’t“ nehmen das -s mit.</b></p>
+  <p>Eine Speisekarte (erfunden): <i>Starter: tomato soup. Main course: chicken and rice, cheese sandwich, vegetable pizza. Dessert: apple cake, ice cream. Drinks: water, milk, orange juice, tea.</i> Ein Gespräch dazu: <i>– What would you like? – I’d like the soup, please. And a glass of water. – Would you like some bread? – No, thank you. I don’t eat bread in the evening.</i></p>
+  <p><b>Zählbar oder nicht zählbar?</b> Stell dir vor, du kannst es in der Hand halten und einzeln zählen: <i>an apple, two apples</i> – das ist zählbar. Wasser, Milch, Brot und Reis sind „Massen“ und haben keine Mehrzahl (<i>some water</i>). Wenn du eine Menge nennen willst, brauchst du ein Maß: <i>a glass of water, a slice of bread, a bowl of rice, a cup of tea</i>.</p>
+  <p><b>Stolpersteine:</b> (1) <i>I don’t like</i> – nicht <s>I don’t likes</s>. (2) <i>I’m not hungry</i> (be!), aber <i>I don’t eat meat</i> (Vollverb!). (3) <i>some</i> in positiven Sätzen, <i>any</i> in Verneinung und Frage. (4) <i>breakfast, lunch, dinner</i> haben <b>keinen</b> Artikel: <i>I have breakfast at seven</i>.</p>` });
+t.pool.push(
+  A('Wie sagst du „Er trinkt keinen Tee“?', ['He doesn’t drink tea.', 'He don’t drink tea.', 'He doesn’t drinks tea.', 'He not drinks tea.'], 0, 'doesn’t + Grundform.'),
+  A('Wie sagst du „Ich esse nie Fisch“?', ['I never eat fish.', 'I don’t never eat fish.', 'I eat never fish.', 'Never I eat fish.'], 0, 'never steht vor dem Verb und verneint schon.'),
+  A('Welcher Satz ist richtig?', ['I have breakfast at seven.', 'I have the breakfast at seven.', 'I have a breakfast at seven.', 'I eat the breakfast at seven.'], 0, 'Mahlzeiten haben keinen Artikel.'),
+  A('Wie bestellst du ein Glas Wasser höflich?', ['Can I have a glass of water, please?', 'Water!', 'I want water.', 'Give water.'], 0, 'Can I have … please?'),
+  A('Wie sagst du „Wie viel kostet das?“', ['How much is it?', 'How many is it?', 'How much it is?', 'What cost it?'], 0, 'How much is it?'),
+  A('Welches Wort passt: „We haven’t got ___ milk.“', ['any', 'some', 'a', 'an'], 0, 'Verneinung: any.'),
+  A('Welches Wort passt: „Can I have ___ bread, please?“', ['some', 'any', 'a', 'many'], 0, 'Bitte / Angebot: some.'),
+  Z('Ordne zu: Frühstück, Mittag oder Abend?', ['breakfast', 'lunch', 'dinner'], [['cereal', 0], ['sandwich', 1], ['pizza', 2], ['toast', 0], ['soup', 1], ['pasta', 2]], 'cereal, toast = breakfast; sandwich, soup = lunch; pizza, pasta = dinner (Beispiele).'),
+  Z('Ordne zu: Getränk oder Essen?', ['Getränk', 'Essen'], [['juice', 0], ['cheese', 1], ['tea', 0], ['rice', 1], ['milk', 0], ['bread', 1]], 'juice, tea, milk sind Getränke.'),
+  L('I ___ like onions. (nicht)', ['don’t', 'do not'], 'I don’t like onions.', 'Setze die Verneinung ein.'),
+  L('My dad ___ eat meat. (nicht)', ['doesn’t', 'does not'], 'He doesn’t eat meat.', 'Setze die Verneinung ein.'),
+  L('Would you like ___ juice? (etwas)', ['some'], 'Angebot: some.', 'Setze some oder any ein.'),
+  L('We haven’t got ___ eggs. (keine)', ['any'], 'Verneinung: any.', 'Setze some oder any ein.'),
+  L('I ___ eat breakfast at seven. (immer)', ['always'], 'always vor dem Verb.', 'Setze das Häufigkeitswort ein.'),
+  L('He ___ drinks coffee. (nie)', ['never'], 'never vor dem Verb.', 'Setze das Häufigkeitswort ein.'),
+  L('a glass ___ water', ['of'], 'a glass of water.', 'Setze das fehlende Wort ein.'),
+  K('Klicke alle Getränke an.', 'I like *milk* and *tea* but I don’t like *juice* or bread', 'milk, tea, juice sind Getränke.'),
+  K('Klicke alle Wörter an, die Verneinungen sind.', 'I *don’t* like fish and she *doesn’t* eat meat and he *never* eats eggs', 'don’t, doesn’t, never verneinen.'),
+  S('Ordne die Wörter zu einem Satz.', ['He', 'doesn’t', 'eat', 'meat', 'in', 'the', 'evening'], 'He doesn’t eat meat in the evening.', true),
+  S('Ordne die Wörter zu einer Frage.', ['Would', 'you', 'like', 'some', 'tea'], 'Would you like some tea?', true),
+  H('I don’t like onions but I love tomatoes.', 'Du hörst einen Satz. Was mag die Person?', ['Tomaten', 'Zwiebeln', 'Karotten', 'Bohnen'], 0, 'tomatoes = Tomaten.'),
+  H('Can I have a cheese sandwich and a glass of milk, please?', 'Du hörst eine Bestellung. Was bestellt die Person zu trinken?', ['Milch', 'Wasser', 'Saft', 'Tee'], 0, 'milk = Milch.'),
+  D('I never eat fish.', ['I never eat fish.'], 'I never eat fish. = Ich esse nie Fisch.'),
+  D('Would you like some tea?', ['Would you like some tea?'], 'Would you like some tea? = Möchtest du etwas Tee?')
+);
+t.karten.push(['soup', 'Suppe'], ['sandwich', 'Sandwich'], ['pizza', 'Pizza'], ['ice cream', 'Eis'], ['vegetables', 'Gemüse'], ['fruit', 'Obst'], ['meat', 'Fleisch'], ['fish', 'Fisch'], ['a glass of water', 'ein Glas Wasser'], ['a slice of bread', 'eine Scheibe Brot']);
+}
 
 }
 

@@ -77,9 +77,9 @@ const THEMEN = [
   T('en12', 12, 1, 'In a shop: Zahlen bis 1000, Preise, this / that', 'Einkaufen: Preise (pounds, pence), this, that, these, those und „How much is / are …?“', ['en2', 'en3'], ['H1a', 'L1b', 'G1a', 'G1b', 'M']),
   T('en13', 13, 1, 'What’s the time? Uhrzeit und Present Progressive', 'Die Uhrzeit und was gerade passiert: am / is / are + -ing, die Schreibung der -ing-Form und der Unterschied zum Present Simple.', ['en8', 'en7'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1a', 'M']),
   T('en14', 14, 1, 'Dates and birthdays: Datum, Ordnungszahlen, was / were', 'Monate, das Datum (the 5th of May), on / in / at bei Zeitangaben und die Vergangenheit von be: was und were.', ['en2', 'en6'], ['H1a', 'L1b', 'G1a', 'G1b', 'S1b', 'M', 'K']),
-  T('en15', 15, 1, 'Yesterday: Past Simple (regelmäßige Verben)', 'Von gestern erzählen: played, watched, studied, und die Wörter and, but, because.', ['en14'], ['H1a', 'L1b', 'Z1', 'S1a', 'M']),
-  T('en16', 16, 1, 'Irregular verbs: unregelmäßige Verben, didn’t', 'went, saw, ate …: die wichtigsten unregelmäßigen Verben, Verneinung mit didn’t und Fragen mit did.', ['en15'], ['H1a', 'L1b', 'Z1', 'S1a', 'M']),
-  T('en17', 17, 1, 'Plans: going to', 'Über Pläne sprechen: I’m going to …, Fragen und Verneinung, und Zeitangaben wie tomorrow und next week.', ['en16', 'en13'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1b', 'M']),
+  T('en15', 15, 1, 'Yesterday: Past Simple (regelmäßige Verben)', 'Von gestern erzählen: played, watched, studied, und die Wörter and, but, because.', ['en14'], ['H1a', 'L1b', 'Z1', 'S1a', 'S2c', 'M']),
+  T('en16', 16, 1, 'Irregular verbs: unregelmäßige Verben, didn’t', 'went, saw, ate …: die wichtigsten unregelmäßigen Verben, Verneinung mit didn’t und Fragen mit did.', ['en15'], ['H1a', 'L1b', 'Z1', 'S1a', 'S2c', 'M']),
+  T('en17', 17, 1, 'Plans: going to', 'Über Pläne sprechen: I’m going to …, Fragen und Verneinung, und Zeitangaben wie tomorrow und next week.', ['en16', 'en13'], ['H1a', 'L1b', 'G1b', 'Z1', 'S1b', 'S2c', 'M']),
   /* 2. bis 4. Lernjahr: nur vorbereitet. Titel und Reihenfolge nach dem Inhaltsverzeichnis von „More!“ 2, 3 und 4 (Units); Kapitel folgen später */
   T('j2u1', 0, 2, "Unit 1: First day back at school", "Schulfächer; Present Simple und Past Simple wiederholen.", [], []),
   T('j2u2', 0, 2, "Unit 2: How embarrassing!", "Peinliche Geschichten erzählen: Past Simple verneint und Fragen, why und because.", [], []),
