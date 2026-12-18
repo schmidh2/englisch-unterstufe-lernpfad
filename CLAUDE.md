@@ -6,7 +6,7 @@ Selbstlern-Seite Englisch, AHS-Unterstufe (1. bis 4. Klasse), Lehrbuch „More!�
 - **Alle Inhalte stammen von Claude und müssen vor dem Einsatz von einer Englisch-Lehrkraft geprüft werden** (Liste unten).
 - **Urheberrecht:** nichts aus „More!“ übernommen (keine Texte, Dialoge, Bilder, Vokabellisten). Nur Gliederung (Unit-Titel, Seiten, Grammatikthemen). Alle Sätze, Dialoge, Aufgaben sind erfunden. Die Kinder tippen Buchvokabeln selbst im Vokabeltrainer ein.
 - Britisches Englisch (Helbling-Buch, Beispiele Cotswold/£; `AME`-Liste in `02-text.js`: amerikanische Schreibung = „fast richtig“).
-- Öffentlich über GitHub Pages, **ohne Passwort, ohne Verschlüsselung**. Repo und Veröffentlichung **erst nach Rückfrage**. Bis dahin nur lokales Git. Datenschutz: keine externen Anfragen (CSP), keine Spracherkennung, kein Mikrofon, Fortschritt nur `localStorage` (`eng.v1`, Vokabel-Sicherung `ENGV1:`).
+- Öffentlich über GitHub Pages, **ohne Passwort, ohne Verschlüsselung**. **Veröffentlicht am 18.12.2026:** Repo https://github.com/schmidh2/englisch-unterstufe-lernpfad, Seite https://schmidh2.github.io/englisch-unterstufe-lernpfad/ (Pages aus `main`; beim Testen `?v=2` anhängen). Änderungen: `node bauen.mjs`, `index.html` einchecken, pushen. Commit-Adresse: nur die anonyme GitHub-Adresse (lokal gesetzt). Datenschutz: keine externen Anfragen (CSP), keine Spracherkennung, kein Mikrofon, Fortschritt nur `localStorage` (`eng.v1`, Vokabel-Sicherung `ENGV1:`).
 - Commits enden mit `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; anonyme GitHub-Adresse, keine Angaben zu Kindern/Familie.
 
 ## Quellen (Stand 17.12.2026)
