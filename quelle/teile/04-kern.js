@@ -1,0 +1,159 @@
+/* ==========================================================================
+   TEIL 4: KERN (Browser): Bauhilfen, Fortschritt, Vorlesen, Eingabefeld
+   ========================================================================== */
+const app = document.getElementById('app');
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+/* Fortschritt (nur lokal im Browser) ---------------------------------------- */
+const KEY = 'eng.v1';
+let prog = { themen: {}, vokabeln: [], konj: {}, eltern: {}, einst: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.themen) prog = Object.assign(prog, s); } catch (e) {}
+prog.vokabeln = Array.isArray(prog.vokabeln) ? prog.vokabeln : [];
+prog.konj = prog.konj || {}; prog.eltern = prog.eltern || {}; prog.einst = prog.einst || {};
+let speichernOk = true;
+function saveProg() { try { localStorage.setItem(KEY, JSON.stringify(prog)); speichernOk = true; } catch (e) { speichernOk = false; } }
+const done = id => ((prog.themen[id] || {}).best || 0) >= 0.7;
+const STERN_AB = 0.9, GOLD_AB = 1;
+function sterne(id) { const b = (prog.themen[id] || {}).best || 0; return b >= GOLD_AB ? 2 : b >= STERN_AB ? 1 : 0; }
+const stern = id => sterne(id) >= 1;
+const heute = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); };
+
+const lvl = (() => { const c = {}; const f = t => c[t.id] || (c[t.id] = 1 + Math.max(0, ...t.voraus.map(v => f(BY[v])))); return f; })();
+const FOLGE = {};
+THEMEN.forEach(t => t.voraus.forEach(v => (FOLGE[v] = FOLGE[v] || []).push(t.id)));
+function status(t) {
+  if (!verfuegbar(t)) return 'bald';
+  if (done(t.id)) return 'fertig';
+  const offen = t.voraus.map(v => BY[v]).filter(v => verfuegbar(v) && !done(v.id));
+  return offen.length ? 'spaeter' : 'bereit';
+}
+function empfohlen() {
+  return THEMEN.filter(t => status(t) === 'bereit' || status(t) === 'spaeter').filter(verfuegbar).sort((a, b) => a.nr - b.nr)[0];
+}
+function chip(id) {
+  const t = BY[id], st = status(t);
+  return h('a', { class: 'chip ' + st, href: '#/thema/' + id }, (st === 'fertig' ? '✓ ' : '') + t.titel + (st === 'bald' ? ' (bald)' : ''));
+}
+function copyText(text, btn) {
+  const ok = () => { const o = btn.textContent; btn.textContent = 'Kopiert ✓'; setTimeout(() => btn.textContent = o, 1800); };
+  const ersatz = () => {
+    const ta = h('textarea', { style: 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0', readonly: true }, text);
+    document.body.append(ta); ta.focus(); ta.select();
+    let gut = false; try { gut = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (gut) ok(); else window.prompt('Zum Kopieren Strg+C drücken (am Mac Cmd+C), dann Enter:', text);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ersatz);
+  else ersatz();
+}
+
+/* ==========================================================================
+   VORLESEN (speechSynthesis, läuft am Gerät, keine Aufnahme)
+   Es werden nur lokal installierte englische Stimmen benutzt (localService); Stimmen, die über das Internet
+   arbeiten (zum Beispiel in manchen Browsern), werden bewusst nicht verwendet.
+   ========================================================================== */
+const TTS = { stimmen: [], fremde: 0, bereit: false, gefragt: false };
+const hatSynth = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+const spLang = v => String(v.lang || '').replace('_', '-').toLowerCase();
+function ttsLaden() {
+  if (!hatSynth) return;
+  const alle = speechSynthesis.getVoices() || [];
+  const en = alle.filter(v => spLang(v).startsWith('en'));
+  const lokal = en.filter(v => v.localService);
+  /* en-GB zuerst (britisches Englisch wie im Buch), dann Irland/Australien/andere, zuletzt en-US */
+  const rang = v => { const l = spLang(v); return l === 'en-gb' ? 0 : l === 'en-us' ? 3 : /^en-(ie|au|nz|za|in)/.test(l) ? 1 : 2; };
+  /* Normale Systemstimmen (Name ohne Klammer, z. B. „Daniel“) vor Spaß- und Spezialstimmen („Eddy (Englisch (Vereinigtes Königreich))“) */
+  const normal = v => !/[(]/.test(v.name) && !/novelty|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox/i.test(v.name);
+  lokal.sort((a, b) => rang(a) - rang(b) || normal(b) - normal(a) || a.name.localeCompare(b.name));
+  TTS.stimmen = lokal; TTS.fremde = en.length - lokal.length;
+  TTS.bereit = lokal.length > 0;
+}
+if (hatSynth) { ttsLaden(); try { speechSynthesis.addEventListener('voiceschanged', ttsLaden); } catch (e) { speechSynthesis.onvoiceschanged = ttsLaden; } }
+/* Wartet kurz, bis die Stimmenliste geladen ist (manche Browser füllen sie verzögert) */
+function ttsWarten(ms = 1500) {
+  return new Promise(res => {
+    if (!hatSynth) return res(false);
+    ttsLaden(); if (TTS.bereit) return res(true);
+    const t0 = Date.now();
+    const iv = setInterval(() => { ttsLaden(); if (TTS.bereit || Date.now() - t0 > ms) { clearInterval(iv); res(TTS.bereit); } }, 150);
+  });
+}
+function gewaehlteStimme() {
+  const uri = prog.einst.stimme;
+  return TTS.stimmen.find(v => v.voiceURI === uri) || TTS.stimmen[0] || null;
+}
+const TEMPO_NORMAL = 0.9, TEMPO_LANGSAM = 0.55;
+function sprich(text, langsam) {
+  if (!hatSynth || text === undefined || text === null || String(text).trim() === '') return false;
+  ttsLaden();
+  const v = gewaehlteStimme();
+  if (!v) { ttsHinweis(); return false; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.voice = v; u.lang = v.lang || 'en-GB';
+    u.rate = (langsam || prog.einst.langsam) ? TEMPO_LANGSAM : TEMPO_NORMAL;
+    speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+function ttsHinweis() {
+  const t = document.getElementById('tts-hinweis');
+  if (t) return;
+  const box = h('div', { id: 'tts-hinweis', class: 'toast', role: 'alert' },
+    h('strong', null, 'Keine englische Stimme auf diesem Gerät. '),
+    'Zum Vorlesen braucht dein Gerät eine installierte englische Stimme (am iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Englisch → Vereinigtes Königreich; am Mac: Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte). ',
+    h('button', { type: 'button', class: 'btn sec', onclick: () => box.remove() }, 'OK'));
+  document.body.append(box);
+}
+/* Knopf zum Vorlesen (normal und langsam) */
+function sprechKnoepfe(text, klein) {
+  if (!hatSynth) return h('span', { class: 'small' }, 'Vorlesen geht in diesem Browser nicht.');
+  return h('span', { class: 'sprech' + (klein ? ' klein' : '') },
+    h('button', { type: 'button', class: 'btn sec spb', 'aria-label': 'Vorlesen', onclick: () => sprich(text, false) }, '🔊 ', klein ? '' : 'Anhören'),
+    h('button', { type: 'button', class: 'btn sec spb', 'aria-label': 'Langsam vorlesen', onclick: () => sprich(text, true) }, '🐢 ', klein ? '' : 'Langsam'));
+}
+/* Lautsprecher-Knöpfe im Text (data-sp) */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button.spk');
+  /* nur Knöpfe mit data-sp: Knöpfe mit eigenem onclick (Tabellen, Trainer) sprechen schon selbst, sonst käme „undefined“ */
+  if (b && b.dataset.sp !== undefined) sprich(b.dataset.sp, !!b.dataset.slow);
+});
+
+/* ==========================================================================
+   EINGABEFELD für Englisch (kein Autokorrektur-Eingriff). Englisch braucht keine Sonderzeichen;
+   die Platzhalter („leiste“) halten die Aufrufer einfach, sperren und tun sonst nichts.
+   ========================================================================== */
+function sonderleiste() {
+  const leiste = document.createComment('keine Sonderzeichen nötig');
+  leiste.sperren = () => {};
+  return leiste;
+}
+function enFeld(opt) {
+  opt = opt || {};
+  const inp = h('input', { type: 'text', class: opt.klasse || 'gap', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
+    lang: opt.lang || 'en-GB', 'aria-label': opt.label || 'Antwort', size: opt.size || 12, enterkeyhint: 'done' });
+  return { inp, leiste: sonderleiste(inp) };
+}
+
+function view(fn) {
+  if (cleanup) { cleanup(); cleanup = null; }
+  if (hatSynth) { try { speechSynthesis.cancel(); } catch (e) {} }
+  app.replaceChildren();
+  window.scrollTo(0, 0);
+  fn();
+}
+let cleanup = null;
