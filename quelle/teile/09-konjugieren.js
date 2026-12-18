@@ -21,7 +21,7 @@ function konjTabelle(v) {
   const dform = deutscheFormen(v) || PERS_DE;
   return h('div', { class: 'tablewrap' }, h('table', { class: 'reg konj' },
     h('caption', null, h('strong', { lang: 'en-GB' }, v.inf), ' = ' + v.de + ` · ${v.zeit}` +
-      (v.typ === 'unregelmäßig' ? ' (unregelmäßig: diese Formen musst du lernen)' : v.zeit === 'Present Simple' && v.hl ? ' (regelmäßig: bei he / she / it kommt ein -s dazu)' : v.zeit === 'Present Progressive' ? ' (am / are / is + Verb mit -ing)' : v.zeit === 'Present Perfect' ? ' (have / has + Past Participle)' : '')),
+      (v.typ === 'unregelmäßig' ? ' (unregelmäßig: diese Formen musst du lernen)' : v.zeit === 'Present Simple' && v.hl ? ' (regelmäßig: bei he / she / it kommt ein -s dazu)' : v.zeit === 'Present Progressive' ? ' (am / are / is + Verb mit -ing)' : v.zeit === 'Present Perfect' ? ' (have / has + Past Participle)' : v.zeit === 'Past Perfect' ? ' (had + Past Participle)' : '')),
     h('tr', null, h('th', null, v.labels ? 'Form' : 'Person'), h('th', null, 'English'), h('th', null, 'Deutsch'), h('th', { 'aria-label': 'Vorlesen' }, '🔊')),
     ZEILEN(v).map((pe, i) => h('tr', null, h('td', { lang: 'en-GB' }, pe), h('td', { lang: 'en-GB', class: 'form', html: formHtml(v, i) }), h('td', null, dform[i]),
       h('td', null, h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + sprechText(v, i), onclick: () => sprich(sprechText(v, i)) }, '🔊'))))));
