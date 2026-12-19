@@ -225,6 +225,7 @@ async function vokUeben(q) {
     const f = enFeld({ label: frageEn ? 'Deutsche Übersetzung' : 'Englisch', klasse: 'gap breit', size: 22, lang: frageEn ? 'de' : 'en-GB' });
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
     const hint = h('p', { class: 'hint', 'aria-live': 'polite' });
+    const vgl = h('div');
     let geprueft = false;
     const weiter = () => { i++; step(); };
     function auswerten(wusste) {
@@ -246,8 +247,10 @@ async function vokUeben(q) {
       fb.className = 'feedback ' + (r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, r.stufe === 'richtig' ? 'jubel' : r.stufe === 'falsch' ? 'trost' : 'denk', true)),
         h('strong', null, r.stufe === 'richtig' ? '✓ Richtig! ' : r.stufe === 'fast' ? '≈ Fast richtig. ' : '✗ Nicht gewusst. '),
-        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEn ? 'de' : 'en-GB' }, 'Lösung: ', h('strong', null, soll), '. '),
+        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEn ? 'de' : 'en-GB' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
         h('span', { class: 'small' }, `Dieses Wort: ${v.en} = ${v.de}`), ' ', sprechKnoepfe(v.en, true));
+      const marken = wusste === false ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEn ? 'de' : 'en')], false, r.stufe, frageEn ? 'de' : 'en-GB');
+      if (marken) vgl.replaceChildren(marken);
       btnPruefen.textContent = i + 1 >= queue.length ? 'Fertig' : 'Weiter';
       btnPruefen.focus();
     }
@@ -261,7 +264,7 @@ async function vokUeben(q) {
         h('p', { class: 'ex-frage' }, frageEn ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Englisch?'),
         h('p', { class: 'vok-frage', lang: frageEn ? 'en-GB' : 'de' }, frageEn ? v.en : v.de),
         frageEn ? h('p', null, sprechKnoepfe(v.en)) : null,
-        f.inp, frageEn ? null : f.leiste, fb),
+        f.inp, frageEn ? null : f.leiste, fb, vgl),
       hint, h('div', { class: 'btnrow' }, btnPruefen, btnWeissNicht));
     if (window.matchMedia('(hover:hover)').matches) f.inp.focus();
   }
