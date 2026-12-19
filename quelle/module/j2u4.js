@@ -4,7 +4,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u4'), {
   lp: ['H2b', 'L2a', 'Z2', 'S2a', 'S2b', 'M'],
   inhalt: [
     { h: 'Tiere und ihre Eigenschaften', html: `
-      <p>Um Tiere zu vergleichen, brauchst du zuerst <b>Namen</b> und <b>Eigenschaftswörter</b> (Adjektive). Viele Tiernamen klingen im Englischen anders, als man erwartet – die Aussprache ist ein eigener Lernpunkt (<i>giraffe</i> beginnt mit „dsch“, <i>whale</i> klingt wie „wehl“).</p>
+      <p>Um Tiere zu vergleichen, brauchst du zuerst <b>Namen</b> und <b>Eigenschaftswörter</b> (Adjektive). Viele Tiernamen klingen im Englischen anders, als man erwartet – die Aussprache ist ein eigener Lernpunkt (<i>giraffe</i> beginnt mit „dsch“, <i>whale</i> klingt wie „wäil“).</p>
       ${tab(['Tiere', 'Deutsch'], [
         [V('crocodile') + ' · ' + V('snake') + ' · ' + V('shark'), 'Krokodil · Schlange · Hai'], [V('elephant') + ' · ' + V('giraffe') + ' · ' + V('cheetah'), 'Elefant · Giraffe · Gepard'],
         [V('whale') + ' · ' + V('penguin') + ' · ' + V('eagle'), 'Wal · Pinguin · Adler'], [V('mouse') + ' · ' + V('horse') + ' · ' + V('wolf'), 'Maus · Pferd · Wolf']

@@ -4,11 +4,11 @@ Object.assign(THEMEN.find(t => t.id === 'en0'), {
     { h: 'Das Alphabet (the alphabet)', html: `
       <p>Das englische Alphabet hat wie das deutsche <b>26 Buchstaben</b>, aber die Buchstaben heißen anders. Tippe auf 🔊 und sprich nach. Die Schreibung in Klammern ist nur eine Orientierung.</p>
       ${tab(['Buchstabe', 'klingt ungefähr wie', 'Buchstabe', 'klingt ungefähr wie'], [
-        [V('A', 'A'), '„ei“', V('N', 'N'), '„en“'], [V('B', 'B'), '„bie“', V('O', 'O'), '„ou“'], [V('C', 'C'), '„sie“', V('P', 'P'), '„pie“'],
+        [V('A', 'A'), '„äi“', V('N', 'N'), '„en“'], [V('B', 'B'), '„bie“', V('O', 'O'), '„ou“'], [V('C', 'C'), '„sie“', V('P', 'P'), '„pie“'],
         [V('D', 'D'), '„die“', V('Q', 'Q'), '„kju“'], [V('E', 'E'), '„ie“', V('R', 'R'), '„a“ (lang)'], [V('F', 'F'), '„ef“', V('S', 'S'), '„es“'],
-        [V('G', 'G'), '„dschie“', V('T', 'T'), '„tie“'], [V('H', 'H'), '„eitsch“', V('U', 'U'), '„ju“'], [V('I', 'I'), '„ai“', V('V', 'V'), '„wie“'],
-        [V('J', 'J'), '„dschei“', V('W', 'W'), '„dabl-ju“'], [V('K', 'K'), '„kei“', V('X', 'X'), '„eks“'], [V('L', 'L'), '„el“', V('Y', 'Y'), '„wai“'],
-        [V('M', 'M'), '„em“', V('Z', 'Z'), '„sed“ (britisch)']
+        [V('G', 'G'), '„dschie“', V('T', 'T'), '„tie“'], [V('H', 'H'), '„äitsch“', V('U', 'U'), '„ju“'], [V('I', 'I'), '„ai“', V('V', 'V'), '„wie“'],
+        [V('J', 'J'), '„dschäi“', V('W', 'W'), '„dabl-ju“'], [V('K', 'K'), '„käi“', V('X', 'X'), '„eks“'], [V('L', 'L'), '„el“', V('Y', 'Y'), '„wai“'],
+        [V('M', 'M'), '„em“', V('Z', 'Z'), '„sed“ mit summendem s (britisch)']
       ])}
       <p class="small">Britisch heißt Z „zed“, amerikanisch „zee“. Im Buch und in diesem Lernpfad gilt britisches Englisch.</p>` },
     { h: 'Buchstabieren (spelling)', html: `

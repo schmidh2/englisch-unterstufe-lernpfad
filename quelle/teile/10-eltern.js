@@ -125,22 +125,22 @@ function elternAbfrage(q) {
 /* Aussprache-Spickzettel (britisches Englisch) --------------------------------------------------------------- */
 const AUSSPRACHE = [
   ['th (stimmlos)', 'Zungenspitze zwischen den Zähnen, ein gehauchtes „s“ ohne Stimme', 'think, three, thanks'],
-  ['th (stimmhaft)', 'Zungenspitze zwischen den Zähnen, mit Stimme (wie ein weiches „s“ in „Sonne“)', 'this, the, mother'],
+  ['th (stimmhaft)', 'Zungenspitze zwischen den Zähnen, die Stimme klingt mit (es summt)', 'this, the, mother'],
   ['w', 'Lippen wie bei „u“ runden, kein deutsches „w“ und kein „v“', 'water, we, window'],
   ['v', 'obere Zähne auf die Unterlippe, wie das deutsche „w“ in „Wasser“', 'very, five, visit'],
-  ['j, g vor e / i', 'wie „dsch“ in „Dschungel“', 'jump, giraffe, juice'],
+  ['j, g vor e / i', 'wie „dsch“ in „Dschungel“, mit Stimme (summend)', 'jump, giraffe, juice'],
   ['ch', 'wie „tsch“', 'chair, lunch'],
   ['sh', 'wie deutsches „sch“', 'shop, fish'],
   ['ng', 'wie „ng“ in „Ring“, das g wird nicht einzeln gesprochen', 'sing, morning'],
   ['r', 'Zungenspitze zurück, nicht rollen, kein deutsches „r“', 'red, rabbit, room'],
-  ['s am Wortanfang', 'scharf, wie „ß“ (nie weich wie in „Sonne“)', 'sun, school'],
-  ['z', 'weich und mit Stimme, wie das deutsche „s“ in „Sonne“', 'zoo, zero'],
+  ['s am Wortanfang', 'scharf, wie „ß“ in „Fuß“ (nie summend)', 'sun, school'],
+  ['z', 'summend: ein „s“, bei dem die Stimme mitklingt (wie eine Biene: „zzz“)', 'zoo, zero'],
   ['h', 'gehaucht, nie stumm am Wortanfang', 'house, hello'],
   ['ee, ea', 'langes „i“', 'see, tea, read'],
   ['oo', 'lang wie „u“ (food) oder kurz (book)', 'food, book'],
-  ['a (name), i (time)', 'a klingt wie „ei“, i klingt wie „ai“', 'name, make, time, five'],
+  ['a (name), i (time)', 'a klingt wie „äi“, i klingt wie „ai“', 'name, make, time, five'],
   ['stumme Buchstaben', 'nicht jeder Buchstabe wird gesprochen (k bei kn-, w bei wr-, b nach m, gh, l)', 'know, write, lamb, night, walk'],
-  ['-s am Ende', 'nach weichen Lauten wie „z“, nach harten wie „s“, nach s / sh / ch / x wie „iz“', 'dogs, cats, boxes']
+  ['-s am Ende', 'nach Vokalen und Lauten mit Stimme summend (wie in „zoo“), nach p, t, k, f scharf, nach s / sh / ch / x als eigene Silbe „is“ (mit summendem s)', 'dogs, cats, boxes']
 ];
 function ausspracheSeite() {
   document.title = 'Aussprache-Spickzettel – Englisch-Lernpfad';

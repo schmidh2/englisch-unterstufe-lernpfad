@@ -22,7 +22,7 @@ Object.assign(THEMEN.find(t => t.id === 'en6'), {
       ${tab(['English', 'Deutsch'], [
         [V('in the morning'), 'am Vormittag, am Morgen'], [V('in the afternoon'), 'am Nachmittag'], [V('in the evening'), 'am Abend'], [V('at night'), 'in der Nacht'], [V('today · tomorrow · yesterday'), 'heute · morgen · gestern']
       ])}
-      <p>Die Aussprache: <i>Tuesday</i> klingt wie „tjuhs-dei“, <i>Wednesday</i> wie „wenns-dei“ (das erste d spricht man nicht), <i>Thursday</i> hat ein th.</p>` }
+      <p>Die Aussprache: <i>Tuesday</i> klingt wie „tjuhs-däi“, <i>Wednesday</i> wie „wenns-däi“ (das erste d spricht man nicht), <i>Thursday</i> hat ein th.</p>` }
   ],
   merke: `<ul>
     <li>Gefühle mit <b>be</b>: <b>I’m hungry, I’m cold, I’m tired.</b> Nicht „I have hunger“.</li>
