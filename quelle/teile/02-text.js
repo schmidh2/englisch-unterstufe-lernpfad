@@ -52,6 +52,133 @@ const britisch = s => s.split(' ').map(w => AME[w] || w).join(' ');
 /* Vergleicht eine Eingabe mit den gültigen Lösungen.
    Rückgabe: { stufe: 'richtig' | 'fast' | 'falsch', soll: <Schreibweise, die gemeint ist>, was: 'apostroph' | 'brit' | null }
    exakt = true: Kurz- und Langform sind nicht gleichwertig (zum Beispiel bei „Schreibe die Kurzform“). */
+/* Gleichbedeutendes: richtig, aber im Moment ist ein anderes Wort gesucht. Je Zeile eine Gruppe, getrennt durch |.
+   Zusätzlich gelten alle Karten mit derselben Bedeutung (siehe istSynonym). */
+const SYNONYME = [
+  "thank you|thanks|thank you very much|thanks a lot",
+  "hello|hi",
+  "goodbye|bye|bye-bye|see you|see you later",
+  "mum|mother|mummy|mom",
+  "dad|father|daddy",
+  "grandma|grandmother|granny",
+  "grandpa|grandfather|granddad",
+  "children|kids",
+  "child|kid",
+  "friend|mate|pal",
+  "big|large",
+  "small|little",
+  "happy|glad",
+  "sad|unhappy",
+  "quick|fast",
+  "quickly|fast",
+  "begin|start",
+  "end|finish",
+  "kind|friendly|nice",
+  "beautiful|pretty|lovely",
+  "smart|clever|intelligent",
+  "angry|cross|mad",
+  "scared|afraid|frightened",
+  "shop|store",
+  "film|movie",
+  "autumn|fall",
+  "holiday|holidays|vacation",
+  "flat|apartment",
+  "bike|bicycle",
+  "phone|telephone|mobile|mobile phone|cell phone",
+  "television|tv",
+  "maths|math|mathematics",
+  "sweets|candy",
+  "biscuit|cookie",
+  "chips|fries|french fries",
+  "football|soccer",
+  "rubber|eraser",
+  "trousers|pants",
+  "trainers|sneakers",
+  "jumper|sweater|pullover",
+  "yes|yeah",
+  "ok|okay|all right|alright",
+  "sorry|excuse me|pardon",
+  "speak|talk",
+  "answer|reply",
+  "correct|right",
+  "wrong|incorrect|false",
+  "hard|difficult",
+  "easy|simple",
+  "ill|sick",
+  "present|gift",
+  "street|road",
+  "town|city",
+  "rubbish|garbage|trash|litter",
+  "lift|elevator",
+  "sofa|couch|settee",
+  "toilet|loo|restroom",
+  "huge|enormous",
+  "close|shut",
+  "nearly|almost",
+  "maybe|perhaps",
+  "also|too|as well",
+  "of course|sure|certainly",
+  "great|super|brilliant|fantastic|awesome|wonderful|amazing"
+];
+const SYNONYME_DE = [
+  "danke|dankeschön|danke schön|vielen dank|danke sehr",
+  "hallo|hi|servus|grüß dich|grüß gott|guten tag",
+  "tschüss|tschau|ciao|baba|auf wiedersehen|bis bald|bis später",
+  "mutter|mama|mutti",
+  "vater|papa|vati",
+  "oma|großmutter",
+  "opa|großvater",
+  "freund|kumpel",
+  "schön|hübsch",
+  "schnell|rasch|flott",
+  "klug|gescheit|intelligent|schlau",
+  "toll|super|großartig|prima|klasse|fantastisch|wunderbar|cool|leiwand",
+  "glücklich|froh|fröhlich",
+  "wütend|zornig|böse|verärgert",
+  "anfangen|beginnen|starten",
+  "aufhören|beenden",
+  "reden|sprechen",
+  "schauen|anschauen|sehen",
+  "bekommen|erhalten|kriegen",
+  "auto|wagen|pkw",
+  "fahrrad|rad",
+  "handy|mobiltelefon|smartphone",
+  "fernseher|fernsehgerät",
+  "schwierig|schwer",
+  "einfach|leicht",
+  "vielleicht|möglicherweise",
+  "auch|ebenfalls",
+  "aber|jedoch",
+  "deshalb|deswegen|daher|darum",
+  "geschäft|laden",
+  "urlaub|ferien",
+  "mistkübel|mülleimer",
+  "sessel|stuhl",
+  "kasten|schrank",
+  "jänner|januar",
+  "feber|februar",
+  "tomate|paradeiser",
+  "kartoffel|erdapfel",
+  "krankenhaus|spital",
+  "treppe|stiege",
+  "in ordnung|okay|ok|alles klar|passt",
+  "entschuldigung|verzeihung|es tut mir leid|sorry"
+];
+const OHNE_ARTIKEL = /^(?:(?:the|a|an|to|el|la|los|las|un|una|le|les|une|der|die|das|ein|eine|einen|sich)\s+|l['’])/i;
+/* antwort: Sprache der Antwort ('de' oder die Fremdsprache); frage und soll: die zwei Seiten der Karte; paare: [[fremd, deutsch], …] */
+function istSynonym(eingabe, soll, frage, antwort, paare) {
+  const norm = s => grundform(s).replace(OHNE_ARTIKEL, ''), e = norm(eingabe);
+  if (!e) return false;
+  const sollFormen = alternativen(soll, antwort).map(norm);
+  if (sollFormen.includes(e)) return false;
+  const gruppen = antwort === 'de' ? SYNONYME_DE : SYNONYME;
+  if (gruppen.some(z => { const g = z.split('|').map(norm); return g.includes(e) && sollFormen.some(x => g.includes(x)); })) return true;
+  const fremd = antwort === 'de' ? frage : soll, deutsch = antwort === 'de' ? soll : frage;
+  if (antwort === 'de') { const k = norm(fremd); return paare.some(([a, b]) => norm(a) === k && alternativen(b, 'de').map(norm).includes(e)); }
+  const bedeutungen = new Set(alternativen(deutsch, 'de').map(norm));
+  return paare.some(([a, b]) => alternativen(a, antwort).map(norm).includes(e) && alternativen(b, 'de').some(x => bedeutungen.has(norm(x))));
+}
+
 /* Rückmeldung Wort für Wort: welche Wörter weichen ab, welche Satzzeichen sind anders. Satzzeichen zählen nie, sie werden nur gezeigt. */
 const SATZZEICHEN = /[“”„«»"‹›.,;:!?…()¡¿]/g;
 function vglZerlege(s) {

@@ -226,14 +226,29 @@ async function vokUeben(q) {
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
     const hint = h('p', { class: 'hint', 'aria-live': 'polite' });
     const vgl = h('div');
-    let geprueft = false;
+    let geprueft = false, zweite = false;
     const weiter = () => { i++; step(); };
     function auswerten(wusste) {
       if (geprueft) return weiter();
       if (!wusste && !f.inp.value.trim()) { hint.textContent = 'Tippe deine Antwort ein (oder wähle „Weiß ich nicht“).'; return; }
+      let r = wusste === false ? { stufe: 'falsch', soll: frageEn ? v.de : v.en } : vokBewerten(v, f.inp.value, richtung);
+      const sprache = frageEn ? 'de' : 'en', gesucht = frageEn ? v.de : v.en;
+      if (wusste !== false && r.stufe === 'falsch' && istSynonym(f.inp.value, gesucht, frageEn ? v.en : v.de, sprache,
+        THEMEN.flatMap(th => kartenEinzeln(th.karten)).concat(prog.vokabeln.map(x => [x.en, x.de])))) {
+        if (!zweite) {                                    /* gleichbedeutend: nicht werten, noch ein Versuch mit kleinem Tipp */
+          zweite = true;
+          const kern = alternativen(gesucht, sprache)[0].replace(OHNE_ARTIKEL, ''), n = kern.split(/\s+/).length;
+          fb.className = 'feedback part';
+          fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, 'denk', true)),
+            h('strong', null, '≈ Auch richtig! '), `„${f.inp.value.trim()}“ passt von der Bedeutung. Gesucht ist hier aber ein anderes Wort. Tipp: ${n === 1 ? 'ein Wort' : n + ' Wörter'}, beginnt mit „${kern[0]}“. Du hast eine zweite Chance.`);
+          hint.textContent = '';
+          f.inp.value = ''; f.inp.focus();
+          return;
+        }
+        r = { stufe: 'fast', soll: gesucht, was: 'synonym' };
+      }
       geprueft = true;
       if (!prog.vokabeln.includes(v)) prog.vokabeln.push(v);
-      const r = wusste === false ? { stufe: 'falsch', soll: frageEn ? v.de : v.en } : vokBewerten(v, f.inp.value, richtung);
       f.inp.disabled = true; f.leiste.sperren();
       f.inp.classList.add(r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       const soll = frageEn ? v.de : v.en;
@@ -247,9 +262,9 @@ async function vokUeben(q) {
       fb.className = 'feedback ' + (r.stufe === 'richtig' ? 'ok' : r.stufe === 'fast' ? 'part' : 'bad');
       fb.replaceChildren(h('span', { class: 'fb-av', 'aria-hidden': 'true' }, avatarNode(avCfg(), 46, r.stufe === 'richtig' ? 'jubel' : r.stufe === 'falsch' ? 'trost' : 'denk', true)),
         h('strong', null, r.stufe === 'richtig' ? '✓ Richtig! ' : r.stufe === 'fast' ? '≈ Fast richtig. ' : '✗ Nicht gewusst. '),
-        r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEn ? 'de' : 'en-GB' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
+        r.was === 'synonym' ? 'Deine Antwort passt von der Bedeutung, gesucht war aber ein anderes Wort. ' : r.stufe === 'fast' ? fastHinweis(r) : '', h('span', { lang: frageEn ? 'de' : 'en-GB' }, 'Lösung: ', h('strong', null, soll), /[.!?…]$/.test(soll) ? ' ' : '. '),
         h('span', { class: 'small' }, `Dieses Wort: ${v.en} = ${v.de}`), ' ', sprechKnoepfe(v.en, true));
-      const marken = wusste === false ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEn ? 'de' : 'en')], false, r.stufe, frageEn ? 'de' : 'en-GB');
+      const marken = wusste === false || r.was === 'synonym' ? null : vergleichNode(f.inp.value, [soll, ...alternativen(soll, frageEn ? 'de' : 'en')], false, r.stufe, frageEn ? 'de' : 'en-GB');
       if (marken) vgl.replaceChildren(marken);
       btnPruefen.textContent = i + 1 >= queue.length ? 'Fertig' : 'Weiter';
       btnPruefen.focus();
