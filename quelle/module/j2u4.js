@@ -100,7 +100,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u4'), {
     S('Ordne die Wörter zu einem Satz.', ['My', 'carrot', 'is', 'bigger', 'than', 'your', 'potato'], 'My carrot is bigger than your potato.', true),
     S('Ordne die Wörter zu einer Frage.', ['Which', 'cabbage', 'is', 'the', 'heaviest'], 'Which cabbage is the heaviest?', true),
     S('Ordne die Wörter zu einem Satz.', ['Melons', 'are', 'heavier', 'than', 'oranges'], 'Melons are heavier than oranges.', true),
-    H('Bertie is the heaviest marrow in the village. He is heavier than ten cabbages.', 'Was ist Bertie?', ['das schwerste Gemüse seiner Art im Dorf', 'der kleinste Kürbis', 'ein Krautkopf', 'das längste Radieschen'], 0, 'the heaviest marrow in the village.'),
+    H('Bertie is the heaviest marrow in the village. He is heavier than ten cabbages.', 'Was ist Bertie?', ['das schwerste Gemüse seiner Art im Dorf', 'der kleinste Kürbis', 'ein Krautkopf', 'das längste Radieschen der ganzen Gegend'], 0, 'the heaviest marrow in the village.'),
     H('My cucumber is longer than your leek, but your leek is thicker.', 'Was stimmt?', ['Die Gurke ist länger.', 'Der Lauch ist länger.', 'Beide sind gleich lang.', 'Die Gurke ist dicker.'], 0, 'longer than = länger als.'),
     H('This lemon isn’t as sour as I thought.', 'Was sagt die Person?', ['Die Zitrone ist weniger sauer als erwartet.', 'Die Zitrone ist sehr sauer.', 'Die Zitrone ist süßer als Honig.', 'Sie mag keine Zitronen.'], 0, 'not as … as = nicht so … wie.'),
     H('The red onion is the cheapest vegetable today.', 'Was ist heute am billigsten?', ['die rote Zwiebel', 'die Gurke', 'das Kraut', 'die Karotte'], 0, 'the cheapest = am billigsten.'),

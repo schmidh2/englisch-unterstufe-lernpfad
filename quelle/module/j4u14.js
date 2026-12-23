@@ -76,7 +76,7 @@ Object.assign(THEMEN.find(t => t.id === 'j4u14'), {
     A('Wie viele Wörter stehen in den Zeilen eines Elf-Wörter-Gedichts?', ['1 – 2 – 3 – 4 – 1', '1 – 2 – 3 – 2 – 3', '2 – 2 – 2 – 2 – 3', '4 – 3 – 2 – 1 – 1'], 0, '1 – 2 – 3 – 4 – 1.'),
     A('Wie viele Zeilen hat ein Elf-Wörter-Gedicht?', ['fünf', 'drei', 'vier', 'elf'], 0, 'Fünf Zeilen, elf Wörter.'),
     A('Wie sagst du „Andererseits …“?', ['On the other hand, …', 'On the other side, …', 'At the other hand, …', 'By the other hand, …'], 0, 'On the other hand.'),
-    A('Wie reagierst du höflich auf eine andere Meinung?', ['I see your point, but …', 'You are wrong.', 'That’s stupid.', 'I don’t listen.'], 0, 'höflich.'),
+    A('Wie reagierst du höflich auf eine andere Meinung?', ['I see your point, but …', 'You are wrong.', 'That’s stupid.', 'I don’t listen to that.'], 0, 'höflich.'),
     A('Was bedeutet „rhyme“?', ['Reim', 'Silbe', 'Rhythmus', 'Zeile'], 0, 'rhyme = Reim.'),
     Z('used to oder Past Simple?', ['used to (Gewohnheit früher)', 'Past Simple (einmalig)'], [['I used to play with dolls.', 0], ['I played football yesterday.', 1], ['We used to live in Linz.', 0], ['We moved here in 2020.', 1], ['She used to be shy.', 0], ['She won the race last week.', 1]], 'Gewohnheit vs. einmaliges Ereignis.'),
     Z('Welche Form passt: didn’t use oder didn’t used?', ['richtig', 'falsch'], [['I didn’t use to like fish.', 0], ['I didn’t used to like fish.', 1], ['Did you use to swim?', 0], ['Did you used to swim?', 1]], 'didn’t use / Did … use.'),
@@ -104,7 +104,7 @@ Object.assign(THEMEN.find(t => t.id === 'j4u14'), {
     S('Ordne die Wörter zu einem Satz.', ['We', 'see', 'your', 'point', 'but', 'they', 'disagree'], 'We see your point but they disagree.', true),
     H('When I was little, I used to have a scooter. Now I’ve got a bike.', 'Was hatte die Person früher?', ['einen Roller', 'ein Fahrrad', 'ein Auto', 'ein Skateboard'], 0, 'a scooter.'),
     H('Did you use to play in the street? – Yes, I did, but I wouldn’t do it now. There’s too much traffic.', 'Warum würde die Person heute nicht mehr auf der Straße spielen?', ['Es gibt zu viel Verkehr.', 'Sie hat keine Zeit.', 'Es ist langweilig.', 'Es ist zu kalt.'], 0, 'too much traffic.'),
-    H('Cinema. Red seats. Grandma laughed here. Now cars sleep inside. Quiet.', 'Was ist aus dem Kino geworden?', ['ein Platz für Autos', 'ein Theater', 'ein Garten', 'eine Schule'], 0, 'now cars sleep inside.'),
+    H('Cinema. Red seats. Grandma laughed here. Now cars sleep inside. Quiet.', 'Was ist aus dem Kino geworden?', ['ein Platz für Autos', 'ein Theater', 'ein Garten', 'eine Schule mit Turnsaal'], 0, 'now cars sleep inside.'),
     D('I used to have a scooter.', ['I used to have a scooter.'], 'Früher hatte ich einen Roller.'),
     D('There used to be a cinema here.', ['There used to be a cinema here.'], 'Hier gab es früher ein Kino.'),
     D('I see your point, but I disagree.', ['I see your point, but I disagree.', 'I see your point but I disagree.'], 'Ich verstehe deinen Standpunkt, aber ich sehe es anders.')

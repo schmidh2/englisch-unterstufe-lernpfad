@@ -106,7 +106,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u12'), {
     S('Ordne die Wörter zu einer Frage.', ['Have', 'you', 'hurt', 'yourself'], 'Have you hurt yourself?', true),
     S('Ordne die Wörter zu einer Frage.', ['What’s', 'the', 'matter', 'with', 'your', 'leg'], 'What’s the matter with your leg?', true),
     H('Oh no! I’ve broken my arm. I fell off my bike.', 'Was ist passiert?', ['Die Person hat sich den Arm gebrochen.', 'Die Person hat sich das Bein gebrochen.', 'Das Fahrrad ist kaputt.', 'Die Person hat Fieber.'], 0, 'broken my arm.'),
-    H('What’s the matter? – I’ve got a terrible headache. – You should drink some water and lie down.', 'Welchen Rat gibt die zweite Person?', ['Wasser trinken und hinlegen', 'zum Zahnarzt gehen', 'Tabletten nehmen', 'laufen gehen'], 0, 'drink water and lie down.'),
+    H('What’s the matter? – I’ve got a terrible headache. – You should drink some water and lie down.', 'Welchen Rat gibt die zweite Person?', ['Wasser trinken und hinlegen', 'gleich zum Zahnarzt gehen', 'Tabletten nehmen', 'laufen gehen'], 0, 'drink water and lie down.'),
     H('She has cut her finger, but she hasn’t seen a doctor yet.', 'Was stimmt?', ['Sie war noch nicht beim Arzt.', 'Sie war beim Arzt.', 'Sie hat sich den Arm verletzt.', 'Sie hat Fieber.'], 0, 'hasn’t seen a doctor yet.'),
     H('My brother has fallen off his skateboard. He has hurt his knee.', 'Was hat er sich verletzt?', ['das Knie', 'den Arm', 'den Kopf', 'den Fuß'], 0, 'hurt his knee.'),
     D('I have broken my arm.', ['I have broken my arm.', 'I’ve broken my arm.'], 'Ich habe mir den Arm gebrochen.'),

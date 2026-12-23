@@ -25,7 +25,7 @@ t.pool.push(
   S('Ordne die Wörter zu einer Frage.', ['Does', 'she', 'wear', 'a', 'dress', 'to', 'school'], 'Does she wear a dress to school?', true),
   S('Ordne die Wörter zu einer Frage.', ['What', 'colour', 'do', 'you', 'like'], 'What colour do you like?', true),
   H('Do you like my new red jumper? – Yes, I do. It’s nice.', 'Du hörst ein Gespräch. Welche Farbe hat der Pullover?', ['rot', 'blau', 'grün', 'gelb'], 0, 'red = rot.'),
-  H('She wears a blue skirt and white socks.', 'Du hörst einen Satz. Was trägt sie?', ['einen blauen Rock und weiße Socken', 'ein blaues Kleid', 'eine weiße Hose', 'blaue Schuhe'], 0, 'skirt = Rock, socks = Socken.'),
+  H('She wears a blue skirt and white socks.', 'Du hörst einen Satz. Was trägt sie?', ['einen blauen Rock und weiße Socken', 'ein blaues Kleid und eine weiße Jacke', 'eine weiße Hose', 'blaue Schuhe'], 0, 'skirt = Rock, socks = Socken.'),
   D('Do you like my jumper?', ['Do you like my jumper?'], 'Do you like my jumper? = Gefällt dir mein Pullover?'),
   D('Does he wear a uniform?', ['Does he wear a uniform?'], 'Does he wear a uniform? = Trägt er eine Uniform?')
 );

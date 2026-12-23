@@ -67,7 +67,7 @@ Object.assign(THEMEN.find(t => t.id === 'en5'), {
     K('Klicke alle Familienmitglieder an.', 'My *mum* and my *uncle* like pizza but my *grandpa* likes fish and chips', 'mum, uncle, grandpa sind Familienmitglieder.'),
     S('Ordne die Wörter zu einem Satz.', ['She', 'has', 'got', 'two', 'brothers'], 'She has got two brothers.', true),
     S('Ordne die Wörter zu einer Frage.', ['Have', 'you', 'got', 'a', 'sister'], 'Have you got a sister?', true),
-    H('I’ve got a brother and a sister.', 'Du hörst einen Satz. Was hat die Person?', ['einen Bruder und eine Schwester', 'zwei Brüder', 'zwei Schwestern', 'einen Bruder'], 0, 'brother = Bruder, sister = Schwester.'),
+    H('I’ve got a brother and a sister.', 'Du hörst einen Satz. Was hat die Person?', ['einen Bruder und eine Schwester', 'zwei Brüder und gar keine Schwester', 'zwei Schwestern', 'einen Bruder'], 0, 'brother = Bruder, sister = Schwester.'),
     H('My grandma hasn’t got a car.', 'Du hörst einen Satz. Was bedeutet er?', ['Meine Oma hat kein Auto.', 'Meine Oma hat ein Auto.', 'Mein Opa hat kein Auto.', 'Meine Tante hat ein Auto.'], 0, 'hasn’t got = hat nicht / hat kein.'),
     D('This is Tom’s sister.', ['This is Tom’s sister.', 'This is Toms sister.'], 'Tom’s sister = Toms Schwester (mit Apostroph und s).'),
     D('She has got a dog.', ['She has got a dog.', 'She’s got a dog.'], 'She has got a dog. = Sie hat einen Hund.')

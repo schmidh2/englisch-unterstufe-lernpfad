@@ -69,7 +69,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u15'), {
     A('Was bedeutet „rare“?', ['selten', 'roh', 'häufig', 'schnell'], 0, 'rare = selten (bei Dingen).'),
     A('Wie sagst du „Ich sammle Münzen“?', ['I collect coins.', 'I collects coins.', 'I am collect coins.', 'I collecting coins.'], 0, 'I collect.'),
     A('Welcher Satz ist richtig?', ['She sorts her stamps twice a week.', 'She sort her stamps twice a week.', 'She sorts her stamps two time a week.', 'She is sorts her stamps twice a week.'], 0, 'she sorts, twice a week.'),
-    A('Wie widersprichst du höflich? „I love horror films.“', ['I don’t. I find them scary.', 'Neither do I.', 'So do I.', 'I do not neither.'], 0, 'I don’t.'),
+    A('Wie widersprichst du höflich? „I love horror films.“', ['I don’t. I find them scary.', 'Neither do I.', 'So do I.', 'I do not neither like it.'], 0, 'I don’t.'),
     A('Welcher Satz ist richtig?', ['My brother collects badges.', 'My brother collect badges.', 'My brother does collects badges.', 'My brother is collects badges.'], 0, 'my brother = he → collects.'),
     A('Was bedeutet „flea market“?', ['Flohmarkt', 'Fischmarkt', 'Supermarkt', 'Blumenmarkt'], 0, 'flea market = Flohmarkt.'),
     Z('So oder Neither?', ['So do / am / can I', 'Neither do / am / can I'], [['I like pizza.', 0], ['I don’t like fish.', 1], ['I’m hungry.', 0], ['I’m not tired.', 1], ['I can swim.', 0], ['I can’t dance.', 1]], 'bejaht → So, verneint → Neither.'),

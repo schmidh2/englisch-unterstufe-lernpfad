@@ -64,7 +64,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u7'), {
     A('Welche Antwort passt auf „Are you going to come?“ (nein)', ['No, I’m not.', 'No, I don’t.', 'No, I won’t going.', 'No, I not.'], 0, 'Kurzantwort mit be.'),
     A('Was bedeutet „invitation“?', ['Einladung', 'Information', 'Investition', 'Imitation'], 0, 'invitation = Einladung.'),
     A('Wie lädst du jemanden ein?', ['Would you like to come to my party?', 'You come to my party!', 'Do you to come to my party?', 'Come you to my party?'], 0, 'Would you like to …?'),
-    A('Wie lehnst du freundlich ab?', ['Sorry, I can’t. I have to study.', 'No, I don’t want.', 'I not come.', 'Never!'], 0, 'Absage mit Grund.'),
+    A('Wie lehnst du freundlich ab?', ['Sorry, I can’t. I have to study.', 'No, I don’t want to, thank you.', 'I not come.', 'Never!'], 0, 'Absage mit Grund.'),
     A('Was bedeutet „I might not go“?', ['Vielleicht gehe ich nicht.', 'Ich darf nicht gehen.', 'Ich will nicht gehen.', 'Ich gehe nicht.'], 0, 'might not = vielleicht nicht.'),
     A('Welcher Satz ist richtig?', ['We’re not going to play football because it’s raining.', 'We don’t going to play football because it’s raining.', 'We’re not going play football because it’s raining.', 'We not going to play football because it’s raining.'], 0, 'be not going to.'),
     A('Wie sagst du „Wie schade!“?', ['What a pity!', 'What a shameless!', 'It’s a pity not.', 'That’s sorry.'], 0, 'What a pity!'),

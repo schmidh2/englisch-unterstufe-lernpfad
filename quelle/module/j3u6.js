@@ -76,7 +76,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u6'), {
     A('Was bedeutet „opposite“?', ['gegenüber', 'neben', 'hinter', 'unter'], 0, 'opposite = gegenüber.'),
     A('Was bedeutet „crowded“?', ['überfüllt', 'leer', 'ruhig', 'weit'], 0, 'crowded = überfüllt.'),
     A('Was bedeutet „tube“ in London?', ['die U-Bahn', 'die Straßenbahn', 'der Bus', 'das Taxi'], 0, 'the Tube.'),
-    A('Wie sprichst du das „th“ in „think“ aus?', ['stimmlos, Zunge zwischen den Zähnen', 'wie „s“', 'wie „d“', 'wie „f“'], 0, '/θ/.'),
+    A('Wie sprichst du das „th“ in „think“ aus?', ['stimmlos, Zunge zwischen den Zähnen', 'wie ein summendes, weiches „s“', 'wie „d“', 'wie „f“'], 0, '/θ/.'),
     Z('who, which oder where?', ['who', 'which', 'where'], [['the girl ___ lives here', 0], ['the teacher ___ helped me', 0], ['the book ___ I read', 1], ['the car ___ is red', 1], ['the café ___ we met', 2], ['the park ___ we played', 2]], 'who / which / where.'),
     Z('Vorschlag oder Reaktion?', ['Vorschlag', 'Reaktion'], [['Let’s go to the museum.', 0], ['How about a boat trip?', 0], ['Good idea!', 1], ['I’d rather not.', 1]], 'Vorschlag / Reaktion.'),
     Z('Ort oder Verkehrsmittel?', ['Ort', 'Verkehrsmittel'], [['museum', 0], ['bridge', 0], ['market', 0], ['tube', 1], ['taxi', 1], ['bus', 1]], 'Ort / Verkehr.'),

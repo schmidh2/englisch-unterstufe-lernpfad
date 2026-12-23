@@ -76,7 +76,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u4'), {
     A('Wie sagst du „bei Weitem der größte“?', ['by far the biggest', 'by far biggest', 'far by the biggest', 'much the biggest'], 0, 'by far the + Superlativ.'),
     A('Was bedeutet „lorry“?', ['Lastwagen', 'Straßenbahn', 'Fähre', 'Traktor'], 0, 'lorry = Lastwagen.'),
     A('Was bedeutet „reliable“?', ['zuverlässig', 'bequem', 'laut', 'teuer'], 0, 'reliable = zuverlässig.'),
-    A('Was gehört nicht in eine Spielekritik?', ['eine Wegbeschreibung', 'der Ablauf', 'die Meinung', 'die Bewertung'], 0, 'Wegbeschreibung.'),
+    A('Was gehört nicht in eine Spielekritik?', ['eine Wegbeschreibung', 'der genaue Spielablauf', 'die Meinung', 'die Bewertung'], 0, 'Wegbeschreibung.'),
     A('In welcher Zeit erklärst du, wie ein Spiel abläuft?', ['Present Simple', 'Past Perfect', 'Future', 'Past Continuous'], 0, 'Ablauf im Present Simple.'),
     Z('Wie steigerst du?', ['-er / -est', 'more / most', 'unregelmäßig'], [['fast', 0], ['cheap', 0], ['expensive', 1], ['comfortable', 1], ['good', 2], ['bad', 2]], 'Steigerungsregeln.'),
     Z('Welche Form passt?', ['richtig', 'falsch'], [['much bigger', 0], ['much more big', 1], ['as fast as', 0], ['as faster as', 1], ['the most tall', 1], ['the tallest', 0]], 'richtig / falsch.'),

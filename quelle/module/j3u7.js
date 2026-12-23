@@ -57,7 +57,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u7'), {
     ['Poor you!', 'Du Armer / Du Arme!'], ['Dear Editor,', 'Sehr geehrte Redaktion,'], ['In my opinion, …', 'Meiner Meinung nach …'], ['I am writing about …', 'Ich schreibe wegen …']
   ],
   pool: [
-    A('Wie bildest du das Present Perfect?', ['have / has + Past Participle', 'was / were + -ing', 'did + Grundform', 'will + Grundform'], 0, 'have / has + Participle.'),
+    A('Wie bildest du das Present Perfect?', ['have / has + Past Participle', 'was / were + Verb mit -ing', 'did + Grundform', 'will + Grundform'], 0, 'have / has + Participle.'),
     A('Welcher Satz ist richtig?', ['I have lived here for five years.', 'I live here for five years.', 'I have lived here since five years.', 'I am living here for five years.'], 0, 'for + Present Perfect.'),
     A('Welcher Satz ist richtig?', ['She has lived here since 2020.', 'She has lived here for 2020.', 'She lives here since 2020.', 'She live here since 2020.'], 0, 'since + Zeitpunkt.'),
     A('Welcher Satz ist richtig?', ['How long have you known her?', 'How long do you know her?', 'How long did you known her?', 'How long are you knowing her?'], 0, 'How long have you known …?'),
@@ -69,9 +69,9 @@ Object.assign(THEMEN.find(t => t.id === 'j3u7'), {
     A('Wie heißt das Past Participle von „see“?', ['seen', 'saw', 'seed', 'sawn'], 0, 'see – saw – seen.'),
     A('Wie heißt das Past Participle von „be“?', ['been', 'was', 'being', 'were'], 0, 'be – was – been.'),
     A('Was bedeutet „Get well soon!“', ['Gute Besserung!', 'Bis bald!', 'Alles Gute!', 'Viel Glück!'], 0, 'Get well soon.'),
-    A('Wie zeigst du Mitgefühl?', ['I’m sorry to hear that.', 'That’s funny.', 'Who cares?', 'Not my problem.'], 0, 'Mitgefühl.'),
+    A('Wie zeigst du Mitgefühl?', ['I’m sorry to hear that.', 'That’s funny.', 'Who cares?', 'That is not my problem.'], 0, 'Mitgefühl.'),
     A('Wie beginnst du einen Brief an die Redaktion?', ['Dear Editor,', 'Hi mate!', 'Hey there,', 'Yo,'], 0, 'formell.'),
-    A('Wie schließt du einen formellen Brief mit „Dear Editor“?', ['Yours faithfully,', 'See you!', 'Bye bye,', 'Love,'], 0, 'Yours faithfully.'),
+    A('Wie schließt du einen formellen Brief mit „Dear Editor“?', ['Yours faithfully,', 'See you!', 'Bye bye,', 'Lots of love,'], 0, 'Yours faithfully.'),
     Z('for oder since?', ['for', 'since'], [['three years', 0], ['a week', 0], ['a long time', 0], ['Monday', 1], ['2020', 1], ['last summer', 1]], 'for = Dauer, since = Zeitpunkt.'),
     Z('Present Perfect oder Past Simple?', ['Present Perfect', 'Past Simple'], [['I have lived here for five years.', 0], ['I lived there in 2019.', 1], ['She has been ill since Monday.', 0], ['She was ill last week.', 1], ['We’ve known each other for ages.', 0], ['We met two years ago.', 1]], 'bis jetzt / abgeschlossen.'),
     Z('Welches Past Participle?', ['regelmäßig (-ed)', 'unregelmäßig'], [['lived', 0], ['worked', 0], ['played', 0], ['known', 1], ['been', 1], ['seen', 1]], 'regelmäßig / unregelmäßig.'),

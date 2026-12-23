@@ -70,7 +70,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u11'), {
     A('Wie schreibt man die -ing-Form von „dig“?', ['digging', 'diging', 'digeing', 'digking'], 0, 'Kurzer Vokal: g verdoppeln.'),
     A('Was bedeutet „watering can“?', ['Gießkanne', 'Wasserhahn', 'Regentonne', 'Gartenschlauch'], 0, 'watering can = Gießkanne.'),
     A('Was bedeutet „soil“?', ['Erde', 'Samen', 'Wurzel', 'Blatt'], 0, 'soil = Erde.'),
-    A('Womit beginnt ein Zwischenbericht gut?', ['We’ve been working on our project for nine weeks.', 'To whom it may concern', 'Once upon a time', 'Yours faithfully'], 0, 'Zuerst sagen, was schon länger läuft.'),
+    A('Womit beginnt ein Zwischenbericht gut?', ['We’ve been working on our project for nine weeks.', 'To whom it may concern, I am writing to complain.', 'Once upon a time', 'Yours faithfully'], 0, 'Zuerst sagen, was schon länger läuft.'),
     A('Was gehört nicht in einen Zwischenbericht?', ['eine erfundene Gruselgeschichte', 'was fertig ist', 'was gerade läuft', 'was als Nächstes kommt'], 0, 'Ein Bericht bleibt bei der Sache.'),
     A('Was bedeutet „give up“?', ['aufgeben', 'verschenken', 'aufstehen', 'weitermachen'], 0, 'give up = aufgeben.'),
     Z('Dauer oder Ergebnis?', ['Dauer (Continuous)', 'Ergebnis (Present Perfect)'], [['I’ve been waiting for an hour.', 0], ['I’ve found my keys.', 1], ['She’s been learning English since 2022.', 0], ['She’s learned 500 words.', 1], ['We’ve been walking all day.', 0], ['We’ve walked 20 kilometres.', 1]], 'Dauer / Ergebnis.'),

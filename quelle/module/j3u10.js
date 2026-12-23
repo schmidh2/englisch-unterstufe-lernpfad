@@ -74,7 +74,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u10'), {
     A('Wie heißt „üben“ auf Englisch?', ['practise', 'produce', 'promise', 'prepare'], 0, 'practise.'),
     A('Wie sagst du „Anfänger durften das Trampolin nicht benutzen“?', ['Beginners weren’t allowed to use the trampoline.', 'Beginners couldn’t allowed use the trampoline.', 'Beginners didn’t allowed to use the trampoline.', 'Beginners weren’t allowing to use the trampoline.'], 0, 'weren’t allowed to.'),
     A('Wie sagst du „Er schaffte es, drei Bälle zu jonglieren“ (einmal gelungen)?', ['He was able to juggle three balls.', 'He was able juggle three balls.', 'He can juggle three balls.', 'He were able to juggle three balls.'], 0, 'was able to + Grundform.'),
-    A('Was gehört in einen Flyer?', ['Überschrift und kurze Infos', 'ein langer Aufsatz', 'eine Rechnung', 'ein Gedicht'], 0, 'kurz, auffällig.'),
+    A('Was gehört in einen Flyer?', ['Überschrift und kurze Infos', 'ein sehr langer Aufsatz', 'eine Rechnung', 'ein Gedicht'], 0, 'kurz, auffällig.'),
     A('Welche Zeitform zeigt „bis jetzt“?', ['has been able to', 'was able to', 'will be able to', 'could'], 0, 'Present Perfect.'),
     A('Welcher Satz spricht über die Zukunft?', ['I will be able to juggle.', 'I was able to juggle.', 'I could juggle.', 'I have been able to juggle.'], 0, 'will be able to.'),
     Z('could oder was able to?', ['could (allgemein)', 'was able to (einmalig)'], [['I ___ swim at five.', 0], ['I ___ win the race yesterday.', 1], ['She ___ read at four.', 0], ['She ___ solve the puzzle after an hour.', 1]], 'allgemein / einmalig.'),

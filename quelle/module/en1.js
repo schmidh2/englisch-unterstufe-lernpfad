@@ -50,7 +50,7 @@ Object.assign(THEMEN.find(t => t.id === 'en1'), {
     A('Welche Form von „be“ passt zu „I“?', ['am', 'is', 'are', 'be'], 0, 'I am. Kurzform: I’m.'),
     A('Welche Form passt: „She ___ my friend.“', ['is', 'am', 'are', 'be'], 0, 'he / she / it → is.'),
     A('Welche Form passt: „We ___ from Austria.“', ['are', 'is', 'am', 'be'], 0, 'we / you / they → are.'),
-    A('Was bedeutet „you“?', ['du, ihr und Sie', 'nur du', 'nur ihr', 'nur Sie'], 0, 'Im Englischen gibt es nur ein Wort: you.'),
+    A('Was bedeutet „you“?', ['du, ihr und Sie', 'nur du', 'ausschließlich ihr', 'nur Sie'], 0, 'Im Englischen gibt es nur ein Wort: you.'),
     A('Wie fragst du „Bist du aus Wien?“', ['Are you from Vienna?', 'You are from Vienna?', 'Do you from Vienna?', 'Is you from Vienna?'], 0, 'Bei der Frage steht be am Anfang: Are you …?'),
     A('Welche Antwort ist richtig? „Is he your brother?“', ['No, he isn’t.', 'No, he not.', 'No, he doesn’t.', 'No, he aren’t.'], 0, 'Kurzantwort mit dem gleichen Verb: No, he isn’t.'),
     A('Wie sagst du „Ich bin nicht müde“?', ['I’m not tired.', 'I not am tired.', 'I am no tired.', 'I don’t tired.'], 0, 'be + not: I am not / I’m not.'),

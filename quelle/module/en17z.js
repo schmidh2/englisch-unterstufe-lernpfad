@@ -26,7 +26,7 @@ t.pool.push(
   S('Ordne die Wörter zu einem Satz.', ['She', 'is', 'going', 'to', 'play', 'football', 'tomorrow'], 'She is going to play football tomorrow.', true),
   S('Ordne die Wörter zu einer Frage.', ['Are', 'you', 'going', 'to', 'visit', 'your', 'grandma'], 'Are you going to visit your grandma?', true),
   H('Look at the sky! It’s going to rain.', 'Du hörst einen Satz. Was passiert gleich?', ['Es regnet gleich.', 'Es schneit.', 'Die Sonne scheint.', 'Es ist neblig.'], 0, 'going to rain = wird regnen.'),
-  H('At the weekend I’m going to visit my grandparents and we’re going to cook together.', 'Du hörst einen Satz. Was haben sie vor?', ['die Großeltern besuchen und zusammen kochen', 'schwimmen gehen', 'ins Kino gehen', 'zu Hause bleiben'], 0, 'visit my grandparents + cook together.'),
+  H('At the weekend I’m going to visit my grandparents and we’re going to cook together.', 'Du hörst einen Satz. Was haben sie vor?', ['die Großeltern besuchen und zusammen kochen', 'ins Schwimmbad gehen und dort ein Eis essen', 'ins Kino gehen', 'zu Hause bleiben'], 0, 'visit my grandparents + cook together.'),
   D('I’m going to buy a new bike.', ['I’m going to buy a new bike.', 'I am going to buy a new bike.'], 'I’m going to buy a new bike. = Ich werde ein neues Fahrrad kaufen.'),
   D('What are you going to do tomorrow?', ['What are you going to do tomorrow?'], 'What are you going to do tomorrow? = Was wirst du morgen tun?')
 );

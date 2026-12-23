@@ -6,7 +6,7 @@ t.inhalt.push({ h: 'Hilfsverben: warum „can“ so einfach ist (und worauf du a
   <p><b>Stolpersteine:</b> (1) <i>I can swimming</i> ist falsch, nach can steht die Grundform. (2) Bei Sport gilt: <i>play</i> (Ball), <i>do</i> (Judo, Yoga), <i>go</i> (swimming). (3) <i>I like to swim</i> und <i>I like swimming</i> sind beide richtig; auf dieser Seite steht meist die -ing-Form.</p>` });
 t.pool.push(
   A('Welcher Satz ist richtig?', ['Can she play the drums?', 'Does she can play the drums?', 'Can she plays the drums?', 'Is she can play the drums?'], 0, 'can: Frage ohne do, Grundform.'),
-  A('Wie bittest du höflich um Hilfe?', ['Can you help me, please?', 'You help me!', 'Do you can help?', 'Help me you can!'], 0, 'Can you …, please?'),
+  A('Wie bittest du höflich um Hilfe?', ['Can you help me, please?', 'You help me!', 'Do you can help me, please?', 'Help me you can!'], 0, 'Can you …, please?'),
   A('Wie sagst du „Ich kann noch nicht schwimmen“?', ['I can’t swim yet.', 'I can’t swim already.', 'I not can swim yet.', 'I don’t can swim yet.'], 0, 'yet = noch (nicht).'),
   A('Welches Verb passt: „We ___ yoga on Wednesdays.“', ['do', 'play', 'go', 'have to'], 0, 'do yoga.'),
   A('Welches Verb passt: „She ___ chess every day.“', ['plays', 'does', 'goes', 'makes'], 0, 'play chess.'),

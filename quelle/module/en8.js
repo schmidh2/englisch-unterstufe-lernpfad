@@ -60,7 +60,7 @@ Object.assign(THEMEN.find(t => t.id === 'en8'), {
     S('Ordne die Wörter zu einem Satz.', ['She', 'goes', 'to', 'school', 'by', 'bus'], 'She goes to school by bus.', true),
     S('Ordne die Wörter zu einem Satz.', ['I', 'do', 'my', 'homework', 'after', 'lunch'], 'I do my homework after lunch.', true),
     H('My brother gets up at six and has breakfast at half past six.', 'Du hörst einen Satz. Was macht der Bruder um sechs?', ['Er steht auf.', 'Er frühstückt.', 'Er geht zur Schule.', 'Er geht ins Bett.'], 0, 'gets up at six = steht um sechs auf.'),
-    H('She watches TV and plays computer games.', 'Du hörst einen Satz. Was macht sie?', ['fernsehen und Computerspiele spielen', 'lesen und schreiben', 'schwimmen und tanzen', 'kochen und putzen'], 0, 'watches TV = sieht fern, plays computer games = spielt Computerspiele.'),
+    H('She watches TV and plays computer games.', 'Du hörst einen Satz. Was macht sie?', ['fernsehen und Computerspiele spielen', 'lesen und schreiben', 'schwimmen und tanzen', 'in der Küche kochen und danach putzen'], 0, 'watches TV = sieht fern, plays computer games = spielt Computerspiele.'),
     D('She goes to school by bus.', ['She goes to school by bus.'], 'She goes to school by bus. = Sie fährt mit dem Bus zur Schule.'),
     D('He plays football on Saturdays.', ['He plays football on Saturdays.'], 'He plays football on Saturdays. = Er spielt samstags Fußball.')
   ]

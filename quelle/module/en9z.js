@@ -8,7 +8,7 @@ t.pool.push(
   A('Wie sagst du „Er trinkt keinen Tee“?', ['He doesn’t drink tea.', 'He don’t drink tea.', 'He doesn’t drinks tea.', 'He not drinks tea.'], 0, 'doesn’t + Grundform.'),
   A('Wie sagst du „Ich esse nie Fisch“?', ['I never eat fish.', 'I don’t never eat fish.', 'I eat never fish.', 'Never I eat fish.'], 0, 'never steht vor dem Verb und verneint schon.'),
   A('Welcher Satz ist richtig?', ['I have breakfast at seven.', 'I have the breakfast at seven.', 'I have a breakfast at seven.', 'I eat the breakfast at seven.'], 0, 'Mahlzeiten haben keinen Artikel.'),
-  A('Wie bestellst du ein Glas Wasser höflich?', ['Can I have a glass of water, please?', 'Water!', 'I want water.', 'Give water.'], 0, 'Can I have … please?'),
+  A('Wie bestellst du ein Glas Wasser höflich?', ['Can I have a glass of water, please?', 'Water!', 'I want a glass of water, and quickly.', 'Give water.'], 0, 'Can I have … please?'),
   A('Wie sagst du „Wie viel kostet das?“', ['How much is it?', 'How many is it?', 'How much it is?', 'What cost it?'], 0, 'How much is it?'),
   A('Welches Wort passt: „We haven’t got ___ milk.“', ['any', 'some', 'a', 'an'], 0, 'Verneinung: any.'),
   A('Welches Wort passt: „Can I have ___ bread, please?“', ['some', 'any', 'a', 'many'], 0, 'Bitte / Angebot: some.'),

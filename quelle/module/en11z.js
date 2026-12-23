@@ -23,7 +23,7 @@ t.pool.push(
   K('Klicke alle Objektpronomen an.', 'She loves *me* and he loves *her* and we love *them* and they love *us*', 'me, her, them, us.'),
   S('Ordne die Wörter zu einer Frage.', ['Where', 'does', 'your', 'dog', 'sleep'], 'Where does your dog sleep?', true),
   S('Ordne die Wörter zu einem Satz.', ['My', 'cat', 'sleeps', 'under', 'the', 'bed'], 'My cat sleeps under the bed.', true),
-  H('I’ve got two hamsters. They live in a big cage.', 'Du hörst einen Satz. Wo wohnen die Hamster?', ['in einem großen Käfig', 'im Garten', 'im Bett', 'in der Schule'], 0, 'big cage = großer Käfig.'),
+  H('I’ve got two hamsters. They live in a big cage.', 'Du hörst einen Satz. Wo wohnen die Hamster?', ['in einem großen Käfig', 'im Garten hinterm Haus', 'im Bett', 'in der Schule'], 0, 'big cage = großer Käfig.'),
   H('How often do you feed your cat? – Twice a day.', 'Du hörst ein Gespräch. Wie oft wird die Katze gefüttert?', ['zweimal am Tag', 'einmal am Tag', 'dreimal am Tag', 'nie'], 0, 'twice a day = zweimal am Tag.'),
   D('How often do you walk the dog?', ['How often do you walk the dog?'], 'How often do you walk the dog? = Wie oft gehst du mit dem Hund spazieren?'),
   D('Where does your rabbit sleep?', ['Where does your rabbit sleep?'], 'Where does your rabbit sleep? = Wo schläft dein Kaninchen?')

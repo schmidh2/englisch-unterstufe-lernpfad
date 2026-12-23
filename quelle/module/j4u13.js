@@ -79,7 +79,7 @@ Object.assign(THEMEN.find(t => t.id === 'j4u13'), {
     A('Welcher Satz ist richtig?', ['I’m going to visit my cousins.', 'I’m going to visiting my cousins.', 'I’m going visit my cousins.', 'I go to visit my cousins.'], 0, 'going to + Grundform.'),
     A('Welcher Satz zeigt etwas fest Vereinbartes?', ['We’re meeting at the park on Friday.', 'We might meet at the park.', 'We meet at the park someday.', 'We met at the park.'], 0, 'Present Progressive.'),
     A('Wie sagst du „Ich kann es kaum erwarten“?', ['I can’t wait.', 'I can wait not.', 'I can’t waiting.', 'I don’t can wait.'], 0, 'I can’t wait.'),
-    A('Wie schließt du einen Blogeintrag?', ['What about you? Tell me in the comments!', 'Yours faithfully.', 'That’s all I have to say.', 'Goodbye forever.'], 0, 'Leser einladen.'),
+    A('Wie schließt du einen Blogeintrag?', ['What about you? Tell me in the comments!', 'Yours faithfully.', 'That’s all I have to say about it, bye.', 'Goodbye forever.'], 0, 'Leser einladen.'),
     A('Wie schreibst du richtig?', ['helpful', 'helpfull', 'helpfulle', 'helppful'], 0, 'nur ein l.'),
     Z('Vorsilbe: Welche Bedeutung?', ['nicht', 'noch einmal', 'falsch'], [['unfair', 0], ['disagree', 0], ['impossible', 0], ['rewrite', 1], ['rebuild', 1], ['misspell', 2]], 'un-, dis-, im- = nicht; re- = noch einmal; mis- = falsch.'),
     Z('Nachsilbe: Welche Wortart?', ['Adjektiv', 'Nomen', 'Adverb'], [['helpful', 0], ['careless', 0], ['kindness', 1], ['movement', 1], ['quickly', 2], ['carefully', 2]], '-ful, -less Adjektiv; -ness, -ment Nomen; -ly Adverb.'),

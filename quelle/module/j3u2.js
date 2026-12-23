@@ -68,7 +68,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u2'), {
     A('Was bedeutet „mishap“?', ['Missgeschick', 'Unglücksfall mit Verletzten', 'Ereignis', 'Zeugnis'], 0, 'mishap = kleines Missgeschick.'),
     A('Was bedeutet „suddenly“?', ['plötzlich', 'langsam', 'zufrieden', 'hoffentlich'], 0, 'suddenly = plötzlich.'),
     A('Was bedeutet „trip over something“?', ['über etwas stolpern', 'über etwas reden', 'eine Reise machen', 'etwas umdrehen'], 0, 'trip over = stolpern über.'),
-    A('Wie sprichst du „vest“ aus?', ['mit Zähnen auf der Unterlippe (/v/)', 'mit runden Lippen (/w/)', 'wie „f“', 'wie „b“'], 0, '/v/: Zähne an der Unterlippe.'),
+    A('Wie sprichst du „vest“ aus?', ['mit Zähnen auf der Unterlippe (/v/)', 'mit rund geformten Lippen (/w/)', 'wie „f“', 'wie „b“'], 0, '/v/: Zähne an der Unterlippe.'),
     Z('Past Continuous oder Past Simple?', ['Past Continuous', 'Past Simple'], [['was walking', 0], ['saw', 1], ['were playing', 0], ['rang', 1], ['was raining', 0], ['arrived', 1]], 'was / were + -ing = Continuous.'),
     Z('Welche Verbindung passt?', ['when (Unterbrechung)', 'while (gleichzeitig)'], [['I was cooking ___ the phone rang.', 0], ['___ I was cooking, Dad was reading.', 1], ['She was sleeping ___ the alarm went off.', 0], ['___ they were playing, we were watching.', 1]], 'when / while.'),
     Z('Zeit oder Missgeschick?', ['Zeitangabe', 'Missgeschick'], [['at that moment', 0], ['at six o’clock', 0], ['all afternoon', 0], ['spill the milk', 1], ['slip on the ice', 1], ['knock over a vase', 1]], 'Zeit / Panne.'),

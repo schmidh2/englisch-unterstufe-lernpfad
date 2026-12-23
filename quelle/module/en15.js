@@ -66,7 +66,7 @@ Object.assign(THEMEN.find(t => t.id === 'en15'), {
     S('Ordne die Wörter zu einem Satz.', ['She', 'visited', 'her', 'grandma', 'last', 'week'], 'She visited her grandma last week.', true),
     S('Ordne die Wörter zu einem Satz.', ['We', 'played', 'games', 'and', 'watched', 'TV'], 'We played games and watched TV.', true),
     H('Yesterday I cleaned my room and played football.', 'Du hörst einen Satz. Was hat die Person zuerst gemacht?', ['das Zimmer aufgeräumt', 'Fußball gespielt', 'ferngesehen', 'Hausübung gemacht'], 0, 'cleaned my room = Zimmer aufgeräumt.'),
-    H('I wanted to play but it rained.', 'Du hörst einen Satz. Was passierte?', ['Es regnete, deshalb konnte er nicht spielen.', 'Er spielte trotz Regens.', 'Er blieb im Bett.', 'Er ging einkaufen.'], 0, 'wanted to play = wollte spielen, but it rained = aber es regnete.'),
+    H('I wanted to play but it rained.', 'Du hörst einen Satz. Was passierte?', ['Es regnete, deshalb konnte er nicht spielen.', 'Er spielte draußen, obwohl es stark regnete.', 'Er blieb im Bett.', 'Er ging einkaufen.'], 0, 'wanted to play = wollte spielen, but it rained = aber es regnete.'),
     D('We watched a film yesterday.', ['We watched a film yesterday.'], 'We watched a film yesterday. = Wir haben gestern einen Film gesehen.'),
     D('I studied for the test.', ['I studied for the test.'], 'I studied for the test. = Ich habe für den Test gelernt.')
   ]

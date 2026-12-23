@@ -59,7 +59,7 @@ Object.assign(THEMEN.find(t => t.id === 'en9'), {
     A('Welches Wort passt: „There is ___ milk in the fridge.“', ['some', 'a', 'an', 'two'], 0, 'milk ist nicht zählbar: some milk.'),
     A('Wo steht „always“ richtig?', ['I always eat breakfast.', 'I eat always breakfast.', 'Always I eat breakfast.', 'I eat breakfast always.'], 0, 'Vor dem Verb: I always eat.'),
     A('Wo steht „never“ richtig?', ['She is never late.', 'She never is late.', 'She is late never.', 'Never she is late.'], 0, 'Nach be: is never.'),
-    A('Wie bestellst du höflich?', ['I’d like a sandwich, please.', 'I want sandwich.', 'Give me a sandwich.', 'A sandwich!'], 0, 'I’d like … ist höflich.'),
+    A('Wie bestellst du höflich?', ['I’d like a sandwich, please.', 'I want sandwich.', 'Give me a sandwich, quickly.', 'A sandwich!'], 0, 'I’d like … ist höflich.'),
     Z('Ordne zu: Zählbar oder nicht zählbar?', ['zählbar', 'nicht zählbar'], [['apple', 0], ['milk', 1], ['egg', 0], ['bread', 1], ['sandwich', 0], ['rice', 1]], 'milk, bread, rice kann man nicht zählen.'),
     Z('Ordne zu: Wie oft?', ['sehr oft', 'nicht so oft', 'nie'], [['always', 0], ['sometimes', 1], ['never', 2], ['usually', 0], ['often', 0]], 'always, usually, often = sehr oft bis oft; sometimes = manchmal; never = nie.'),
     L('I ___ like carrots. (nicht)', ['don’t', 'do not'], 'I don’t like carrots.', 'Setze die Verneinung ein.'),

@@ -70,7 +70,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u13'), {
     A('Wie sagst du „Du solltest besser …“?', ['You’d better …', 'You better would …', 'You had to better …', 'You should better to …'], 0, 'had better.'),
     A('Wie sagst du „Es kommt darauf an“?', ['It depends.', 'It comes on.', 'It goes on.', 'It stands on.'], 0, 'It depends.'),
     A('Was bedeutet „on the one hand“?', ['einerseits', 'andererseits', 'außerdem', 'zuletzt'], 0, 'einerseits.'),
-    A('Was bedeutet „dilemma“?', ['schwierige Wahl, bei der beides Nachteile hat', 'ein Fehler', 'ein Geheimnis', 'ein Urteil'], 0, 'Dilemma.'),
+    A('Was bedeutet „dilemma“?', ['schwierige Wahl, bei der beides Nachteile hat', 'ein Fehler, den man leicht ausbessern kann', 'ein Geheimnis', 'ein Urteil'], 0, 'Dilemma.'),
     A('Was bedeutet „regret“?', ['bereuen', 'erinnern', 'verlieren', 'sich ärgern'], 0, 'regret = bereuen.'),
     A('Was bedeutet „consequence“?', ['Folge', 'Reihenfolge', 'Konsequenz im Satz', 'Entscheidung'], 0, 'consequence = Folge.'),
     A('Welche Antwort passt zu „Would you tell the teacher?“', ['Yes, I would.', 'Yes, I will.', 'Yes, I do.', 'Yes, I am.'], 0, 'Kurzantwort would.'),
@@ -102,7 +102,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u13'), {
     S('Ordne die Wörter zu einem Satz.', ['It', 'depends', 'on', 'the', 'situation'], 'It depends on the situation.', true),
     H('If I found 50 euros, I would take it to the police. On the one hand, I could use the money. On the other hand, someone has lost it.', 'Was würde die Person tun?', ['das Geld zur Polizei bringen', 'das Geld behalten', 'das Geld ausgeben', 'das Geld verstecken'], 0, 'police.'),
     H('I have a problem. Max told me a secret, but now Anna is asking me about it. – If I were you, I wouldn’t tell her.', 'Was rät die zweite Person?', ['nichts zu verraten', 'alles zu erzählen', 'wegzulaufen', 'zu lügen'], 0, 'don’t tell.'),
-    H('Hi Anna! Sorry, I can’t tell you. If I told you, I would break my promise.', 'Warum erzählt die Person nichts?', ['Sie würde ein Versprechen brechen.', 'Sie hat es vergessen.', 'Sie ist müde.', 'Sie kennt es nicht.'], 0, 'break promise.'),
+    H('Hi Anna! Sorry, I can’t tell you. If I told you, I would break my promise.', 'Warum erzählt die Person nichts?', ['Sie würde ein Versprechen brechen.', 'Sie hat die Sache völlig vergessen.', 'Sie ist müde.', 'Sie kennt es nicht.'], 0, 'break promise.'),
     D('If I had a pet, I would walk it every day.', ['If I had a pet, I would walk it every day.', 'If I had a pet I would walk it every day.'], 'Wenn ich ein Haustier hätte, würde ich täglich mit ihm gehen.'),
     D('If I were you, I would talk to her.', ['If I were you, I would talk to her.', 'If I were you I would talk to her.'], 'An deiner Stelle würde ich mit ihr reden.'),
     D('What would you do?', ['What would you do?'], 'Was würdest du tun?')

@@ -9,7 +9,7 @@ t.pool.push(
   A('Wie sagst du „Bis bald!“?', ['See you!', 'Thank you!', 'Excuse me!', 'Please!'], 0, 'See you! = Bis bald!'),
   A('Was sagst du, wenn du jemanden ansprechen willst?', ['Excuse me.', 'Goodbye.', 'You’re welcome.', 'Pardon?'], 0, 'Excuse me. = Entschuldigung (um etwas zu fragen).'),
   A('Wie sagst du „Gern geschehen“?', ['You’re welcome.', 'Thank you.', 'Please.', 'Sorry.'], 0, 'You’re welcome. antwortet auf Thank you.'),
-  A('Welcher Laut steht am Anfang von „think“?', ['th (Zunge zwischen den Zähnen)', 's', 'f', 't'], 0, 'th wird mit der Zungenspitze zwischen den Zähnen gesprochen.'),
+  A('Welcher Laut steht am Anfang von „think“?', ['th (Zunge zwischen den Zähnen)', 's (scharfes Zischen am Gaumen)', 'f', 't'], 0, 'th wird mit der Zungenspitze zwischen den Zähnen gesprochen.'),
   Z('Ordne zu: sh oder ch?', ['sh („sch“)', 'ch („tsch“)'], [['shop', 0], ['chair', 1], ['fish', 0], ['lunch', 1], ['shoe', 0], ['cheese', 1]], 'sh = „sch“, ch = „tsch“.'),
   Z('Ordne zu: Höflichkeitswort oder Gruß?', ['Höflichkeitswort', 'Gruß'], [['please', 0], ['hello', 1], ['thanks', 0], ['hi', 1], ['sorry', 0], ['bye', 1]], 'please, thanks, sorry sind höflich; hello, hi, bye sind Grüße.'),
   L('Good ___ ! (vor dem Schlafen: Gute Nacht)', ['night', 'Night'], 'Good night. sagst du nur vor dem Schlafen.', 'Setze das fehlende Wort ein.'),

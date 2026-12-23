@@ -70,7 +70,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u9'), {
     A('Was bedeutet „starter“?', ['Vorspeise', 'Hauptgericht', 'Nachspeise', 'Getränk'], 0, 'starter = Vorspeise.'),
     A('Was bedeutet „main course“?', ['Hauptgericht', 'Vorspeise', 'Nachspeise', 'Beilage'], 0, 'main course = Hauptgericht.'),
     A('Was bedeutet „dessert“?', ['Nachspeise', 'Wüste', 'Vorspeise', 'Getränk'], 0, 'dessert = Nachspeise, desert = Wüste.'),
-    A('Welcher Satz ist höflich?', ['Could we have the menu, please?', 'Menu now!', 'Give us menu.', 'We want menu.'], 0, 'Could we have …, please?'),
+    A('Welcher Satz ist höflich?', ['Could we have the menu, please?', 'Menu now!', 'Give us menu.', 'We want the menu, hurry up, now.'], 0, 'Could we have …, please?'),
     A('Wie sagst du „Eigentlich nehme ich lieber den Fisch“?', ['Actually, I’d rather have the fish.', 'Real, I take fish.', 'In fact I am liking fish.', 'Actually I would have more the fish.'], 0, 'I’d rather have …'),
     A('Welche Antwort passt auf „Would you like some more rice?“', ['Yes, please.', 'Yes, I do.', 'Yes, I would like.', 'Yes, I like.'], 0, 'Yes, please.'),
     A('Was bedeutet „vegetarian“?', ['vegetarisch', 'Gemüse', 'Fleisch', 'Obst'], 0, 'vegetarian = vegetarisch.'),

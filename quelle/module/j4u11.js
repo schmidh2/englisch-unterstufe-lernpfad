@@ -105,7 +105,7 @@ Object.assign(THEMEN.find(t => t.id === 'j4u11'), {
     S('Ordne die Wörter zu einem Satz.', ['It', 'is', 'about', 'two', 'sisters'], 'It is about two sisters.', true),
     S('Ordne die Wörter zu einem Satz.', ['I', 'can', 'really', 'recommend', 'this', 'podcast'], 'I can really recommend this podcast.', true),
     H('He looked at himself in the mirror and laughed. – What’s so funny? – I cut my hair myself.', 'Was machte die Person selbst?', ['die Haare schneiden', 'einen Podcast aufnehmen', 'einen Kuchen backen', 'ein Bild malen'], 0, 'I cut my hair myself.'),
-    H('What are you listening to? – It’s called Seven Odd Socks. It’s about lost things. I couldn’t stop listening.', 'Was gefiel der Person am Podcast?', ['Er war so spannend, dass sie nicht aufhören konnte.', 'Er war sehr kurz.', 'Er war langweilig.', 'Er war auf Deutsch.'], 0, 'couldn’t stop listening.'),
+    H('What are you listening to? – It’s called Seven Odd Socks. It’s about lost things. I couldn’t stop listening.', 'Was gefiel der Person am Podcast?', ['Er war so spannend, dass sie nicht aufhören konnte.', 'Er war sehr kurz.', 'Er war langweilig.', 'Er war auf Deutsch und deshalb leicht zu verstehen.'], 0, 'couldn’t stop listening.'),
     H('If you like comedy, you’ll love this podcast. I give it four out of five stars.', 'Wie bewertet die Person den Podcast?', ['vier von fünf Sternen', 'drei von fünf Sternen', 'fünf von fünf Sternen', 'zwei von fünf Sternen'], 0, 'four out of five.'),
     D('She made the cake herself.', ['She made the cake herself.'], 'Sie hat den Kuchen selbst gemacht.'),
     D('I couldn’t stop listening.', ['I couldn’t stop listening.', 'I could not stop listening.'], 'Ich konnte nicht aufhören zuzuhören.'),

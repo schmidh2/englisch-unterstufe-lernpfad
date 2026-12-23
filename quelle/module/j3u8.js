@@ -98,7 +98,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u8'), {
     S('Ordne die Wörter zu einem Satz.', ['It', 'is', 'made', 'of', 'plastic', 'and', 'metal'], 'It is made of plastic and metal.', true),
     S('Ordne die Wörter zu einem Satz.', ['It', 'has', 'worked', 'perfectly', 'since', 'Saturday'], 'It has worked perfectly since Saturday.', true),
     H('Nora found a radio in the attic last month. She has cleaned it, and now it works again.', 'Was fand Nora?', ['ein Radio', 'eine Lampe', 'einen Koffer', 'eine Kamera'], 0, 'a radio.'),
-    H('It’s an old coffee grinder. It’s made of wood and metal. You turn the handle, so you never need electricity.', 'Wie funktioniert das Gerät?', ['Man dreht an der Kurbel.', 'mit Batterien', 'mit Strom', 'mit Wasser'], 0, 'turn the handle.'),
+    H('It’s an old coffee grinder. It’s made of wood and metal. You turn the handle, so you never need electricity.', 'Wie funktioniert das Gerät?', ['Man dreht an der Kurbel.', 'mit Batterien', 'mit Strom', 'mit Wasser aus der Leitung'], 0, 'turn the handle.'),
     H('Have you ever used a sewing machine? – Yes, I have. I used one at school last year. – Cool! – It was great.', 'Wo benutzte die Person die Nähmaschine?', ['in der Schule', 'zu Hause', 'im Museum', 'im Urlaub'], 0, 'at school.'),
     D('Grandpa bought this radio in 1968.', ['Grandpa bought this radio in 1968.'], 'Opa kaufte dieses Radio 1968.'),
     D('Have you ever used a sewing machine?', ['Have you ever used a sewing machine?'], 'Hast du jemals eine Nähmaschine benutzt?'),

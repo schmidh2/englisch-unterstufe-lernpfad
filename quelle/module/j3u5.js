@@ -102,7 +102,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u5'), {
     S('Ordne die Wörter zu einer Frage.', ['What', 'will', 'you', 'do', 'if', 'it', 'rains'], 'What will you do if it rains?', true),
     H('If we take the cake out now, it will be raw inside. Let’s wait ten more minutes.', 'Warum warten sie noch?', ['Der Kuchen wäre innen roh.', 'Der Kuchen ist verbrannt.', 'Sie haben keinen Hunger.', 'Die Gäste sind noch nicht da.'], 0, 'raw inside = innen roh.'),
     H('Do you follow the recipe? – Not always, but I always set a timer before I bake.', 'Was macht die Person immer?', ['eine Uhr stellen', 'das Rezept befolgen', 'das Mehl abwiegen', 'den Tisch decken'], 0, 'always set a timer.'),
-    H('Take an umbrella in case it rains. And unless you hurry, you’ll miss the bus.', 'Was soll man mitnehmen?', ['einen Regenschirm', 'eine Jacke', 'einen Hut', 'Geld'], 0, 'umbrella.'),
+    H('Take an umbrella in case it rains. And unless you hurry, you’ll miss the bus.', 'Was soll man mitnehmen?', ['einen Regenschirm', 'eine warme Jacke', 'einen Hut', 'Geld'], 0, 'umbrella.'),
     D('If it rains, we will stay home.', ['If it rains, we will stay home.', 'If it rains, we’ll stay home.'], 'Wenn es regnet, bleiben wir zu Hause.'),
     D('Unless you hurry, you’ll miss the bus.', ['Unless you hurry, you’ll miss the bus.', 'Unless you hurry, you will miss the bus.'], 'Wenn du dich nicht beeilst, verpasst du den Bus.'),
     D('What will happen if we wait?', ['What will happen if we wait?'], 'Was passiert, wenn wir warten?')

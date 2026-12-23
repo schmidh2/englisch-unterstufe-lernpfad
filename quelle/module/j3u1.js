@@ -74,7 +74,7 @@ Object.assign(THEMEN.find(t => t.id === 'j3u1'), {
     A('Wie widersprichst du höflich?', ['I see it differently.', 'You are stupid.', 'No!', 'That’s rubbish.'], 0, 'höflich.'),
     A('Wie beginnst du eine E-Mail an eine Freundin?', ['Hi Anna,', 'Dear Sir or Madam,', 'To whom it may concern,', 'Yours faithfully,'], 0, 'informell: Hi / Dear Anna.'),
     A('Wie schließt du eine freundschaftliche E-Mail?', ['Write back soon! Best wishes, Tom', 'Yours faithfully, Tom', 'I look forward to your reply, Tom Brandt', 'Regards from the company'], 0, 'informell.'),
-    A('Was gehört in eine E-Mail über ein Erlebnis?', ['Was passierte, wie es war, wie du dich fühltest', 'Eine Bewerbung', 'Ein Rezept', 'Eine Preisliste'], 0, 'Erlebnis.'),
+    A('Was gehört in eine E-Mail über ein Erlebnis?', ['Was passierte, wie es war, wie du dich fühltest', 'Eine Bewerbung mit Lebenslauf und Foto für eine Stelle', 'Ein Rezept', 'Eine Preisliste'], 0, 'Erlebnis.'),
     Z('Present Simple oder Past Simple?', ['Present Simple', 'Past Simple'], [['She paints flowers.', 0], ['She painted flowers yesterday.', 1], ['I draw comics.', 0], ['I drew comics last year.', 1], ['He doesn’t like grey.', 0], ['He didn’t like the sketch.', 1]], 'Gewohnheit vs. abgeschlossen.'),
     Z('Form oder Werkzeug?', ['Form', 'Werkzeug'], [['triangle', 0], ['circle', 0], ['stripe', 0], ['paintbrush', 1], ['bucket', 1], ['chalk', 1]], 'Formen / Dinge zum Malen.'),
     Z('Meinung: positiv oder negativ?', ['positiv', 'negativ'], [['I love it.', 0], ['It’s amazing.', 0], ['It’s great.', 0], ['It’s boring.', 1], ['It’s too dark.', 1], ['I don’t like it.', 1]], 'positiv / negativ.'),
