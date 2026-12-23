@@ -3234,7 +3234,7 @@ Object.assign(THEMEN.find(t => t.id === 'j2u1'), {
     Z('Ordne zu: Present Simple oder Past Simple?', ['Present Simple', 'Past Simple'], [['She plays tennis every Saturday.', 0], ['She played tennis last Saturday.', 1], ['We went to Spain.', 1], ['We go to school by bus.', 0], ['I didn’t see him.', 1], ['He doesn’t like fish.', 0]], 'every, usually = Present Simple; last, yesterday, went, didn’t = Past Simple.'),
     Z('Ordne die Fächer zu.', ['Naturwissenschaft', 'Sprache', 'Kreativ / Sport'], [['Biology', 0], ['Physics', 0], ['Chemistry', 0], ['German', 1], ['English', 1], ['French', 1], ['Art', 2], ['Music', 2], ['PE', 2], ['Drama', 2]], 'Biology, Physics, Chemistry = Naturwissenschaften.'),
     Z('Ordne die Zeitangaben zu.', ['Vergangenheit', 'Gewohnheit (Present Simple)'], [['yesterday', 0], ['last year', 0], ['three days ago', 0], ['every day', 1], ['on Mondays', 1], ['usually', 1]], 'yesterday, last, ago = Vergangenheit.'),
-    Z('Ordne die englischen Wörter dem deutschen Fach zu.', ['Mathe', 'Geschichte', 'Erdkunde', 'Turnen'], [['Maths', 0], ['History', 1], ['Geography', 2], ['PE', 3], ['Mathematics', 0], ['Physical Education', 3]], 'Maths = Mathematik, History = Geschichte, Geography = Geografie, PE = Sport.'),
+    Z('Ordne die englischen Wörter dem deutschen Fach zu.', ['Mathe', 'Geschichte', 'Geografie', 'Sport', 'Physik'], [['Maths', 0], ['History', 1], ['Geography', 2], ['PE', 3], ['Physics', 4], ['Mathematics', 0], ['Physical Education', 3]], 'PE ist die Abkürzung für Physical Education, also Sport. Das Fach Physik heißt Physics.'),
     L('We have Maths ___ Monday.', ['on'], 'Wochentag: on Monday.', 'Setze die fehlende Präposition ein.'),
     L('She ___ to school by bike. (go)', ['goes'], 'he / she / it: goes.', 'Setze das Verb in der richtigen Form ein.'),
     L('He ___ like Biology. (nicht)', ['doesn’t', 'does not'], 'doesn’t + Grundform.', 'Setze die Verneinung ein.'),
@@ -8275,7 +8275,7 @@ ergaenze('j2u1', [
   B('➗', 'Which school subject is this?', ['Maths', 'Music', 'English', 'History'], 0, 'Maths = Mathematik (britisch).'),
   W('“Maths” is the British short form of “mathematics”.', true, 'In den USA heißt es math.'),
   W('“Geography” is about maps and countries.', true, 'Geography = Geografie.'),
-  P(null, [['History', 'Geschichte'], ['Geography', 'Geografie'], ['Music', 'Musik'], ['Art', 'Kunst'], ['PE', 'Turnen']])
+  P(null, [['History', 'Geschichte'], ['Geography', 'Geografie'], ['Music', 'Musik'], ['Art', 'Kunst'], ['PE', 'Sport']])
 ]);
 ergaenze('j2u2', [
   B('🥱', 'The film is …', ['boring', 'bored', 'bore', 'borrow'], 0, 'Die Sache ist boring, du bist bored.'),

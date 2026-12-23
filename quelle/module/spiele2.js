@@ -5,7 +5,7 @@ ergaenze('j2u1', [
   B('➗', 'Which school subject is this?', ['Maths', 'Music', 'English', 'History'], 0, 'Maths = Mathematik (britisch).'),
   W('“Maths” is the British short form of “mathematics”.', true, 'In den USA heißt es math.'),
   W('“Geography” is about maps and countries.', true, 'Geography = Geografie.'),
-  P(null, [['History', 'Geschichte'], ['Geography', 'Geografie'], ['Music', 'Musik'], ['Art', 'Kunst'], ['PE', 'Turnen']])
+  P(null, [['History', 'Geschichte'], ['Geography', 'Geografie'], ['Music', 'Musik'], ['Art', 'Kunst'], ['PE', 'Sport']])
 ]);
 ergaenze('j2u2', [
   B('🥱', 'The film is …', ['boring', 'bored', 'bore', 'borrow'], 0, 'Die Sache ist boring, du bist bored.'),
