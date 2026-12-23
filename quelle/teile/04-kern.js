@@ -167,13 +167,26 @@ function enFeld(opt) {
 /* Doppelte Abfragekarten je Kapitel entfernen (gleicher englischer Text) */
 THEMEN.forEach(t => { if (t.karten) { const g = new Set(); t.karten = t.karten.filter(k => { const x = grundform(k[0]); if (g.has(x)) return false; g.add(x); return true; }); } });
 
+/* Zwei Karten sind „verwechselbar“, wenn die eine auch als Antwort für die andere gelten könnte: gleiches Englisch,
+   oder die deutschen Bedeutungen der einen stecken ganz in der anderen. Haben beide einen eigenen Klammerzusatz
+   („nicht wahr (sie)?“ / „nicht wahr (du)?“), ist der Unterschied sichtbar. Verwechselbare Karten stehen nie gegeneinander. */
+const zusatzKlammer = de => (de.match(/\([^)]*\)/g) || []).join(' ').toLowerCase();
+const bedeutungen = de => { const s = de.replace(/\([^)]*\)/g, ' ').trim(); return (/[.!?]$/.test(s) ? [s] : s.split(/[,;]|\s\/\s/)).map(x => grundform(x)).filter(Boolean); };
+function verwechselbar(a, b) {
+  if (grundform(a.en) === grundform(b.en)) return true;
+  const za = zusatzKlammer(a.de), zb = zusatzKlammer(b.de);
+  if (za && zb && za !== zb) return false;
+  const x = bedeutungen(a.de), y = bedeutungen(b.de);
+  return x.every(v => y.includes(v)) || y.every(v => x.includes(v));
+}
+
 /* Automatische Aufgaben aus den Abfragekarten eines Kapitels: „Paare verbinden“ und ein Hör-Wort.
    Sie werden bei jeder Runde neu gemischt, so ist jede Runde etwas anders. */
 function karteKurz(k) { return k[0].length <= 24 && k[1].length <= 30 && !/[·/]/.test(k[0] + k[1]); }
 function autoAufgaben(t, mitTon) {
   const karten = (t.karten || []).filter(karteKurz);
   const unique = [], en = new Set(), de = new Set();
-  for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b)) continue; en.add(a); de.add(b); unique.push(k); }
+  for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b) || unique.some(u => verwechselbar({ en: u[0], de: u[1] }, { en: k[0], de: k[1] }))) continue; en.add(a); de.add(b); unique.push(k); }
   const out = [];
   if (unique.length >= 5) out.push(P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.'));
   if (mitTon && unique.length >= 4) {

@@ -136,7 +136,7 @@ async function ueben(id) {
     prog.themen[id] = { best: Math.max(alt, p), versuche: ((prog.themen[id] || {}).versuche || 0) + 1, datum: new Date().toISOString().slice(0, 10) };
     saveProg();
     const neuAv = avNeu(sternVor, sternSumme());
-    const spielNeu = res.every(r => r.s === 1) && spielMoeglich(t);
+    const spielNeu = bonusErreicht(p) && spielMoeglich(t);
     if (spielNeu) spielFreischalten(id);
     const schaffe = p >= 0.7;
     const vor = t.voraus.filter(v => !done(v) && verfuegbar(BY[v]));
@@ -149,7 +149,7 @@ async function ueben(id) {
         h('p', null, h('strong', null, p >= 0.9 ? 'Ausgezeichnet!' : schaffe ? 'Gut gemacht, Kapitel geschafft!' : 'Noch nicht ganz.'),
           ` Du hast ${round2(sum)} von ${res.length} Punkten erreicht.`, p >= STERN_AB ? h('span', { class: 'stern' }, ' ' + '★'.repeat(p >= GOLD_AB ? 2 : 1)) : ''),
         h('div', { class: 'dots', 'aria-label': 'Ergebnis pro Aufgabe' }, res.map((r, k) => h('span', { class: 'dot ' + (r.s === 1 ? 'ok' : r.s > 0 ? 'part' : 'bad') }, k + 1, h('span', { class: 'sr' }, r.s === 1 ? ' richtig' : r.s > 0 ? ' teilweise' : ' falsch')))),
-        spielNeu ? h('div', { class: 'zusatz', style: 'margin:0 0 12px' }, h('p', null, '🎮 ', h('strong', null, 'Lernspiel freigeschaltet! '), `Alle Aufgaben richtig: Du darfst ${SPIEL_MINUTEN} Minuten ein kleines Spiel zu diesem Thema spielen. Die Zeit startet erst, wenn du auf „Spiel starten“ drückst.`), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/spiel/' + id }, 'Zum Lernspiel'))) : (spielMoeglich(t) ? h('p', { class: 'small' }, `🎮 Mit 100 % (alle Aufgaben richtig) schaltest du ein Lernspiel frei: ${SPIEL_MINUTEN} Minuten.`) : null),
+        spielNeu ? h('div', { class: 'zusatz', style: 'margin:0 0 12px' }, h('p', null, '🎮 ', h('strong', null, 'Bonuslevel freigeschaltet! '), `Mehr als ${BONUS_UEBER} %: Du darfst ${SPIEL_MINUTEN} Minuten kleine Spiele zu diesem Thema spielen. Die Zeit startet erst, wenn du auf „Spiel starten“ drückst.`), h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/spiel/' + id }, 'Zum Bonuslevel'))) : (spielMoeglich(t) ? h('p', { class: 'small' }, `🎮 Mit mehr als ${BONUS_UEBER} % schaltest du ein Bonuslevel mit Spielen frei: ${SPIEL_MINUTEN} Minuten.`) : null),
         !schaffe && vor.length ? h('div', null, h('p', null, 'Vielleicht hilft dir zuerst:'), h('div', { class: 'chips' }, vor.map(chip))) : null,
         schaffe && folge.length ? h('div', null, h('p', null, 'Weiter geht’s mit:'), h('div', { class: 'chips' }, folge.map(chip))) : null,
         h('div', { class: 'btnrow' },

@@ -1,13 +1,29 @@
 /* ==========================================================================
-   TEIL 7b: LERNSPIEL (Belohnung nach einer Übungsrunde mit 100 %)
-   Wer in einem Kapitel alle Aufgaben richtig hat, schaltet ein kleines Lernspiel zum
+   TEIL 7b: BONUSLEVEL (Belohnung nach einer Übungsrunde mit mehr als 90 %)
+   Wer in einem Kapitel mehr als BONUS_UEBER Prozent erreicht, schaltet kleine Lernspiele zum
    gleichen Thema frei. Es läuft SPIEL_MINUTEN Minuten, ab dem Druck auf „Spiel starten“. Alle Spiele benutzen die
    Abfragekarten (`karten`) des Kapitels, passen also immer zum Thema. Gespeichert wird nur in localStorage
-   (prog.spiele: frei / bis, prog.spielBest: beste Punkte). Keine Töne, keine Spracherkennung.
+   (prog.spiele: frei / bis, prog.spielBest: beste Punkte). Keine Klänge (nur Vorlesen), keine Spracherkennung.
+   Lernidee: erinnern statt nur ansehen, nach einem Fehler in Ruhe lesen („Weiter“), Fehlerwörter kommen bald
+   wieder und stehen am Ende in einer Liste.
    ========================================================================== */
 const SPIEL_MINUTEN = 4;
 const SPIEL_FREI_STUNDEN = 24;       /* ein freigeschaltetes Spiel bleibt so lange bereit */
 
+const BONUS_UEBER = 90;              /* Prozent: erst MEHR als dieser Wert schaltet frei (gerundet wie in der Anzeige) */
+const bonusErreicht = p => pct(p) > BONUS_UEBER;
+/* Kartenstapel: jede Karte kommt einmal dran, bevor sich etwas wiederholt; nach einem Fehler nach drei anderen wieder. */
+function stapel(liste) {
+  let rest = [], zuletzt = null;
+  return {
+    naechstes() {
+      if (!rest.length) { rest = shuffle(liste); if (rest.length > 1 && rest[0] === zuletzt) rest.push(rest.shift()); }
+      zuletzt = rest.shift();
+      return zuletzt;
+    },
+    nochmal(k) { const i = rest.indexOf(k); if (i >= 0) rest.splice(i, 1); rest.splice(Math.min(3, rest.length), 0, k); }
+  };
+}
 const spielMoeglich = t => !!(t && verfuegbar(t) && t.karten && t.karten.length >= 8);   /* gilt für jedes Kapitel */
 function spielStatus(id) {
   const s = (prog.spiele || {})[id];
@@ -24,37 +40,37 @@ function spielFreischalten(id) {
 const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const artikelWeg = s => s.replace(/^(the|a|an|to)\s+/i, '');
 
-/* Abschnitt „Zusatzlevel“ auf der Kapitelseite (wie in den Lernpfaden Deutsch und Digitale Grundbildung: immer sichtbar, gesperrt oder freigeschaltet) */
+/* Abschnitt „Bonuslevel“ auf der Kapitelseite: immer sichtbar, gesperrt oder freigeschaltet */
 function spielHinweis(id) {
   const t = BY[id];
   if (!spielMoeglich(t)) return null;
   const st = spielStatus(id);
   const p = prog.themen[id];
   const knopf = txt => h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/spiel/' + id }, txt));
-  const inhalt = st === 'bereit' ? [h('p', null, '🎮 ', h('strong', null, 'Freigeschaltet! '), `Du hast es dir mit 100 % verdient: ${SPIEL_MINUTEN} Minuten Spielzeit.`), knopf('Zum Zusatzlevel')]
-    : st === 'laeuft' ? [h('p', null, '🎮 Dein Lernspiel läuft gerade noch.'), knopf('Weiterspielen')]
-    : [h('p', null, '🔒 ', h('strong', null, 'Noch gesperrt. '), `Hast du beim Üben alle Aufgaben richtig (100 %), warten hier Spiele zu diesem Thema auf dich: ${SPIEL_MINUTEN} Minuten Spielzeit.` + (p && p.best != null ? ` Dein bestes Ergebnis: ${Math.round(p.best * 100)} %.` : ''))];
-  return h('section', { class: 'abschnitt' }, h('h2', null, 'Zusatzlevel'), h('div', { class: 'zusatz' + (st === 'gesperrt' ? ' gesperrt' : '') }, ...inhalt));
+  const inhalt = st === 'bereit' ? [h('p', null, '🎮 ', h('strong', null, 'Freigeschaltet! '), `Du hast es dir verdient: ${SPIEL_MINUTEN} Minuten Spielzeit.`), knopf('Zum Bonuslevel')]
+    : st === 'laeuft' ? [h('p', null, '🎮 Dein Bonuslevel läuft gerade noch.'), knopf('Weiterspielen')]
+    : [h('p', null, '🔒 ', h('strong', null, 'Noch gesperrt. '), `Schaffst du beim Üben mehr als ${BONUS_UEBER} %, warten hier Spiele zu diesem Thema auf dich: ${SPIEL_MINUTEN} Minuten Spielzeit.` + (p && p.best != null ? ` Dein bestes Ergebnis: ${Math.round(p.best * 100)} %.` : ''))];
+  return h('section', { class: 'abschnitt' }, h('h2', null, 'Bonuslevel'), h('div', { class: 'zusatz' + (st === 'gesperrt' ? ' gesperrt' : '') }, ...inhalt));
 }
 
 function spielPage(id) {
   const t = BY[id];
   if (!spielMoeglich(t)) return themaPage(id);
-  document.title = 'Lernspiel: ' + t.titel;
+  document.title = 'Bonuslevel: ' + t.titel;
   const wrap = h('div', { class: 'b-sp' });
   app.append(wrap);
-  wrap.append(h('p', { class: 'crumb' }, h('a', { href: '#/thema/' + id }, '← ' + t.titel)), h('h1', null, '🎮 Lernspiel: ' + t.titel));
+  wrap.append(h('p', { class: 'crumb' }, h('a', { href: '#/thema/' + id }, '← ' + t.titel)), h('h1', null, '🎮 Bonuslevel: ' + t.titel));
   let st = spielStatus(id);
   if (st === 'gesperrt') {
     wrap.append(h('div', { class: 'card' },
-      h('p', null, h('strong', null, 'Das Lernspiel ist noch gesperrt. ')),
-      h('p', null, `Mach die Übungsrunde zu diesem Kapitel und beantworte alle Aufgaben richtig (100 %). Dann schaltest du das Spiel frei und darfst ${SPIEL_MINUTEN} Minuten spielen. Das Spiel benutzt die Wörter und Sätze aus diesem Kapitel.`),
+      h('p', null, h('strong', null, 'Das Bonuslevel ist noch gesperrt. ')),
+      h('p', null, `Mach die Übungsrunde zu diesem Kapitel und schaffe mehr als ${BONUS_UEBER} %. Dann schaltest du das Bonuslevel frei und darfst ${SPIEL_MINUTEN} Minuten spielen. Die Spiele benutzen die Wörter und Sätze aus diesem Kapitel.`),
       h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/ueben/' + id }, 'Üben starten'), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Zum Kapitel'))));
     return;
   }
   if (st === 'bereit') {
     wrap.append(h('div', { class: 'card' },
-      h('p', null, h('strong', null, 'Congratulations! '), `Alle Aufgaben richtig. Du hast ${SPIEL_MINUTEN} Minuten Spielzeit zu diesem Thema. Die Zeit läuft ab dem Druck auf „Spiel starten“ und hält nicht an.`),
+      h('p', null, h('strong', null, 'Congratulations! '), `Du hast mehr als ${BONUS_UEBER} % geschafft und ${SPIEL_MINUTEN} Minuten Spielzeit zu diesem Thema. Die Zeit läuft ab dem Druck auf „Spiel starten“ und hält nicht an.`),
       h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn', onclick: () => {
         prog.spiele[id].bis = Date.now() + SPIEL_MINUTEN * 60000; saveProg(); route();
       } }, `▶ Spiel starten (${SPIEL_MINUTEN} Minuten)`), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Später'))));
@@ -66,7 +82,11 @@ function spielPage(id) {
 function spielLaeuft(t, wrap, bis) {
   const id = t.id;
   const paare = t.karten.map(k => ({ en: k[0], de: k[1] }));
-  const punkte = { memory: 0, blitz: 0, salat: 0, ballon: 0, wahr: 0, hoer: 0 };
+  /* Punkte und Merkliste liegen beim laufenden Spiel, damit sie bleiben, wenn man kurz weggeht */
+  const lauf = prog.spiele[id];
+  const punkte = lauf.punkte = Object.assign({ memory: 0, blitz: 0, salat: 0, ballon: 0, wahr: 0, hoer: 0 }, lauf.punkte);
+  const merkliste = new Map((lauf.hakt || []).map(k => [k.en, k]));   /* Wörter, bei denen es gehakt hat */
+  const hakt = k => { merkliste.set(k.en, { en: k.en, de: k.de }); lauf.hakt = [...merkliste.values()]; saveProg(); };
   let ende = false, gen = 0;
   const zeit = h('strong', { class: 'spiel-zeit' }, mmss(bis - Date.now()));
   const kopf = h('div', { class: 'spiel-kopf' }, h('span', null, '⏱ Noch ', zeit), h('span', { class: 'sr', role: 'status', 'aria-live': 'polite', id: 'spiel-ansage' }));
@@ -86,23 +106,41 @@ function spielLaeuft(t, wrap, bis) {
     if (ende) return;
     ende = true; clearInterval(tick); gen++;
     delete prog.spiele[id];
-    prog.spielBest = prog.spielBest || {};
-    const neu = [];
-    Object.keys(punkte).forEach(g => { const k = id + ':' + g; if (punkte[g] > (prog.spielBest[k] || 0)) { prog.spielBest[k] = punkte[g]; if (punkte[g] > 0) neu.push(g); } });
     saveProg();
+    if (hatSynth) speechSynthesis.cancel();
     zeit.textContent = '0:00'; ansage('Die Zeit ist um.');
-    const zeile = (name, p, g) => h('li', null, `${name}: `, h('strong', null, String(p)), (prog.spielBest[id + ':' + g] || 0) > 0 ? ` (Bestwert: ${prog.spielBest[id + ':' + g]})` : '');
+    const best = g => (prog.spielBest || {})[id + ':' + g] || 0;
+    const zeile = (name, p, g) => h('li', null, `${name}: `, h('strong', null, String(p)), best(g) > 0 ? ` (Bestwert: ${best(g)})` : '');
     buehne.replaceChildren(h('div', { class: 'card' },
       begleiter('Time’s up! Die Spielzeit ist um. Gut gespielt!', 'jubel'),
       h('h2', null, 'Deine Punkte'),
       h('ul', null, zeile('Paare finden', punkte.memory, 'memory'), zeile('Blitz (richtige Antworten)', punkte.blitz, 'blitz'), zeile('Buchstabensalat (Punkte)', punkte.salat, 'salat'),
         zeile('Ballon-Rätsel (Punkte)', punkte.ballon, 'ballon'), zeile('True or false (richtige Antworten)', punkte.wahr, 'wahr'), zeile('Hör-Blitz (richtige Antworten)', punkte.hoer, 'hoer')),
-      h('p', null, 'Um wieder zu spielen, mach noch einmal eine Übungsrunde mit 100 %.'),
-      h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/ueben/' + id }, 'Nochmal üben'), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Zum Kapitel'), h('a', { class: 'btn sec', href: '#/' }, 'Lernpfad'))));
+      merkliste.size ? h('div', null, h('h2', null, 'Diese Wörter schau dir noch einmal an'),
+        h('p', { class: 'small' }, (TTS.bereit ? 'Hör es an und sprich es laut nach. ' : '') + 'Deck dann das Englische zu: Weißt du es noch?'),
+        h('ul', null, [...merkliste.values()].map(k => h('li', null, paarZeile(k))))) : null,
+      h('p', null, `Um wieder zu spielen, mach noch einmal eine Übungsrunde und schaffe mehr als ${BONUS_UEBER} %.`),
+      h('div', { class: 'btnrow' }, h('a', { class: 'btn', href: '#/ueben/' + id }, 'Nochmal üben'), h('a', { class: 'btn sec', href: '#/vokabeln/ueben?k=' + id }, 'Wörter im Vokabeltrainer üben'), h('a', { class: 'btn sec', href: '#/thema/' + id }, 'Zum Kapitel'), h('a', { class: 'btn sec', href: '#/' }, 'Lernpfad'))));
   }
   const nach = (ms, fn) => { const g = gen; setTimeout(() => { if (g === gen && !ende) fn(); }, ms); };
   const punkteAnzeige = h('p', { class: 'spiel-punkte', 'aria-live': 'off' });
   const zeigePunkte = g => { punkteAnzeige.textContent = 'Punkte in diesem Spiel: ' + punkte[g]; };
+  /* Bestwert sofort sichern, damit er auch bleibt, wenn man vor Ablauf der Zeit weggeht */
+  const gibPunkte = (g, n) => {
+    punkte[g] += n; zeigePunkte(g);
+    prog.spielBest = prog.spielBest || {};
+    if (punkte[g] > (prog.spielBest[id + ':' + g] || 0)) prog.spielBest[id + ':' + g] = punkte[g];
+    saveProg();
+  };
+  const paarZeile = k => h('span', null, h('strong', { lang: 'en-GB' }, k.en), ' = ', h('span', { lang: 'de' }, k.de), TTS.bereit ? [' ', sprechKnoepfe(k.en, true)] : null);
+  /* Nach einem Fehler geht es erst weiter, wenn man selbst auf „Weiter“ tippt: Zeit zum Lesen und Merken. */
+  const weiterKnopf = fn => {
+    const b = h('button', { type: 'button', class: 'btn', onclick: () => { if (!ende) fn(); } }, 'Weiter');
+    setTimeout(() => b.isConnected && b.focus(), 0);
+    return h('div', { class: 'btnrow spiel-weiter' }, b);
+  };
+  /* drei falsche Antworten, die sicher nicht auch richtig wären */
+  const falsche = (k, wert) => { const l = []; for (const p of shuffle(paare)) { const x = wert(p); if (!verwechselbar(p, k) && !l.includes(x)) l.push(x); if (l.length === 3) break; } return l; };
 
   /* Menü ------------------------------------------------------------ */
   /* Hat ein Kapitel zu wenige passende Wörter, kommen welche aus den Kapiteln davor dazu (beim ersten Kapitel aus den folgenden). */
@@ -136,11 +174,13 @@ function spielLaeuft(t, wrap, bis) {
   const zurueck = () => h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn sec', onclick: menue }, '← Anderes Spiel'));
 
   /* Paare finden ---------------------------------------------------------- */
+  const kurze = paare.filter(p => p.en.length <= 24 && p.de.length <= 28);
+  const memListe = kurze.length >= 6 ? kurze : paare;
+  const memStapel = stapel(memListe);               /* jedes neue Brett bringt andere Wörter */
   function memory() {
     gen++;
-    const geeignet = shuffle(paare.filter(p => p.en.length <= 24 && p.de.length <= 28));
-    const wahl = []; const vEn = new Set(), vDe = new Set();
-    for (const p of (geeignet.length >= 4 ? geeignet : shuffle(paare))) { if (vEn.has(p.en) || vDe.has(p.de)) continue; vEn.add(p.en); vDe.add(p.de); wahl.push(p); if (wahl.length === 6) break; }
+    const wahl = [];
+    for (let n = 0; n < memListe.length * 2 && wahl.length < 6; n++) { const p = memStapel.naechstes(); if (!wahl.some(q => verwechselbar(p, q))) wahl.push(p); }
     const karten = shuffle(wahl.flatMap((p, i) => [{ i, txt: p.en, lang: 'en-GB' }, { i, txt: p.de, lang: 'de' }]));
     let offen = [], sperre = false, gefunden = 0;
     const info = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' }, 'Tippe zwei Karten an. Gehören sie zusammen?');
@@ -159,13 +199,12 @@ function spielLaeuft(t, wrap, bis) {
       const [a, b] = offen; offen = [];
       if (a.i === b.i) {
         [a, b].forEach(x => { x.fertig = true; x.btn.classList.add('fertig'); x.btn.textContent = '✓ ' + x.txt; x.btn.disabled = true; });
-        punkte.memory++; gefunden++; zeigePunkte('memory');
-        info.textContent = '✓ Ein Paar: ' + a.txt + ' = ' + b.txt;
-        if (gefunden === wahl.length) { info.textContent = '✓ Alle Paare gefunden! Neues Brett …'; nach(1500, memory); }
+        gefunden++; gibPunkte('memory', 1);
+        info.replaceChildren('✓ Ein Paar: ', paarZeile(wahl[a.i]));
+        if (gefunden === wahl.length) grid.after(h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'btn', onclick: () => { if (!ende) memory(); } }, 'Alle gefunden! Neues Brett')));
       } else {
-        sperre = true; info.textContent = '✗ Das passt nicht zusammen.';
-        nach(1100, () => { verdecke(a); verdecke(b); sperre = false; info.textContent = 'Versuche es weiter.'; });
-        setTimeout(() => { if (sperre) { verdecke(a); verdecke(b); sperre = false; } }, 1300);
+        sperre = true; info.textContent = '✗ Das passt nicht zusammen. Merk dir, wo die Karten liegen.';
+        nach(1600, () => { verdecke(a); verdecke(b); sperre = false; info.textContent = 'Versuche es weiter.'; });
       }
     }
     zeigePunkte('memory');
@@ -173,25 +212,24 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   /* Blitz ----------------------------------------------------------- */
+  const blitzStapel = stapel(paare);
   function blitz() {
     gen++;
     let serie = 0;
     const box = h('div');
     function frage() {
-      const k = paare[Math.floor(Math.random() * paare.length)];
+      const k = blitzStapel.naechstes();
       const hin = Math.random() < 0.5;                 /* hin: Englisch zeigen, Deutsch wählen */
       const fr = hin ? k.en : k.de, soll = hin ? k.de : k.en;
-      const falsch = []; for (const p of shuffle(paare)) { const x = hin ? p.de : p.en; if (x !== soll && !falsch.includes(x)) falsch.push(x); if (falsch.length === 3) break; }
-      const opt = shuffle([soll, ...falsch]);
+      const opt = shuffle([soll, ...falsche(k, p => hin ? p.de : p.en)]);
       const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
       const btns = opt.map(o => h('button', { type: 'button', class: 'opt', lang: hin ? 'de' : 'en-GB', onclick: () => {
         if (ende) return;
         btns.forEach(b => b.disabled = true);
         const gut = o === soll;
         btns.forEach(b => { if (b.textContent === soll) b.classList.add('ok'); else if (b.textContent === o) b.classList.add('bad'); });
-        if (gut) { punkte.blitz++; serie++; fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); } else { serie = 0; fb.textContent = '✗ Nicht ganz. Richtig ist: ' + soll; }
-        zeigePunkte('blitz');
-        nach(gut ? 800 : 1900, frage);
+        if (gut) { serie++; gibPunkte('blitz', 1); fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); nach(900, frage); }
+        else { serie = 0; hakt(k); blitzStapel.nochmal(k); fb.replaceChildren('✗ Nicht ganz: ', paarZeile(k)); box.append(weiterKnopf(frage)); }
       } }, o));
       box.replaceChildren(h('p', { class: 'ex-frage' }, hin ? 'Was heißt das auf Deutsch?' : 'Wie sagst du das auf Englisch?'), h('p', { class: 'blitz-wort', lang: hin ? 'en-GB' : 'de' }, fr), h('div', { class: 'opts' }, btns), fb);
     }
@@ -201,13 +239,13 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   /* Buchstabensalat --------------------------------------------------- */
+  const salatStapel = stapel(salatKand);
   function salat() {
     gen++;
-    let vorrat = shuffle(salatKand);
     const box = h('div');
     function neu() {
-      if (!vorrat.length) vorrat = shuffle(salatKand);
-      const k = vorrat.pop();
+      const k = salatStapel.naechstes(), paar = { en: k.w, de: k.de };
+      const schwer = () => { hakt(paar); salatStapel.nochmal(k); };
       let buch = k.w.toLowerCase().split('');
       for (let n = 0; n < 12; n++) { const m = shuffle(buch); buch = m; if (m.join('') !== k.w.toLowerCase()) break; }
       let tipp = false, fertig = false;
@@ -220,12 +258,13 @@ function spielLaeuft(t, wrap, bis) {
         if (!inp.value.trim()) { fb.textContent = 'Schreibe zuerst dein Wort.'; return; }
         if (r.stufe === 'falsch') { fb.textContent = '✗ Das ist es noch nicht. Versuche es noch einmal oder nimm einen Tipp.'; return; }
         fertig = true; const p = (tipp ? 1 : 2) * (r.stufe === 'richtig' ? 1 : 0.5);
-        punkte.salat += p; zeigePunkte('salat');
-        fb.textContent = (r.stufe === 'richtig' ? '✓ Richtig! ' : '≈ Fast richtig, achte auf die Schreibung: ') + k.w + ` (+${p})`;
-        inp.disabled = true; pruefen.style.display = 'none'; weiter.style.display = ''; weiter.focus();
+        gibPunkte('salat', p);
+        if (tipp || r.stufe !== 'richtig') schwer();
+        fb.replaceChildren(r.stufe === 'richtig' ? '✓ Richtig! ' : '≈ Fast richtig, achte auf die Schreibung: ', paarZeile(paar), ` (+${p})`);
+        inp.disabled = true; pruefen.style.display = tippBtn.style.display = skip.style.display = 'none'; weiter.style.display = ''; weiter.focus();
       } }, 'Prüfen');
       const tippBtn = h('button', { type: 'button', class: 'btn sec', onclick: () => { tipp = true; fb.textContent = `Tipp: Das Wort beginnt mit „${k.w[0]}“ und hat ${k.w.length} Buchstaben.`; } }, 'Tipp (halbe Punkte)');
-      const skip = h('button', { type: 'button', class: 'btn sec', onclick: () => { if (fertig) return; fertig = true; fb.textContent = 'Das Wort war: ' + k.w; inp.disabled = true; pruefen.style.display = 'none'; tippBtn.style.display = 'none'; weiter.style.display = ''; weiter.focus(); } }, 'Überspringen');
+      const skip = h('button', { type: 'button', class: 'btn sec', onclick: () => { if (fertig) return; fertig = true; schwer(); fb.replaceChildren('Das Wort war: ', paarZeile(paar)); inp.disabled = true; pruefen.style.display = tippBtn.style.display = skip.style.display = 'none'; weiter.style.display = ''; weiter.focus(); } }, 'Überspringen');
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefen.click(); } });
       box.replaceChildren(
         h('p', { class: 'ex-frage' }, 'Welches englische Wort ist das? Bedeutung: ', h('strong', { lang: 'de' }, k.de)),
@@ -239,13 +278,12 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   /* Ballon-Rätsel (wie Galgenmännchen, aber freundlich): Buchstaben raten, sechs Fehler ----------------------- */
+  const ballonStapel = stapel(ballonKand);
   function ballon() {
     gen++;
-    let vorrat = shuffle(ballonKand);
     const box = h('div');
     function neu() {
-      if (!vorrat.length) vorrat = shuffle(ballonKand);
-      const k = vorrat.pop(), wort = k.w.toLowerCase();
+      const k = ballonStapel.naechstes(), wort = k.w.toLowerCase(), paar = { en: k.w, de: k.de };
       const istBuchstabe = c => /[a-z]/.test(c);
       const geraten = new Set(); let fehler = 0, aus = false;
       const anzeige = h('p', { class: 'ballon-wort', lang: 'en-GB', 'aria-live': 'polite' });
@@ -263,8 +301,8 @@ function spielLaeuft(t, wrap, bis) {
         geraten.add(c); ev.currentTarget.disabled = true;
         if (wort.includes(c)) ev.currentTarget.classList.add('ok'); else { fehler++; ev.currentTarget.classList.add('bad'); }
         zeigen();
-        if (wort.split('').every(x => !istBuchstabe(x) || geraten.has(x))) { aus = true; const p = 6 - fehler; punkte.ballon += p; zeigePunkte('ballon'); fb.textContent = `✓ Richtig: ${wort} (+${p})`; weiter.style.display = ''; weiter.focus(); }
-        else if (fehler >= 6) { aus = true; fb.textContent = 'Die Ballons sind weg. Das Wort war: ' + wort; wort.split('').forEach(x => { if (istBuchstabe(x)) geraten.add(x); }); zeigen(); weiter.style.display = ''; weiter.focus(); }
+        if (wort.split('').every(x => !istBuchstabe(x) || geraten.has(x))) { aus = true; const p = 6 - fehler; gibPunkte('ballon', p); fb.replaceChildren('✓ Richtig: ', paarZeile(paar), ` (+${p})`); weiter.style.display = ''; weiter.focus(); }
+        else if (fehler >= 6) { aus = true; hakt(paar); ballonStapel.nochmal(k); fb.replaceChildren('Die Ballons sind weg. Das Wort war: ', paarZeile(paar)); wort.split('').forEach(x => { if (istBuchstabe(x)) geraten.add(x); }); zeigen(); weiter.style.display = ''; weiter.focus(); }
       } }, c.toUpperCase()));
       tasten.append(...knoepfe);
       box.replaceChildren(h('p', { class: 'ex-frage' }, 'Welches englische Wort (oder welche Wendung) ist das? Bedeutung: ', h('strong', { lang: 'de' }, k.de)), ballons, anzeige, tasten, fb, h('div', { class: 'btnrow' }, weiter));
@@ -276,23 +314,26 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   /* True or false: Stimmt die Übersetzung? -------------------------------------------------------------------- */
+  const wahrStapel = stapel(paare);
   function wahrfalsch() {
     gen++;
     let serie = 0;
     const box = h('div');
     function frage() {
-      const k = paare[Math.floor(Math.random() * paare.length)];
-      const stimmt = Math.random() < 0.5;
-      let de = k.de;
-      if (!stimmt) { const ander = shuffle(paare.filter(p => p.de !== k.de)); de = ander[0].de; }
+      const k = wahrStapel.naechstes();
+      const fremd = falsche(k, p => p.de);
+      const stimmt = !fremd.length || Math.random() < 0.5;
+      const de = stimmt ? k.de : fremd[0];
       const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
       const antwort = a => {
         if (ende) return;
         btns.forEach(b => { b.disabled = true; });
         const gut = a === stimmt;
-        if (gut) { punkte.wahr++; serie++; fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); }
-        else { serie = 0; fb.textContent = stimmt ? '✗ Doch, das stimmt: ' + k.en + ' = ' + k.de : '✗ Nein, das stimmt nicht. Richtig: ' + k.en + ' = ' + k.de; }
-        zeigePunkte('wahr'); nach(gut ? 800 : 2200, frage);
+        if (gut) { serie++; gibPunkte('wahr', 1); } else { serie = 0; hakt(k); wahrStapel.nochmal(k); }
+        if (gut && stimmt) { fb.textContent = '✓ Richtig!' + (serie >= 3 ? ` ${serie} in Folge!` : ''); nach(900, frage); return; }
+        /* War die gezeigte Übersetzung falsch, zählt vor allem, wie es richtig heißt */
+        fb.replaceChildren(gut ? '✓ Richtig, das passt nicht. Richtig ist: ' : stimmt ? '✗ Doch, das stimmt: ' : '✗ Nein, das stimmt nicht. Richtig ist: ', paarZeile(k));
+        box.append(weiterKnopf(frage));
       };
       const btns = [h('button', { type: 'button', class: 'opt', onclick: () => antwort(true) }, '✓ True (stimmt)'), h('button', { type: 'button', class: 'opt', onclick: () => antwort(false) }, '✗ False (stimmt nicht)')];
       box.replaceChildren(h('p', { class: 'ex-frage' }, 'Stimmt diese Übersetzung?'), h('p', { class: 'blitz-wort' }, h('span', { lang: 'en-GB' }, k.en), ' = ', h('span', { lang: 'de' }, de)), h('div', { class: 'opts' }, btns), fb);
@@ -303,22 +344,22 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   /* Hör-Blitz: ein englisches Wort wird vorgelesen, du wählst die Bedeutung -------------------------------- */
+  const hoerStapel = stapel(paare);
   function hoerBlitz() {
     gen++;
     let serie = 0;
     const box = h('div');
     function frage() {
-      const k = paare[Math.floor(Math.random() * paare.length)];
-      const falsch = []; for (const p of shuffle(paare)) { if (p.de !== k.de && !falsch.includes(p.de)) falsch.push(p.de); if (falsch.length === 3) break; }
-      const opt = shuffle([k.de, ...falsch]);
+      const k = hoerStapel.naechstes();
+      const opt = shuffle([k.de, ...falsche(k, p => p.de)]);
       const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
       const btns = opt.map(o => h('button', { type: 'button', class: 'opt', lang: 'de', onclick: () => {
         if (ende) return;
         btns.forEach(b => b.disabled = true);
         const gut = o === k.de;
         btns.forEach(b => { if (b.textContent === k.de) b.classList.add('ok'); else if (b.textContent === o) b.classList.add('bad'); });
-        if (gut) { punkte.hoer++; serie++; fb.textContent = '✓ Richtig! ' + k.en + ' = ' + k.de + (serie >= 3 ? ` (${serie} in Folge!)` : ''); } else { serie = 0; fb.textContent = '✗ Nicht ganz: ' + k.en + ' = ' + k.de; }
-        zeigePunkte('hoer'); nach(gut ? 1000 : 2200, frage);
+        if (gut) { serie++; gibPunkte('hoer', 1); fb.replaceChildren('✓ Richtig! ', h('strong', { lang: 'en-GB' }, k.en), ' = ' + k.de + (serie >= 3 ? ` (${serie} in Folge!)` : '')); nach(1400, frage); }
+        else { serie = 0; hakt(k); hoerStapel.nochmal(k); fb.replaceChildren('✗ Nicht ganz: ', paarZeile(k)); box.append(weiterKnopf(frage)); }
       } }, o));
       box.replaceChildren(h('p', { class: 'ex-frage' }, 'Hör gut zu. Was bedeutet das?'), h('p', null, sprechKnoepfe(k.en)), h('div', { class: 'opts' }, btns), fb);
       sprich(k.en);
@@ -329,4 +370,6 @@ function spielLaeuft(t, wrap, bis) {
   }
 
   menue();
+  /* Stimmen laden manche Browser erst verzögert: dann den Hör-Blitz nachträglich freigeben */
+  if (!TTS.bereit) { const g = gen; ttsWarten().then(ok => { if (ok && g === gen && !ende) menue(); }); }
 }
