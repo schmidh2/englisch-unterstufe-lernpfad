@@ -74,9 +74,9 @@ function exPaare(ex, box) {
     b.onclick = () => klick(b, i, seite);
     return b;
   };
-  const links = ex.items.map(([e], i) => mk(e, 'en-GB', i, 'l'));
-  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, 'de', o.i, 'r'));
-  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
+  const links = ex.items.map(([e], i) => mk(e, ex.umgekehrt ? 'de' : 'en-GB', i, 'l'));
+  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, ex.umgekehrt ? 'en-GB' : 'de', o.i, 'r'));
+  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, ex.umgekehrt ? 'Tippe zuerst links ein deutsches Wort an, dann rechts die passende Übersetzung.' : 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
   function klick(b, i, seite) {
     if (locked || b.disabled) return;
     if (!waehl || waehl.seite === seite) {
@@ -164,7 +164,7 @@ function buildEx(ex) {
   const box = h('div', { class: 'ex' });
   box.append(h('p', { class: 'ex-frage' }, ex.frage));
   if (ex.emoji) box.append(h('p', { class: 'emoji-gross' }, ex.emoji));
-  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: 'en-GB' }, ex.zeige));
+  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: ex.zeigeLang || 'en-GB' }, ex.zeige));
   if (ex.audio) box.append(h('p', { class: 'audio-zeile' }, sprechKnoepfe(ex.audio)));
   const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren, paare: exPaare })[ex.t](ex, box);
   const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });

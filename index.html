@@ -8780,6 +8780,76 @@ mehrKarten('j4u10', [['change', 'Wechselgeld; ändern'], ['bill', 'Rechnung'], [
 
 }
 
+{
+/* ===== module/zz-wortschatz.js ===== */
+/* Weiterer Wortschatz je Kapitel, selbst nach dem Thema des Kapitels ausgewählt. Form: englisch=deutsch;… */
+const MEHR = {
+en0: `vowel=Selbstlaut;small letter=Kleinbuchstabe;sound=Laut, Klang;to spell=buchstabieren;to pronounce=aussprechen;first name=Vorname;surname=Familienname;sentence=Satz;full stop=Punkt am Satzende`,
+en1: `pupil=Schüler, Schülerin;girl=Mädchen;boy=Junge;town=Stadt;village=Dorf;country=Land;language=Sprache;classmate=Mitschüler, Mitschülerin`,
+en6: `busy=beschäftigt;ready=bereit, fertig;shy=schüchtern`,
+en2: `hundred=hundert;thousand=tausend;first=erste;second=zweite;third=dritte;half=Hälfte;age=Alter;to count=zählen;dozen=Dutzend`,
+en14: `today=heute;week=Woche;month=Monat;year=Jahr;birthday cake=Geburtstagstorte;to celebrate=feiern;spring=Frühling;autumn=Herbst`,
+en3: `children=Kinder;feet=Füße;teeth=Zähne;mice=Mäuse;knives=Messer (Mehrzahl);leaves=Blätter;cities=Städte;boxes=Schachteln;sheep=Schaf, Schafe;an umbrella=ein Regenschirm;an egg=ein Ei;women=Frauen`,
+en12: `money=Geld;to buy=kaufen;to sell=verkaufen;to pay=bezahlen;How much is it?=Wie viel kostet es?`,
+en4: `ceiling=Zimmerdecke;floor=Fußboden`,
+en5: `husband=Ehemann;wife=Ehefrau;stepmother=Stiefmutter;stepfather=Stiefvater`,
+en8: `to wake up=aufwachen;to get up=aufstehen;to get dressed=sich anziehen;to have breakfast=frühstücken;to brush your teeth=Zähne putzen;to do homework=Hausübung machen;to have lunch=zu Mittag essen;to meet friends=Freunde treffen;to go to bed=ins Bett gehen;to walk the dog=mit dem Hund Gassi gehen;to have a shower=duschen`,
+en9: `spinach=Spinat;mushrooms=Pilze;sausage=Wurst;always=immer;often=oft;to hate=hassen;to prefer=lieber mögen`,
+en7: `to climb=klettern;to ski=Ski fahren;to skate=eislaufen;to draw=zeichnen;to paint=malen;to sing=singen;to dance=tanzen;to cook=kochen;to ride a bike=Rad fahren;to dive=tauchen;to juggle=jonglieren;to whistle=pfeifen`,
+en10: `boots=Stiefel;coat=Mantel;scarf=Schal;socks=Socken;hat=Hut;shorts=kurze Hose;pyjamas=Schlafanzug`,
+en11: `how often=wie oft;how long=wie lange;question=Frage;answer=Antwort;to ask=fragen;to answer=antworten;How far is it?=Wie weit ist es?`,
+en13: `quarter past three=Viertel nach drei;half past four=halb fünf;quarter to six=Viertel vor sechs;hour=Stunde;clock=Wanduhr;watch=Armbanduhr;right now=gerade jetzt;to wait=warten;to laugh=lachen`,
+en17: `holiday=Ferien, Urlaub;trip=Ausflug, Reise;tent=Zelt;to pack=packen;to visit=besuchen;to stay=bleiben, übernachten;this weekend=dieses Wochenende;beach=Strand;mountains=Berge`,
+en15: `to clean=putzen;to wash=waschen;to help=helfen;to arrive=ankommen;to open=öffnen;to close=schließen;to listen=zuhören;to jump=springen;to phone=anrufen;to enjoy=genießen`,
+en16: `went=ging, fuhr;saw=sah;ate=aß;drank=trank;bought=kaufte;found=fand;took=nahm;gave=gab;made=machte, stellte her;slept=schlief;wrote=schrieb;swam=schwamm`,
+j2u1: `free time=Freizeit;team=Mannschaft;practice=Training, Übung;to relax=sich entspannen;cinema=Kino;concert=Konzert;swimming pool=Schwimmbad;last year=letztes Jahr`,
+j2u5: `turn right=biege rechts ab;crossroads=Kreuzung`,
+j2u11: `mine=meiner, meine, meins;yours=deiner, deine, deins;hers=ihrer, ihre, ihres;ours=unserer, unsere, unseres;theirs=ihre (von mehreren);own=eigen;to belong=gehören;to borrow=sich ausborgen;to lend=herborgen;wallet=Geldbörse;keys=Schlüssel (Mehrzahl)`,
+j2u9: `jam=Marmelade;juice=Saft;salt=Salz;a bottle of water=eine Flasche Wasser;a glass of milk=ein Glas Milch;a slice of cake=ein Stück Torte;a packet of crisps=ein Päckchen Chips;honey=Honig`,
+j2u4: `tall=groß gewachsen;strong=stark;weak=schwach;easy=einfach;dangerous=gefährlich;safe=sicher, ungefährlich;far=weit`,
+j2u2: `reason=Grund;excuse=Ausrede;late=spät, zu spät;to miss the bus=den Bus verpassen;to forget=vergessen;to lose=verlieren;to explain=erklären;so=deshalb, also;to apologise=sich entschuldigen`,
+j2u8: `to happen=passieren;adventure=Abenteuer;forest=Wald;treasure=Schatz;map=Landkarte;cave=Höhle`,
+j2u3: `stomach ache=Bauchschmerzen;a cold=eine Erkältung;fever=Fieber;to see a doctor=zum Arzt gehen;to have a rest=sich ausruhen;to sneeze=niesen`,
+j2u6: `to do the washing-up=abwaschen;to hoover=staubsaugen;to feed=füttern;to water the plants=die Pflanzen gießen;to take out the rubbish=den Müll hinaustragen;to make your bed=das Bett machen;to set the table=den Tisch decken;to queue=sich anstellen;homework=Hausübung`,
+j2u10: `gardening=Gärtnern;hiking=Wandern;fishing=Angeln;baking=Backen;horse riding=Reiten;chess=Schach;to shout=schreien;to touch=berühren;to drop litter=Müll wegwerfen;to enter=betreten;to feed the animals=die Tiere füttern`,
+j2u7: `storm=Sturm, Unwetter;degree=Grad;weather forecast=Wettervorhersage;rainbow=Regenbogen`,
+j2u13: `future=Zukunft;planet=Planet;to invent=erfinden;quietly=leise (Art und Weise);badly=schlecht (Art und Weise)`,
+j2u12: `lost=verloren;done=getan, erledigt;to hurt=verletzen, wehtun;to break your arm=sich den Arm brechen;to tidy your room=das Zimmer aufräumen;to spill=verschütten;to tear=zerreißen;mess=Durcheinander`,
+j2u14: `abroad=im Ausland;to travel=reisen;to fly=fliegen;famous=berühmt;amazing=erstaunlich, großartig;island=Insel;journey=Reise, Fahrt;souvenir=Andenken`,
+j2u15: `to agree=zustimmen;to disagree=anderer Meinung sein;too=auch (am Satzende);either=auch nicht;both=beide;same=gleich;different=verschieden;opinion=Meinung;in common=gemeinsam;similar=ähnlich`,
+j3u4: `a bit=ein bisschen;slightly=geringfügig;modern=modern;ancient=uralt, antik;countryside=Land (nicht Stadt);pollution=Verschmutzung;peaceful=friedlich;lively=lebhaft;nearly=fast, beinahe;convenient=praktisch, günstig gelegen`,
+j3u1: `I’m not sure.=Ich bin nicht sicher.;useless=nutzlos;I totally agree.=Ich stimme völlig zu.;That depends.=Das kommt darauf an.`,
+j3u6: `plumber=Installateur;carpenter=Tischler, Tischlerin`,
+j3u2: `to crash=zusammenstoßen;to fall=hinfallen;to slip=ausrutschen;ambulance=Rettungswagen;injured=verletzt;to notice=bemerken;emergency=Notfall;to scream=kreischen`,
+j3u3: `to peel=schälen;to chop=klein schneiden;to stir=umrühren;to boil=kochen (Wasser);to fry=braten;to bake=backen;to pour=gießen, einschenken;ingredient=Zutat;frying pan=Bratpfanne;saucepan=Kochtopf`,
+j3u7: `since=seit (Zeitpunkt);for ages=seit Ewigkeiten;recently=vor Kurzem;century=Jahrhundert;decade=Jahrzehnt;childhood=Kindheit;to move house=umziehen;to get to know=kennenlernen;member=Mitglied;to own=besitzen;lately=in letzter Zeit;all my life=mein ganzes Leben lang`,
+j3u11: `to practise=üben;to train=trainieren;to rehearse=proben;to improve=verbessern;to repair=reparieren;to revise=Stoff wiederholen;all morning=den ganzen Vormittag;exhausted=erschöpft;out of breath=außer Atem;progress=Fortschritt;to save up=Geld ansparen`,
+j3u8: `to achieve=erreichen, leisten;competition=Wettbewerb;champion=Meister, Siegerin;score=Spielstand, Punktezahl;match=Spiel, Wettkampf;to win=gewinnen;medal=Medaille;referee=Schiedsrichter;opponent=Gegner, Gegnerin;to train hard=hart trainieren`,
+j3u12: `to build=bauen;to discover=entdecken;to produce=erzeugen;to grow=anbauen, wachsen;to destroy=zerstören;to recycle=wiederverwerten;factory=Fabrik;to design=entwerfen;to deliver=liefern;to harvest=ernten;wood=Holz;goods=Waren`,
+j3u9: `to forbid=verbieten;to allow=erlauben;strict=streng;fair=gerecht;to stay out late=lange ausbleiben;to stay overnight=über Nacht bleiben;to have a say=mitreden dürfen;chore=Pflicht im Haushalt;freedom=Freiheit`,
+j3u10: `ability=Fähigkeit;to manage to=es schaffen zu;to succeed=Erfolg haben;to fail=scheitern, durchfallen;to give up=aufgeben;effort=Anstrengung;confident=selbstsicher;nervous=nervös;talent=Begabung;at the age of five=mit fünf Jahren;challenge=Herausforderung`,
+j3u14: `appointment=Termin;prediction=Vorhersage;to intend=beabsichtigen;to decide=entscheiden;departure=Abfahrt, Abflug;arrival=Ankunft;I’m meeting Sam tonight.=Ich treffe Sam heute Abend.;the day after tomorrow=übermorgen;in a minute=gleich, in einer Minute;soon=bald`,
+j3u5: `environment=Umwelt;rubbish=Müll;plastic=Kunststoff;to save energy=Energie sparen;to waste=verschwenden;to protect=schützen;climate=Klima;to switch off=ausschalten;refillable=nachfüllbar;public transport=öffentliche Verkehrsmittel;to plant a tree=einen Baum pflanzen`,
+j3u13: `to imagine=sich vorstellen;wish=Wunsch;invisible=unsichtbar;superpower=Superkraft;millionaire=Millionär, Millionärin;fortune=Vermögen;to spend money=Geld ausgeben;to donate=spenden;dream=Traum;if I were you=an deiner Stelle;anywhere=überallhin, irgendwo`,
+j4u8: `to apply for a job=sich um eine Stelle bewerben;job interview=Vorstellungsgespräch;employer=Arbeitgeber;part-time=Teilzeit;hard-working=fleißig;punctual=pünktlich;summer job=Ferialjob;apprenticeship=Lehre, Lehrstelle`,
+j4u1: `crowd=Menschenmenge;to perform=auftreten;applause=Applaus;to rush=eilen;to chase=verfolgen;to whisper=flüstern;to stare=starren;to tremble=zittern;silence=Stille`,
+j4u14: `generation=Generation;tradition=Brauch, Tradition;invention=Erfindung;electricity=Strom;ancestor=Vorfahr, Vorfahrin;to be born=geboren werden;to grow up=aufwachsen;letter box=Briefkasten;horse and cart=Pferdewagen`,
+j4u2: `to realise=erkennen, merken;to steal=stehlen;evidence=Beweise;burglary=Einbruch;to investigate=ermitteln, untersuchen;suspect=Verdächtiger, Verdächtige;to escape=entkommen;innocent=unschuldig`,
+j4u5: `despite=trotz;immediately=sofort;to interrupt=unterbrechen;by the time=als … schon;at last=endlich;meanwhile=inzwischen;no sooner … than=kaum … schon;even though=obwohl (nachdrücklich);unexpected=unerwartet`,
+j4u3: `to claim=behaupten;to announce=ankündigen;to deny=abstreiten;to admit=zugeben;to promise=versprechen;to warn=warnen;statement=Aussage;according to=laut, zufolge`,
+j4u4: `to wonder=sich fragen;to enquire=sich erkundigen;to request=höflich bitten, ersuchen;to reply=erwidern;whether=ob;survey=Umfrage;to interview=befragen;politely=höflich (Art und Weise);I’d like to know …=Ich würde gern wissen …;Could you tell me …?=Könnten Sie mir sagen …?;curious=neugierig;to repeat=wiederholen`,
+j4u7: `platform=Bahnsteig;connection=Anschluss;to change trains=umsteigen;single ticket=Einzelfahrkarte;return ticket=Hin- und Rückfahrkarte;fare=Fahrpreis;to remind=erinnern (jemanden);to persuade=überreden;to expect=erwarten;passenger=Fahrgast`,
+j4u9: `certain=sicher, gewiss;likely=wahrscheinlich (Adjektiv);unlikely=unwahrscheinlich;obviously=offensichtlich;to guess=raten, vermuten;mystery=Rätsel;doubt=Zweifel;to assume=annehmen;explanation=Erklärung`,
+j4u10: `to regret=bereuen;opportunity=Gelegenheit;chance=Chance, Möglichkeit;otherwise=sonst, andernfalls;to miss a chance=eine Chance verpassen;unfortunately=leider;to take a risk=ein Risiko eingehen;in that case=in diesem Fall`,
+j4u6: `That’s right.=Das stimmt.;You’re joking!=Du machst Witze!;I suppose so.=Ich denke schon.;Lovely day, isn’t it?=Schöner Tag, nicht wahr?;exactly=genau;of course=natürlich;What a shame!=Wie schade!;Never mind.=Macht nichts.;Fair enough.=In Ordnung, verstehe.;I see.=Ach so.`,
+j4u11: `to teach yourself=sich selbst beibringen;to enjoy yourself=sich gut unterhalten;to hurt yourself=sich wehtun;Help yourself!=Bedien dich!;handmade=handgemacht;to sew=nähen;to knit=stricken;by myself=allein, ohne Hilfe`,
+j4u13: `hopeless=hoffnungslos;to rewrite=neu schreiben;to misunderstand=missverstehen;impatient=ungeduldig;dishonest=unehrlich;successful=erfolgreich`,
+j4u12: `to look after=sich kümmern um;to look forward to=sich freuen auf;to turn on=einschalten;to turn down=leiser drehen, ablehnen;to put on=anziehen;to take off=ausziehen, abheben;to find out=herausfinden;to carry on=weitermachen;to run out of=nichts mehr haben von;to get on with=gut auskommen mit;to pick up=aufheben, abholen`,
+};
+for (const t of THEMEN) if (MEHR[t.id] && t.karten) t.karten.push(...MEHR[t.id].split(';').map(p => p.split('=')));
+
+}
+
 const LIZENZEN = [["Fira Sans: SIL Open Font License 1.1","Digitized data copyright 2012-2016, The Mozilla Foundation and Telefonica S.A.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://openfontlicense.org\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n"],["Ubuntu: Ubuntu Font Licence 1.0","Copyright 2011 Canonical Ltd. Licensed under the Ubuntu Font Licence 1.0\n\n-------------------------------\nUBUNTU FONT LICENCE Version 1.0\n-------------------------------\n\nPREAMBLE\nThis licence allows the licensed fonts to be used, studied, modified and\nredistributed freely. The fonts, including any derivative works, can be\nbundled, embedded, and redistributed provided the terms of this licence\nare met. The fonts and derivatives, however, cannot be released under\nany other licence. The requirement for fonts to remain under this\nlicence does not require any document created using the fonts or their\nderivatives to be published under this licence, as long as the primary\npurpose of the document is not to be a vehicle for the distribution of\nthe fonts.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this licence and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Original Version\" refers to the collection of Font Software components\nas received under this licence.\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to\na new environment.\n\n\"Copyright Holder(s)\" refers to all individuals and companies who have a\ncopyright ownership of the Font Software.\n\n\"Substantially Changed\" refers to Modified Versions which can be easily\nidentified as dissimilar to the Font Software by users of the Font\nSoftware comparing the Original Version with the Modified Version.\n\nTo \"Propagate\" a work means to do anything with it that, without\npermission, would make you directly or secondarily liable for\ninfringement under applicable copyright law, except executing it on a\ncomputer or modifying a private copy. Propagation includes copying,\ndistribution (with or without modification and with or without charging\na redistribution fee), making available to the public, and in some\ncountries other activities as well.\n\nPERMISSION & CONDITIONS\nThis licence does not grant any rights under trademark law and all such\nrights are reserved.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of the Font Software, to propagate the Font Software, subject to\nthe below conditions:\n\n1) Each copy of the Font Software must contain the above copyright\nnotice and this licence. These can be included either as stand-alone\ntext files, human-readable headers or in the appropriate machine-\nreadable metadata fields within text or binary files as long as those\nfields can be easily viewed by the user.\n\n2) The font name complies with the following:\n(a) The Original Version must retain its name, unmodified.\n(b) Modified Versions which are Substantially Changed must be renamed to\navoid use of the name of the Original Version or similar names entirely.\n(c) Modified Versions which are not Substantially Changed must be\nrenamed to both (i) retain the name of the Original Version and (ii) add\nadditional naming elements to distinguish the Modified Version from the\nOriginal Version. The name of such Modified Versions must be the name of\nthe Original Version, with \"derivative X\" where X represents the name of\nthe new work, appended to that name.\n\n3) The name(s) of the Copyright Holder(s) and any contributor to the\nFont Software shall not be used to promote, endorse or advertise any\nModified Version, except (i) as required by this licence, (ii) to\nacknowledge the contribution(s) of the Copyright Holder(s) or (iii) with\ntheir explicit written permission.\n\n4) The Font Software, modified or unmodified, in part or in whole, must\nbe distributed entirely under this licence, and must not be distributed\nunder any other licence. The requirement for fonts to remain under this\nlicence does not affect any document created using the Font Software,\nexcept any version of the Font Software extracted from a document\ncreated using the Font Software may only be distributed under this\nlicence.\n\nTERMINATION\nThis licence becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nCOPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER\nDEALINGS IN THE FONT SOFTWARE.\n"]];
 /* ===== teile/04-kern.js ===== */
 /* ==========================================================================
@@ -8964,6 +9034,33 @@ function verwechselbar(a, b) {
   return x.every(v => y.includes(v)) || y.every(v => x.includes(v));
 }
 
+/* Übersetzungsrichtung für alle Übungen. Gespeichert ist die Sprache der Frage: 'en' (Englisch → Deutsch), 'de' (Deutsch → Englisch) oder 'gemischt'. */
+const richtungWahl = () => prog.einst.vokRichtung || 'gemischt';
+const frageFremd = () => { const w = richtungWahl(); return w === 'gemischt' ? Math.random() < 0.5 : w === 'en'; };
+const RICHTUNGEN = [['gemischt', 'gemischt'], ['en', 'nur Englisch → Deutsch'], ['de', 'nur Deutsch → Englisch']];
+function richtungFeld(nachher) {
+  return h('div', { class: 'optionen' }, h('label', null, 'Übersetzen: ', h('select', { onchange: e => { prog.einst.vokRichtung = e.target.value; saveProg(); if (nachher) nachher(); } },
+    RICHTUNGEN.map(([v, n]) => h('option', { value: v, selected: richtungWahl() === v }, n)))));
+}
+
+/* Übersetzungsaufgaben aus den Wörtern des Kapitels. Die falschen Antworten sind möglichst von derselben Art (Wort oder Satz). */
+function uebersetzAufgaben(t, anzahl) {
+  const karten = shuffle((t.karten || []).map(k => ({ en: k[0], de: k[1] })));
+  const satz = k => /[.!?…]$/.test(k.en), woerter = k => k.en.split(' ').length;
+  const out = [];
+  for (const k of karten) {
+    if (out.length >= anzahl) break;
+    const nah = shuffle(karten).sort((a, b) => (satz(a) !== satz(k)) - (satz(b) !== satz(k)) || Math.min(3, Math.abs(woerter(a) - woerter(k))) - Math.min(3, Math.abs(woerter(b) - woerter(k))));
+    const gewaehlt = [k];
+    for (const x of nah) { if (gewaehlt.length >= 4) break; if (!gewaehlt.some(y => verwechselbar(x, y))) gewaehlt.push(x); }
+    if (gewaehlt.length < 4) continue;
+    const fremd = frageFremd();
+    const ex = A(fremd ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Englisch?', gewaehlt.map(x => fremd ? x.de : x.en), 0, k.en + ' = ' + k.de);
+    out.push(Object.assign(ex, { zeige: fremd ? k.en : k.de, zeigeLang: fremd ? 'en-GB' : 'de', optLang: fremd ? 'de' : undefined }));
+  }
+  return out;
+}
+
 /* Automatische Aufgaben aus den Abfragekarten eines Kapitels: „Paare verbinden“ und ein Hör-Wort.
    Sie werden bei jeder Runde neu gemischt, so ist jede Runde etwas anders. */
 function karteKurz(k) { return k[0].length <= 24 && k[1].length <= 30 && !/[·/]/.test(k[0] + k[1]); }
@@ -8972,8 +9069,12 @@ function autoAufgaben(t, mitTon) {
   const unique = [], en = new Set(), de = new Set();
   for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b) || unique.some(u => verwechselbar({ en: u[0], de: u[1] }, { en: k[0], de: k[1] }))) continue; en.add(a); de.add(b); unique.push(k); }
   const out = [];
-  if (unique.length >= 5) out.push(P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.'));
-  if (mitTon && unique.length >= 4) {
+  if (unique.length >= 5) {
+    const fremd = frageFremd(), paare = P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.');
+    if (!fremd) Object.assign(paare, { frage: 'Verbinde jedes deutsche Wort mit der passenden Übersetzung.', items: paare.items.map(([a, b]) => [b, a]), umgekehrt: true });
+    out.push(paare);
+  }
+  if (mitTon && unique.length >= 4 && richtungWahl() !== 'de') {
     const k = unique[unique.length - 1], falsch = shuffle(unique.filter(x => x !== k)).slice(0, 3).map(x => x[1]);
     out.push(H(k[0], 'Du hörst etwas auf Englisch. Was bedeutet es?', [k[1], ...falsch], 0, k[0] + ' = ' + k[1]));
   }
@@ -9066,9 +9167,9 @@ function exPaare(ex, box) {
     b.onclick = () => klick(b, i, seite);
     return b;
   };
-  const links = ex.items.map(([e], i) => mk(e, 'en-GB', i, 'l'));
-  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, 'de', o.i, 'r'));
-  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
+  const links = ex.items.map(([e], i) => mk(e, ex.umgekehrt ? 'de' : 'en-GB', i, 'l'));
+  const rechts = shuffle(ex.items.map(([, d], i) => ({ d, i }))).map(o => mk(o.d, ex.umgekehrt ? 'en-GB' : 'de', o.i, 'r'));
+  const info = h('p', { class: 'small', role: 'status', 'aria-live': 'polite' }, ex.umgekehrt ? 'Tippe zuerst links ein deutsches Wort an, dann rechts die passende Übersetzung.' : 'Tippe zuerst links ein englisches Wort an, dann rechts die passende Bedeutung.');
   function klick(b, i, seite) {
     if (locked || b.disabled) return;
     if (!waehl || waehl.seite === seite) {
@@ -9156,7 +9257,7 @@ function buildEx(ex) {
   const box = h('div', { class: 'ex' });
   box.append(h('p', { class: 'ex-frage' }, ex.frage));
   if (ex.emoji) box.append(h('p', { class: 'emoji-gross' }, ex.emoji));
-  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: 'en-GB' }, ex.zeige));
+  if (ex.zeige) box.append(h('p', { class: 'zeige', lang: ex.zeigeLang || 'en-GB' }, ex.zeige));
   if (ex.audio) box.append(h('p', { class: 'audio-zeile' }, sprechKnoepfe(ex.audio)));
   const api = ({ auswahl: exAuswahl, luecke: exLuecke, zuordnen: exZuordnen, anklicken: exAnklicken, sortieren: exSortieren, paare: exPaare })[ex.t](ex, box);
   const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
@@ -9545,7 +9646,8 @@ function themaPage(id) {
     const n = Math.min(RUNDE, t.pool.length);
     wrap.append(h('section', { class: 'abschnitt' }, h('h2', null, 'Jetzt bist du dran'),
       begleiter(BEGLEITER_TIPPS[hashStr(id) % BEGLEITER_TIPPS.length]),
-      h('p', null, `${n} Aufgaben aus einem Vorrat von ${t.pool.length} (dazu Paare- und Hör-Aufgaben aus den Wörtern des Kapitels), jedes Mal neu gemischt. Ab 70 % hast du das Kapitel geschafft.`),
+      h('p', null, `${n} Aufgaben aus einem Vorrat von ${t.pool.length} (darunter Übersetzungen, Paare und Hör-Aufgaben aus den Wörtern des Kapitels), jedes Mal neu gemischt. Ab 70 % hast du das Kapitel geschafft.`),
+      richtungFeld(),
       h('div', { class: 'btnrow' },
         h('a', { class: 'btn', href: '#/ueben/' + id }, p ? 'Nochmal üben' : 'Üben starten'),
         h('a', { class: 'btn sec', href: '#/eltern/abfrage?k=' + id }, 'Abfragen (Eltern-Modus)'))));
@@ -9567,7 +9669,7 @@ async function ueben(id) {
   /* Aufgaben mit Ton nur, wenn eine lokale englische Stimme da ist */
   const vorrat = t.pool.filter(ex => !ex.audio || TTS.bereit);
   const ohneTon = vorrat.length < t.pool.length;
-  const auto = autoAufgaben(t, TTS.bereit).slice(0, 2);
+  const auto = autoAufgaben(t, TTS.bereit).slice(0, 2).concat(uebersetzAufgaben(t, 4));
   const tasks = shuffle(shuffle(vorrat).slice(0, Math.min(RUNDE, vorrat.length) - auto.length).concat(auto)).map(ex => ({ tid: id, ex }));
   const head = h('p', { class: 'crumb' }, h('a', { href: '#/thema/' + id }, '← ' + t.titel));
   if (ohneTon) app.append(h('p', { class: 'hint-box' }, 'Auf diesem Gerät ist keine englische Stimme installiert, deshalb fehlen die Hör-Aufgaben. Wie du eine Stimme installierst, steht unter „Vorlesen einstellen“ (Link unten auf jeder Seite).'));
@@ -9804,9 +9906,10 @@ function spielLaeuft(t, wrap, bis) {
     gen++;
     buehne.replaceChildren(
       h('p', null, 'Wähle ein Spiel. Du kannst jederzeit wechseln, solange die Zeit läuft.'),
+      richtungFeld(),
       h('div', { class: 'spiel-menue' },
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: memory }, h('strong', null, '🃏 Paare finden'), h('span', { class: 'small' }, 'Finde die Paare: englisches Wort und deutsche Bedeutung.')),
-        h('button', { type: 'button', class: 'opt spiel-wahl', onclick: blitz }, h('strong', null, '⚡ Blitz'), h('span', { class: 'small' }, 'Wähle schnell die richtige Übersetzung, hin und zurück.')),
+        h('button', { type: 'button', class: 'opt spiel-wahl', onclick: blitz }, h('strong', null, '⚡ Blitz'), h('span', { class: 'small' }, 'Wähle schnell die richtige Übersetzung in deiner Richtung.')),
         h('button', { type: 'button', class: 'opt spiel-wahl', disabled: ballonKand.length < 4, onclick: ballon }, h('strong', null, '🎈 Ballon-Rätsel'), h('span', { class: 'small' }, ballonKand.length < 4 ? 'Für dieses Thema gibt es zu wenige einzelne Wörter.' : 'Rate Wort oder Wendung Buchstabe für Buchstabe. Sechs Fehler und die Ballons sind weg.')),
         h('button', { type: 'button', class: 'opt spiel-wahl', onclick: wahrfalsch }, h('strong', null, '✅ True or false?'), h('span', { class: 'small' }, 'Stimmt die Übersetzung? Entscheide schnell.')),
         h('button', { type: 'button', class: 'opt spiel-wahl', disabled: !TTS.bereit, onclick: hoerBlitz }, h('strong', null, '🎧 Hör-Blitz'), h('span', { class: 'small' }, TTS.bereit ? 'Hör das englische Wort oder den Satz und wähle die Bedeutung.' : 'Dafür braucht dein Gerät eine englische Stimme (siehe „Vorlesen einstellen“).')),
@@ -9860,7 +9963,7 @@ function spielLaeuft(t, wrap, bis) {
     const box = h('div');
     function frage() {
       const k = blitzStapel.naechstes();
-      const hin = Math.random() < 0.5;                 /* hin: Englisch zeigen, Deutsch wählen */
+      const hin = frageFremd();                 /* hin: Englisch zeigen, Deutsch wählen */
       const fr = hin ? k.en : k.de, soll = hin ? k.de : k.en;
       const opt = shuffle([soll, ...falsche(k, p => hin ? p.de : p.en)]);
       const fb = h('p', { role: 'status', 'aria-live': 'polite', class: 'spiel-info' });
@@ -10106,16 +10209,13 @@ function vokabelnPage() {
     const max = Math.max(1, ...faecher);
     status.replaceChildren(h('div', { class: 'card' },
       h('h2', null, 'Dein Stand'),
+      richtungFeld(),
       h('p', null, prog.vokabeln.length ? h('span', null, h('strong', null, String(prog.vokabeln.length)), ' Karten, ', h('strong', null, String(faellig)), ' davon heute fällig.') : 'Du hast noch nichts geübt. Wähle unten eine Lektion und tippe auf „Üben“.'),
       prog.vokabeln.length ? h('div', { class: 'faecher', role: 'img', 'aria-label': 'Karten pro Fach: ' + faecher.map((n, i) => FACH_NAMEN[i] + ' ' + n).join(', ') }, faecher.map((n, i) =>
         h('div', { class: 'fach' }, h('span', { class: 'fach-n' }, String(n)), h('span', { class: 'fach-bar', style: `height:${Math.round(10 + 50 * n / max)}px` }), h('span', { class: 'fach-t' }, FACH_NAMEN[i])))) : null,
       h('div', { class: 'btnrow' },
         prog.vokabeln.length ? h('a', { class: 'btn', href: '#/vokabeln/ueben' }, faellig ? `Üben (${faellig} fällig)` : 'Heute nichts fällig – trotzdem üben') : null),
-      h('p', { class: 'small' }, 'So funktioniert es: Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Karte kommt gleich wieder und beginnt von vorn. Kurze Runden an vielen Tagen sind besser als eine lange Runde.'),
-      prog.vokabeln.length ? h('div', { class: 'optionen' },
-        h('label', null, 'Abfragerichtung: ',
-          h('select', { onchange: e => { prog.einst.vokRichtung = e.target.value; saveProg(); } },
-            [['gemischt', 'gemischt'], ['en', 'Englisch → Deutsch'], ['de', 'Deutsch → Englisch']].map(([v, n]) => h('option', { value: v, selected: (prog.einst.vokRichtung || 'gemischt') === v }, n))))) : null));
+      h('p', { class: 'small' }, 'So funktioniert es: Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Karte kommt gleich wieder und beginnt von vorn. Kurze Runden an vielen Tagen sind besser als eine lange Runde.')));
   }
   const filter = h('input', { type: 'search', placeholder: 'Karten suchen …', 'aria-label': 'Karten suchen', oninput: () => zeichneListe() });
   function zeichneListe() {
@@ -10220,7 +10320,6 @@ async function vokUeben(q) {
   let i = 0;
   const wrap = h('div', { class: 'runner' });
   app.append(wrap);
-  const wahl = prog.einst.vokRichtung || 'gemischt';
   function fertig() {
     saveProg();
     const faellig = prog.vokabeln.filter(v => v.faellig <= heute()).length;
@@ -10238,7 +10337,7 @@ async function vokUeben(q) {
   function step() {
     if (i >= queue.length) return fertig();
     const k = queue[i], v = k.v;
-    const richtung = /[+=→]/.test(v.en) ? 'en' : wahl === 'gemischt' ? (Math.random() < 0.5 ? 'en' : 'de') : wahl;      /* Sprache der Frage */
+    const richtung = /[+=→]/.test(v.en) ? 'en' : frageFremd() ? 'en' : 'de';      /* Sprache der Frage */
     const frageEn = richtung === 'en';
     const f = enFeld({ label: frageEn ? 'Deutsche Übersetzung' : 'Englisch', klasse: 'gap breit', size: 22, lang: frageEn ? 'de' : 'en-GB' });
     const fb = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
@@ -10293,6 +10392,7 @@ async function vokUeben(q) {
     wrap.replaceChildren(head,
       h('div', { class: 'runner-head' }, h('strong', null, `Karte ${Math.min(i + 1, summe)} von ${summe}`), thema ? h('span', { class: 'small' }, lektName(thema)) : null, k.retry ? h('span', { class: 'small' }, 'noch einmal') : null),
       h('div', { class: 'bar' }, h('span', { style: `width:${(Math.min(i, summe) / summe) * 100}%` })),
+      richtungFeld(() => { if (!geprueft) step(); }),
       h('div', { class: 'ex' },
         h('p', { class: 'ex-frage' }, frageEn ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Englisch?'),
         h('p', { class: 'vok-frage', lang: frageEn ? 'en-GB' : 'de' }, frageEn ? v.en : v.de),
@@ -10485,14 +10585,14 @@ function elternPage() {
   const eig = h('input', { type: 'checkbox', checked: prog.eltern.eigene !== false, id: 'e-eig' });
   const schwer = h('input', { type: 'checkbox', checked: false, id: 'e-schwer' });
   const nr = (prog.eltern.schwer || []).length;
-  const modus = h('select', { id: 'e-modus', 'aria-label': 'Art der Abfrage' }, MODI.map(([v, n]) => h('option', { value: v, selected: (prog.eltern.modus || 'de') === v }, n)));
+  const modus = h('select', { id: 'e-modus', 'aria-label': 'Art der Abfrage' }, MODI.map(([v, n]) => h('option', { value: v, selected: richtungWahl() === v }, n)));
   const anzahl = h('select', { id: 'e-n', 'aria-label': 'Anzahl der Karten' }, [[10, '10 Karten'], [20, '20 Karten'], [0, 'alle Karten']].map(([v, n]) => h('option', { value: v, selected: (prog.eltern.n ?? 10) === v }, n)));
   const wahl = h('div', { class: 'checks' }, verf.map(t => {
     const cb = h('input', { type: 'checkbox', checked: gew.has(t.id), onchange: () => { if (cb.checked) gew.add(t.id); else gew.delete(t.id); } });
     return h('label', null, cb, h('span', null, `${t.nr === 0 ? 'Einstieg' : 'Kapitel ' + t.nr}: ${t.titel} `, h('span', { class: 'small' }, `(${(t.karten || []).length} Karten)`)));
   }));
   const start = () => {
-    prog.eltern.kapitel = [...gew]; prog.eltern.eigene = eig.checked; prog.eltern.modus = modus.value; prog.eltern.n = +anzahl.value; saveProg();
+    prog.eltern.kapitel = [...gew]; prog.eltern.eigene = eig.checked; prog.einst.vokRichtung = modus.value; prog.eltern.n = +anzahl.value; saveProg();
     location.hash = '#/eltern/abfrage?k=' + [...gew].join(',') + '&eig=' + (eig.checked ? 1 : 0) + '&m=' + modus.value + '&n=' + anzahl.value + (schwer.checked ? '&schwer=1' : '');
   };
   app.append(h('p', { class: 'crumb' }, h('a', { href: '#/' }, '← Zurück zum Lernpfad')),
@@ -10525,7 +10625,7 @@ function elternPage() {
 function elternAbfrage(q) {
   document.title = 'Abfragen – Englisch-Lernpfad';
   const ids = (q.get('k') || '').split(',').filter(id => BY[id] && verfuegbar(BY[id]));
-  const modus = q.get('m') || 'de';
+  const modus = q.get('m') || richtungWahl();
   let n = +(q.get('n') || 10);
   let alle = elternKarten(ids, q.get('eig') !== '0', q.get('schwer') === '1');
   const head = h('p', { class: 'crumb' }, h('a', { href: '#/eltern' }, '← Eltern-Modus'));

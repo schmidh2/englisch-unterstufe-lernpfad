@@ -180,6 +180,33 @@ function verwechselbar(a, b) {
   return x.every(v => y.includes(v)) || y.every(v => x.includes(v));
 }
 
+/* Übersetzungsrichtung für alle Übungen. Gespeichert ist die Sprache der Frage: 'en' (Englisch → Deutsch), 'de' (Deutsch → Englisch) oder 'gemischt'. */
+const richtungWahl = () => prog.einst.vokRichtung || 'gemischt';
+const frageFremd = () => { const w = richtungWahl(); return w === 'gemischt' ? Math.random() < 0.5 : w === 'en'; };
+const RICHTUNGEN = [['gemischt', 'gemischt'], ['en', 'nur Englisch → Deutsch'], ['de', 'nur Deutsch → Englisch']];
+function richtungFeld(nachher) {
+  return h('div', { class: 'optionen' }, h('label', null, 'Übersetzen: ', h('select', { onchange: e => { prog.einst.vokRichtung = e.target.value; saveProg(); if (nachher) nachher(); } },
+    RICHTUNGEN.map(([v, n]) => h('option', { value: v, selected: richtungWahl() === v }, n)))));
+}
+
+/* Übersetzungsaufgaben aus den Wörtern des Kapitels. Die falschen Antworten sind möglichst von derselben Art (Wort oder Satz). */
+function uebersetzAufgaben(t, anzahl) {
+  const karten = shuffle((t.karten || []).map(k => ({ en: k[0], de: k[1] })));
+  const satz = k => /[.!?…]$/.test(k.en), woerter = k => k.en.split(' ').length;
+  const out = [];
+  for (const k of karten) {
+    if (out.length >= anzahl) break;
+    const nah = shuffle(karten).sort((a, b) => (satz(a) !== satz(k)) - (satz(b) !== satz(k)) || Math.min(3, Math.abs(woerter(a) - woerter(k))) - Math.min(3, Math.abs(woerter(b) - woerter(k))));
+    const gewaehlt = [k];
+    for (const x of nah) { if (gewaehlt.length >= 4) break; if (!gewaehlt.some(y => verwechselbar(x, y))) gewaehlt.push(x); }
+    if (gewaehlt.length < 4) continue;
+    const fremd = frageFremd();
+    const ex = A(fremd ? 'Was heißt das auf Deutsch?' : 'Wie sagt man das auf Englisch?', gewaehlt.map(x => fremd ? x.de : x.en), 0, k.en + ' = ' + k.de);
+    out.push(Object.assign(ex, { zeige: fremd ? k.en : k.de, zeigeLang: fremd ? 'en-GB' : 'de', optLang: fremd ? 'de' : undefined }));
+  }
+  return out;
+}
+
 /* Automatische Aufgaben aus den Abfragekarten eines Kapitels: „Paare verbinden“ und ein Hör-Wort.
    Sie werden bei jeder Runde neu gemischt, so ist jede Runde etwas anders. */
 function karteKurz(k) { return k[0].length <= 24 && k[1].length <= 30 && !/[·/]/.test(k[0] + k[1]); }
@@ -188,8 +215,12 @@ function autoAufgaben(t, mitTon) {
   const unique = [], en = new Set(), de = new Set();
   for (const k of shuffle(karten)) { const a = grundform(k[0]), b = grundform(k[1]); if (en.has(a) || de.has(b) || unique.some(u => verwechselbar({ en: u[0], de: u[1] }, { en: k[0], de: k[1] }))) continue; en.add(a); de.add(b); unique.push(k); }
   const out = [];
-  if (unique.length >= 5) out.push(P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.'));
-  if (mitTon && unique.length >= 4) {
+  if (unique.length >= 5) {
+    const fremd = frageFremd(), paare = P('Match the pairs. Verbinde die englischen Wörter mit ihrer Bedeutung.', unique.slice(0, 5), 'Diese Paare stehen auch in den Abfragekarten des Kapitels.');
+    if (!fremd) Object.assign(paare, { frage: 'Verbinde jedes deutsche Wort mit der passenden Übersetzung.', items: paare.items.map(([a, b]) => [b, a]), umgekehrt: true });
+    out.push(paare);
+  }
+  if (mitTon && unique.length >= 4 && richtungWahl() !== 'de') {
     const k = unique[unique.length - 1], falsch = shuffle(unique.filter(x => x !== k)).slice(0, 3).map(x => x[1]);
     out.push(H(k[0], 'Du hörst etwas auf Englisch. Was bedeutet es?', [k[1], ...falsch], 0, k[0] + ' = ' + k[1]));
   }
