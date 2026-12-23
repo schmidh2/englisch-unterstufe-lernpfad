@@ -10548,7 +10548,7 @@ function ausspracheSeite() {
     h('div', { class: 'tablewrap' }, h('table', { class: 'reg wort' },
       h('tr', null, h('th', null, 'Buchstabe'), h('th', null, 'Klingt wie'), h('th', null, 'Beispiel')),
       AUSSPRACHE.map(([b, k, bsp]) => h('tr', null, h('td', { lang: 'en-GB' }, b), h('td', null, k),
-        h('td', { lang: 'en-GB' }, bsp.split(', ').map((w, ix) => [ix ? ', ' : '', w, ' ', h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + w, onclick: () => sprich(w) }, '🔊')])))))),
+        h('td', { lang: 'en-GB' }, bsp.split(', ').flatMap((w, ix) => [ix ? ', ' : '', w, ' ', h('button', { type: 'button', class: 'spk', 'aria-label': 'Vorlesen: ' + w, onclick: () => sprich(w) }, '🔊')])))))),
     h('section', { class: 'card' }, h('h2', null, 'Wörter und Betonung'),
       h('ul', { html: [
         `Lerne neue Wörter immer mit dem Klang: erst hören (🔊), dann laut nachsprechen, dann schreiben. Die Schreibung verrät die Aussprache oft nicht: ${V('read')} (lesen) und ${V('red')} (rot) klingen gleich wie ${V('read')} (las).`,
